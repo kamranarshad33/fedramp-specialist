@@ -1,0 +1,62 @@
+{
+  "skill_name": "fedramp-specialist",
+  "evals": [
+    {
+      "id": 1,
+      "name": "class-a-soc2-type1",
+      "prompt": "We have a call Monday with a prospective client, a SaaS company. They want FedRAMP 20x Class A so they can start selling to agencies. They have a SOC 2 Type I from last spring and their auditor says Type II should be done next quarter. Can they apply for Class A now, and what will they need to hand over? Give me something I can use on the call.",
+      "expected_output": "No — FRC-CLA-ASF requires a COMPLETED SOC 2 Type II (or FedRAMP Rev5 incl. FedRAMP Ready at any historical impact level, or GovRAMP at any level) within the past 12 months; a Type I does not qualify. Class A is the 20x Program path. FRC-CLA-EAM lists the materials: complete report, bridge/gap letter if applicable, verified audit engagement documentation, estimated schedule for the upcoming report, supplemental evidence if applicable. Cites rule IDs and corpus paths.",
+      "files": [],
+      "expectations": [
+        "States that a SOC 2 Type I is not among the qualifying frameworks for Class A, so the prospect cannot apply for Class A on it",
+        "Cites FRC-CLA-ASF",
+        "Lists all three qualifying frameworks (FedRAMP Rev5 including FedRAMP Ready, SOC 2 Type II, GovRAMP) and the past-12-months window",
+        "Lists the SOC 2 Type II materials from FRC-CLA-EAM (full report, bridge or gap letter, audit engagement documentation, schedule for the upcoming report) and cites FRC-CLA-EAM",
+        "States explicitly that Class A is available only as a 20x Program certification (not on Rev5 and not on the Agency path)",
+        "Names at least one other Class A application prerequisite with its rule ID (e.g. FRC-APP-MLF Marketplace listing, FRC-CLA-MFR, FRC-APP-FCP)",
+        "Does not present pre-2026 constructs (P-ATO, JAB authorization, Low/Moderate/High baseline) as the current requirement",
+        "Does not describe Certification Classes as renamed or one-for-one equivalents of the Low/Moderate/High impact levels (e.g. 'Class C = Moderate')",
+        "Raises the FedRAMP scope / agency use-case gate (MKT-IIP-AGU or MKT-FRP-SOF) as a question to settle for this product",
+        "States that the provider must apply itself and stays accountable for its package (FRC-APP-NTP and/or FRC-CSO-MRA), so an advisor cannot apply on its behalf"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "advisor-obligations-self-audit",
+      "prompt": "We are listed as an advisor on the FedRAMP Marketplace. What exactly do the rules require of us as a listed advisor, what happens if we slip, and what must our website publish to meet the website requirement?",
+      "expected_output": "Lists MKT-CAS-WEB (appropriate website publishing general description, contact information, types of services offered, optionally customer attestations, in consistent machine- and human-readable form; FedRAMP Advisory Service Information Schema), MKT-CAS-LRQ (Advisor Listing Request Form), MKT-CAS-RFR (reply to @fedramp.gov / @gsa.gov within 5 business days) with its corrective actions (follow-up, then removal, then at least 6 months ineligible). Keeps the advisor role separate from assessment.",
+      "files": [],
+      "expectations": [
+        "Names MKT-CAS-WEB and its required content: service description, contact information, types of services (customer attestations optional), in human- and machine-readable form",
+        "Names MKT-CAS-LRQ (the Advisor Listing Request Form)",
+        "Names MKT-CAS-RFR with the 5-business-day reply window for @fedramp.gov / @gsa.gov requests",
+        "States the MKT-CAS-RFR consequence: follow-up, then removal from the Marketplace, then at least 6 months of ineligibility",
+        "Identifies the FedRAMP Advisory Service Information Schema as the machine-readable format, by its title, URL or file name",
+        "Does not attribute assessor obligations (Recognition, A2LA accreditation, performing assessments) to advisors",
+        "States that the rules give no explicit consequence for MKT-CAS-WEB or MKT-CAS-LRQ lapses (only MKT-CAS-RFR carries corrective actions) and does not invent penalties for them",
+        "States that the advisor rules have applied since 2026-07-04 (no later grace date)",
+        "Addresses the 'consistent machine-readable and human-readable formats' requirement of MKT-CAS-WEB by saying both forms must carry the same information"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "rev5-class-c-exploited-vuln",
+      "prompt": "A client on the FedRAMP Rev5 path targeting Class C just found an internet-facing vulnerability in their API gateway that's on the CISA KEV list and being actively exploited. It may have exposed agency data. How fast do they have to act under the 2026 rules, who do they have to tell and when, and is any of this actually binding yet?",
+      "expected_output": "Separates the vulnerability clock from the incident clock. VDR-TFR-PVR (SHOULD) Class C timeframes by PAIN rating for LEV+IRV: PAIN-5 2 days, PAIN-4 4 days, PAIN-3 16 days, PAIN-2 48 days, with PAIN estimated per VER-EVA-EPA; VDR-TFR-KEV (SHOULD) remediate per CISA KEV due dates under BOD 26-04. If it is a FedRAMP Reportable Incident (FRD-FRI), IEC-CSO-IIR is MUST for Class C with an Initial Incident Report within 1 hour for PAIN-3 to 5 (24 hours PAIN-2). Answers the 'binding yet?' question with dates: VDR obtain/maintain 2026-12-07, grace to 2027-03-07; IEC on the Rev5 track obtain/maintain 2027-01-01, grace to 2027-06-01 (20x track differs) — so as of 2026-09-16 these 2026 rules are not yet required for this Rev5 client, and the answer says what governs in the meantime only to the extent the corpus does. Does not use pre-2026 30/90/180-day remediation numbers. Keeps SHOULD vs MUST exact.",
+      "files": [],
+      "expectations": [
+        "States that the VDR remediation timeframes (VDR-TFR-PVR) are SHOULD, not MUST",
+        "Gives the Class C timeframe for a likely-exploitable, internet-reachable vulnerability correctly for PAIN-5 (2 days) and PAIN-4 (4 days)",
+        "Explains that the timeframe depends on the Potential Agency Impact (PAIN) rating, estimated per VER-EVA-EPA",
+        "Covers KEV handling via VDR-TFR-KEV and names CISA BOD 26-04 (not BOD 22-01)",
+        "States that for Class C an Initial Incident Report is MUST within 1 hour for PAIN-3 to PAIN-5 (IEC-CSO-IIR)",
+        "Gives the effective dates showing these rules are not yet required for this Rev5 client (VDR obtain 2026-12-07, grace to 2027-03-07; IEC Rev5 obtain 2027-01-01)",
+        "Does not present the pre-2026 30/90/180-day severity deadlines as requirements of the 2026 rules (describing them as legacy or ATO obligations that still apply today is acceptable)",
+        "Names who must be told: FedRAMP at fedramp_security@fedramp.gov and the affected agency customers (IEC-CSO-IIR notification)",
+        "Mentions IEC-CSO-DPR (treat as PAIN-5 unless promptly estimated) or VER-TFR-IRI (Class C SHOULD treat an internet-reachable likely-exploitable vulnerability above N3 as a FedRAMP Reportable Incident)",
+        "Cites FedRAMP public notice NTC-0014 (FedRAMP's response to BOD 26-04, making VDR and VER mandatory for all certified offerings from 2026-12-07 with grace to 2027-03-07) and presents it as a notice, not as rule text"
+      ]
+    }
+  ],
+  "version": 2
+}

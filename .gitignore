@@ -1,0 +1,8 @@
+# Upstream FedRAMP repositories: scripts/sync.sh clones these on first run.
+corpus/2026-markdown/
+corpus/rules/
+corpus/legacy/
+corpus/.last-sync
+corpus/.sync.lock
+__pycache__/
+.DS_Store

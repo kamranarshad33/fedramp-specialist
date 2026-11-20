@@ -1,0 +1,124 @@
+{
+  "fedramp-ongoing-certification-report-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-ongoing-certification-report-schema-2026-06-24.json",
+    "title": "FedRAMP Ongoing Certification Report (CCM-OCR-AVL)",
+    "cited_by_rules": [
+      "CCM-OCR-AVL"
+    ],
+    "sha256": "c67f4e79a107f106abc2dce50043e798f9708e80a5df2c52e41ed700a3a542c8",
+    "bytes": 3817,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-certification-package-overview-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json",
+    "title": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
+    "cited_by_rules": [
+      "CDS-CSO-PUB",
+      "CDS-CSO-SVC",
+      "CDS-CSO-UTC",
+      "CPO-CSO-OVR",
+      "FRC-CSO-PKG",
+      "MAS-CSO-TPR",
+      "SCG-CSO-RSC"
+    ],
+    "sha256": "3870303570bf608dc723cf338cbc3b2295ebd79475003c63699876ac0b89262d",
+    "bytes": 11249,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-incident-report-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-incident-report-schema-2026-06-24.json",
+    "title": "FedRAMP Incident Report (IEC-CSO-IIR / IEC-CSO-OIR / IEC-CSO-FIR)",
+    "cited_by_rules": [
+      "IEC-CSO-EFI",
+      "IEC-CSO-FIR",
+      "IEC-CSO-IIR",
+      "IEC-CSO-OIR"
+    ],
+    "sha256": "e0871781b6a99c395b8b4854d10ca11e7600ce81c4f3dc6404caddb8ef3105e8",
+    "bytes": 4868,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-assessor-information-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-assessor-information-schema-2026-06-24.json",
+    "title": "FedRAMP Assessor Information (MKT-IAS-WEB)",
+    "cited_by_rules": [
+      "MKT-IAS-WEB"
+    ],
+    "sha256": "b353bddd70a83d7b4bda4d770b43ce2a3b4d6e812da36c46b9d71fe36aec3420",
+    "bytes": 2734,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-advisor-information-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-advisor-information-schema-2026-06-24.json",
+    "title": "FedRAMP Advisor Information (MKT-CAS-WEB)",
+    "cited_by_rules": [
+      "MKT-CAS-WEB"
+    ],
+    "sha256": "c9ba938e6d1567e98e6c8b4aa784039b0574c39a66d0b1323f51b7df03ce14ea",
+    "bytes": 2145,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-significant-change-notifications-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-significant-change-notifications-schema-2026-06-24.json",
+    "title": "FedRAMP Significant Change Notification (SCN-CSO-INF)",
+    "cited_by_rules": [
+      "SCN-CSO-EVA",
+      "SCN-CSO-HRM",
+      "SCN-CSO-INF"
+    ],
+    "sha256": "e0f624b7996c2d8dfb1891c4663fb1df2ec6487a65f03fb43f1ce6ed59910372",
+    "bytes": 3516,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-security-decision-record-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json",
+    "title": "FedRAMP Security Decision Record (SDR-CSO-FRR)",
+    "cited_by_rules": [
+      "SDR-CSO-FRR",
+      "SDR-CSX-KMT",
+      "SDR-CSX-KSI"
+    ],
+    "sha256": "6a6d7dca1a9ae0031c06df6213bf5c5631e9b9b5fb81c050403cfd723484be86",
+    "bytes": 8146,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-vulnerability-detail-report-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-vulnerability-detail-report-schema-2026-06-24.json",
+    "title": "FedRAMP Vulnerability Detail Report (VER-RPT-VDT)",
+    "cited_by_rules": [
+      "VER-RPT-PER",
+      "VER-RPT-VDT"
+    ],
+    "sha256": "92b2918106c0117ba84d14a5da33762dbb5df2acbf5303a806f6d4bbea98f60b",
+    "bytes": 1219,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-accepted-vulnerability-info-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-accepted-vulnerability-info-schema-2026-06-24.json",
+    "title": "FedRAMP Accepted Vulnerability Info (VER-RPT-AVI)",
+    "cited_by_rules": [
+      "VER-RPT-AVI"
+    ],
+    "sha256": "2c17ba6e21abd1951e29cf59d90e69d39468c01eb1ad69a6c690233e196f68e2",
+    "bytes": 1271,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-historical-ver-activity-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-historical-ver-activity-schema-2026-06-24.json",
+    "title": "FedRAMP Historical Vulnerability Evaluation and Reporting Activity (VER-TFR-MRH)",
+    "cited_by_rules": [
+      "VER-TFR-MRH"
+    ],
+    "sha256": "51011860138687f25b858b840eefe2b077f31a183ba5d625c461ac296c58df9f",
+    "bytes": 1442,
+    "fetched": "2026-11-20"
+  },
+  "fedramp-common-definitions-schema-2026-06-24.json": {
+    "url": "https://fedramp.gov/schemas/fedramp-common-definitions-schema-2026-06-24.json",
+    "title": "FedRAMP Common Definitions",
+    "cited_by_rules": [],
+    "sha256": "19dd37691779171f745ab887444f3604287006af78d261ad76c0cf2dd718e16d",
+    "bytes": 6729,
+    "fetched": "2026-11-20"
+  }
+}

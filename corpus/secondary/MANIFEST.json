@@ -1,0 +1,306 @@
+{
+  "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/assets/egov_docs/fedrampmemo.pdf": {
+    "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/assets/egov_docs/fedrampmemo.pdf",
+    "tier": "directive",
+    "cited_by": [
+      "authority/m-24-15/index.md:34",
+      "authority/m-24-15/index.md:73",
+      "authority/rescinded-2011-fedramp-memo.md:19"
+    ],
+    "fetched": "2026-11-20",
+    "title": "Security Authorization of Information Systems in Cloud Computing Environments",
+    "pdf": "directives/fedrampmemo.pdf",
+    "file": "directives/fedrampmemo.md",
+    "sha256": "cf4149dbfc39efcc50dae3951add0b7e3c84ccfbf596e4422d8425f3711b94ad",
+    "changed_on": "2026-09-16"
+  },
+  "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk": {
+    "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+    "tier": "directive",
+    "cited_by": [
+      "definitions.md:751",
+      "providers/20x/rules/vulnerability-detection-and-response.md:525",
+      "providers/rev5/rules/vulnerability-detection-and-response.md:525",
+      "reference/20x/b/vulnerability-detection-and-response.md:450",
+      "reference/20x/c/vulnerability-detection-and-response.md:450",
+      "reference/rev5/b/vulnerability-detection-and-response.md:450",
+      "reference/rev5/c/vulnerability-detection-and-response.md:450",
+      "reference/rev5/d/vulnerability-detection-and-response.md:450",
+      "reference/vulnerability-detection-and-response.md:524",
+      "rules JSON rules",
+      "rules JSON VDR-TFR-KEV"
+    ],
+    "fetched": "2026-11-20",
+    "title": "BOD 26-04: Prioritizing Security Updates Based on Risk",
+    "file": "directives/bod-26-04-prioritizing-security-updates-based-risk.md",
+    "sha256": "dd9db206bf229fcbba1540b9f502fddb01cac3f9ef4200783e71b64b90ae53f7",
+    "changed_on": "2026-09-16"
+  },
+  "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf": {
+    "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf",
+    "tier": "directive",
+    "cited_by": [
+      "providers/rev5/controls/identification-and-authentication.md:30",
+      "providers/rev5/controls/identification-and-authentication.md:50",
+      "providers/rev5/controls/identification-and-authentication.md:70",
+      "reference/controls/identification-and-authentication.md:59",
+      "reference/controls/identification-and-authentication.md:81",
+      "reference/controls/identification-and-authentication.md:103",
+      "reference/rev5-control-guidance.md:558",
+      "reference/rev5-control-guidance.md:578",
+      "reference/rev5-control-guidance.md:598",
+      "rules JSON rules",
+      "rules JSON IA-02-01",
+      "rules JSON IA-02-02"
+    ],
+    "fetched": "2026-11-20",
+    "title": "Implementing Phishing-Resistant MFA",
+    "pdf": "directives/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf",
+    "file": "directives/fact-sheet-implementing-phishing-resistant-mfa-508c.md",
+    "sha256": "7dc62357dc7ddf457e1f925295d05397170a6e690c2a700678485ed1d81e1b90",
+    "changed_on": "2026-09-16"
+  },
+  "https://www.fedramp.gov/notices/0001/": {
+    "url": "https://www.fedramp.gov/notices/0001/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-02-18",
+    "title": "Introducing FedRAMP Public Notices",
+    "file": "notices/NTC-0001.md",
+    "sha256": "2fe66fffa404737f299f7611be8029cb966362d8a573540075e624f9e816d1ef",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0002/": {
+    "url": "https://www.fedramp.gov/notices/0002/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-02-18",
+    "title": "Outcome from RFC-0019 Reporting Assessment Costs",
+    "file": "notices/NTC-0002.md",
+    "sha256": "5f86f3c4fa59c5d7d667d785212ccb306280565f5b4f360ae2c8b9b4ea3c5fa8",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0003/": {
+    "url": "https://www.fedramp.gov/notices/0003/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-02-18",
+    "title": "Notification of Planned FY26 Q2 FedRAMP Security Inbox Test",
+    "file": "notices/NTC-0003.md",
+    "sha256": "27c6ac993342ee067ab765aa6dada527fbb061eb2bb57593a6a5341f3325e5a2",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0004/": {
+    "url": "https://www.fedramp.gov/notices/0004/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-02-25",
+    "title": "Initial Outcome from RFC-0020 FedRAMP Authorization Designations",
+    "file": "notices/NTC-0004.md",
+    "sha256": "828899d22a5d00b82951fb1f8504805d418ec56d3d1fd31746c6b078068d5754",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0005/": {
+    "url": "https://www.fedramp.gov/notices/0005/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-02-25",
+    "title": "Initial Outcome from RFC-0021 Expanding the FedRAMP Marketplace",
+    "file": "notices/NTC-0005.md",
+    "sha256": "da5b5434bb8944cce856ba604aa8ae0a6bdae688c0864cf52c6207f7069224f2",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0006/": {
+    "url": "https://www.fedramp.gov/notices/0006/",
+    "tier": "notice",
+    "cited_by": [
+      "agencies/support/cisa-directives.md:29"
+    ],
+    "fetched": "2026-11-20",
+    "published": "2026-02-25",
+    "title": "Emergency Directive 26-03 Mitigate Vulnerabilities in Cisco-SD WAN Systems",
+    "file": "notices/NTC-0006.md",
+    "sha256": "94f1540790cb2361145c18b6583c334c6e5df85bd86209254a60475566d594b1",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0007/": {
+    "url": "https://www.fedramp.gov/notices/0007/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-03-03",
+    "title": "Initial Outcome from RFC-0022 Leveraging External Frameworks",
+    "file": "notices/NTC-0007.md",
+    "sha256": "6415c3e01950f52f61ef5d5ae64cdf12af3d873eda95e6c9a8665e94122703ea",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0008/": {
+    "url": "https://www.fedramp.gov/notices/0008/",
+    "tier": "notice",
+    "cited_by": [
+      "providers/start/path.md:75"
+    ],
+    "fetched": "2026-11-20",
+    "published": "2026-03-06",
+    "title": "Initial Outcome from RFC-0023 Rev5 Program Certifications",
+    "file": "notices/NTC-0008.md",
+    "sha256": "4d3c5b23edcd616540ae40c8741fd7cc6bef5ad3b20579a8ec29388ea9035414",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0009/": {
+    "url": "https://www.fedramp.gov/notices/0009/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-03-25",
+    "title": "Initial Outcome from RFC-0024 Rev5 Machine-Readable Packages",
+    "file": "notices/NTC-0009.md",
+    "sha256": "3fc945548775cc764f6367764c57c27a249c7d7cf0f8b4dd777cca726c164a9c",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0010/": {
+    "url": "https://www.fedramp.gov/notices/0010/",
+    "tier": "notice",
+    "cited_by": [
+      "agencies/support/cisa-directives.md:28"
+    ],
+    "fetched": "2026-11-20",
+    "published": "2026-04-23",
+    "title": "FedRAMP Response to CISA V1 ED 25-03",
+    "file": "notices/NTC-0010.md",
+    "sha256": "9e1b18e005b37e1db46dd54fb66278502c67b2c242f379570d3180ded64cc94c",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0011/": {
+    "url": "https://www.fedramp.gov/notices/0011/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-05-27",
+    "title": "Initial Outcome of RFC-0025 Retrospective on the Public Comment Process",
+    "file": "notices/NTC-0011.md",
+    "sha256": "4056ef79faf7f0e4b946975c94b879659323b5a1b399d1bf6f739ce5ec966858",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0012/": {
+    "url": "https://www.fedramp.gov/notices/0012/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-06-03",
+    "title": "Initial Outcome of RFC-0031 Updated Incident Communications Procedures",
+    "file": "notices/NTC-0012.md",
+    "sha256": "f14c322f5fffa1835bf349487b0ef74c7f5607c8f1790e2e73c05d21e003d6a0",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0013/": {
+    "url": "https://www.fedramp.gov/notices/0013/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-06-16",
+    "title": "Initial Outcome of Rev5 Baseline RFCs (RFC-0026 through RFC-0030)",
+    "file": "notices/NTC-0013.md",
+    "sha256": "05a0baeb064eab16f01455005b794bb62ea5a5650f64ccf951031725a8cbb550",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0014/": {
+    "url": "https://www.fedramp.gov/notices/0014/",
+    "tier": "notice",
+    "cited_by": [
+      "agencies/support/cisa-directives.md:27"
+    ],
+    "fetched": "2026-11-20",
+    "published": "2026-06-16",
+    "title": "FedRAMP Response to CISA BOD 26-04 (Prioritizing Security Updates Based on Risk)",
+    "file": "notices/NTC-0014.md",
+    "sha256": "9c8f77b71628b726baa233232c0c844af1a9e84b8434ec5c5a2dca73ab632440",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0015/": {
+    "url": "https://www.fedramp.gov/notices/0015/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-07-07",
+    "title": "Emergency Test: FY26 Q4 FedRAMP Security Inbox Test",
+    "file": "notices/NTC-0015.md",
+    "sha256": "571642c3bd40f30d35617c397db9019aefa31e3c7200f1bf8f4dc925b3b89f52",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0016/": {
+    "url": "https://www.fedramp.gov/notices/0016/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-07-22",
+    "title": "Outcome from the FY26 Q4 FedRAMP Security Inbox Test",
+    "file": "notices/NTC-0016.md",
+    "sha256": "6c117ccf01bad4960031a60973fbfa361d7b5fb82f2fad9bfd5f7b5473171e62",
+    "changed_on": "2026-10-12"
+  },
+  "https://www.fedramp.gov/notices/0017/": {
+    "url": "https://www.fedramp.gov/notices/0017/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-11-10",
+    "title": "VDR/VER Migration Progress Reporting and Upcoming FY27 Q1 FedRAMP Security Inbox Test",
+    "file": "notices/NTC-0017.md",
+    "sha256": "8cdf2200141b693da2285adb6f7a3a67c44bf840949fa28e129e89d78f4d79ba",
+    "changed_on": "2026-11-20"
+  },
+  "https://www.fedramp.gov/notices/0018/": {
+    "url": "https://www.fedramp.gov/notices/0018/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-11-16",
+    "title": "Updates on the FedRAMP Board and Activities Proposed in RFC-0032, RFC-0033 & RFC-0034",
+    "file": "notices/NTC-0018.md",
+    "sha256": "50ac9ef40d0b008b430d9b4fb3b111c6318b0f144a3372e4c2d4244b375e4a27",
+    "changed_on": "2026-11-20"
+  },
+  "https://www.fedramp.gov/notices/0019/": {
+    "url": "https://www.fedramp.gov/notices/0019/",
+    "tier": "notice",
+    "cited_by": [],
+    "fetched": "2026-11-20",
+    "published": "2026-11-16",
+    "title": "Outcome of RFC-0032 Offerings By Government & Phase 4 Class G Pilot Announcement",
+    "file": "notices/NTC-0019.md",
+    "sha256": "1f219d5b926862cc691c32633298741cb511ab91f94b8b10400cbd59c4e38ce8",
+    "changed_on": "2026-11-20"
+  },
+  "https://www.whitehouse.gov/wp-content/uploads/2024/07/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.pdf": {
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2024/07/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.pdf",
+    "tier": "directive",
+    "cited_by": [
+      "authority/m-24-15/index.md:21"
+    ],
+    "fetched": "2026-11-20",
+    "title": "M-24-15 Modernizing the Federal Risk and Authorization Management Program",
+    "pdf": "directives/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.pdf",
+    "file": "directives/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.md",
+    "sha256": "267c769e42ad0896a3f64241e960fba7dea2aaee8341a8c2e4e0eeac2f859415",
+    "changed_on": "2026-09-16"
+  },
+  "https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf": {
+    "url": "https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf",
+    "tier": "directive",
+    "cited_by": [
+      "agencies/use/initial/index.md:15"
+    ],
+    "fetched": "2026-11-20",
+    "title": "OMB Circular A-130",
+    "pdf": "directives/a130revised.pdf",
+    "file": "directives/a130revised.md",
+    "sha256": "82f3833b175b51c27ad525e2d8a979c3cb1a1d6de6c8947814901577923d406d",
+    "changed_on": "2026-09-16"
+  }
+}

@@ -1,0 +1,858 @@
+# FedRAMP 2026 corpus: known gaps, contradictions and errata
+
+_Re-checked on 2026-09-16 against rules 2026.09.13.02, the 2026-09-14 markdown snapshot (built from rules@58487bda) and the 11 schemas in `corpus/schemas/`. It starts from the research team's 125 gap reports and 43 verifier concerns: items the corpus answers, tooling-only items and duplicates were removed._
+
+## How to use this list
+
+This file shows where the corpus runs out, contradicts itself, or is unclear. It never supplies the missing rule. If a question lands on one of these items, do not fill the gap from memory or from how FedRAMP worked before 2026.
+
+**Default way to answer**
+1. Quote both sources, or say plainly that the corpus is silent.
+2. Give the stricter reading and label it as the stricter reading.
+3. Say that FedRAMP has not resolved the point in the corpus. Where a FedRAMP decision is needed, the provider should ask FedRAMP directly; FedRAMP usually turns intermediaries away (`support.md:142-146`).
+
+**Conventions**
+- Bare paths are relative to `corpus/2026-markdown/`. `schemas/` means `corpus/schemas/`.
+- `R` means `python3 ~/.claude/skills/fedramp-specialist/scripts/rules.py`.
+- A rule ID cites the JSON record (`R rule <ID>`).
+- "Inference:" marks reasoning the corpus does not state.
+
+**Categories**
+
+| Category | Meaning |
+|---|---|
+| CONTRADICTION | Two corpus sources disagree. |
+| APPLICABILITY-MISMATCH | JSON metadata (subset classes, paths, status) disagrees with rule-level statements or rendered pages. |
+| DATE-CONFLICT | Effective dates or deadlines disagree or cannot all be true. |
+| NARRATIVE-VS-RULE | Guidance prose says something different from the rule text. |
+| SILENT | The corpus does not address a question practitioners will ask. |
+| ERRATUM | A typo, a wrong name or a broken pointer in the corpus itself. |
+
+Within each category, the items a CSP advisor is most likely to hit come first.
+
+**Keeping the list current.** FedRAMP can fix any of these items upstream. After `sync.sh --force`, check `changelog.md` and `R changed --since 2026-09-14` before presenting an item as still open. Remove an item once the corpus resolves it.
+
+### Reported gaps that the corpus does answer
+
+Do not present these as gaps:
+- **OSCAL.** A rule does name OSCAL: AGU-AGC-GRC lists "Open Security Controls Assessment Language (OSCAL)" and "JSON".
+- **Agency sponsor.** There is a narrative definition: "the agency that completes the first agency authorization used to support a FedRAMP Rev5 Agency Certification request" (`agencies/sponsoring/index.md:30`).
+- **Program path.** FRD-CPH defines Certification Path, including certification "directly from FedRAMP itself", so the Program path has a definition.
+- **Key Security Indicator.** The term has no FRD entry. The FRD purpose statement (JSON `FRD.info.purpose`) says plain-language meaning applies where no definition exists, and `providers/20x/key-security-indicators/index.md:14-23` explains the term.
+- **"FedRAMP authorized".** Where `scope.md` uses this phrase, it is an accepted alternate form: FRD-FCT lists "FedRAMP authorized" among the alts for FedRAMP Certified.
+- **Official JSON schemas.** They are bundled, including the advisor and assessor information schemas (`schemas/MANIFEST.json`).
+- **Board-designated scope exclusions.** The sixth M-24-15 out-of-scope category is restated at `scope.md:67-68`. What the corpus lacks is any list of designated categories (S19).
+- **Class A Ongoing Certification Reports.** CCM-OCR-AVL is mandatory for Class A through FRC-CLA-MFR, even though its own subset lists Classes B–D.
+- **Removed agency rules.** CCM-AGM-NAR, CCM-AGM-NFA, VER-AGM-DRE and VER-AGM-NFR were removed on 2026-06-25 as duplicates of AGU-AGC-NAI and AGU-AGC-NAR (`changelog.md:127`). Cite the AGU rules.
+- **Reported JSON quirks.** The quirks reported for FRC-APS-ATO (20x dates) and VER-FRP-ARP/ADV (affected party) are not present in the JSON.
+- **Force words in Class A lists.** For every rule named in FRC-CLA-MFR, FRC-CLA-RFR and FRC-CLA-OFR that has a Class A statement, that statement's force matches the list's force. CPO-CSF-CPM is the exception because it has no Class A statement (A6).
+- **Tool defects.** The rules.py problems (search coverage, the `party --full` subset label, control-ID matching) are fixed, and they were never corpus gaps.
+
+## Contents
+
+- [CONTRADICTION](#contradiction) — 8 items
+  - [C1. Class A suitability is described two ways](#c1-class-a-suitability-is-described-two-ways)
+  - [C2. "FedRAMP no longer uses impact levels", yet the corpus uses them](#c2-fedramp-no-longer-uses-impact-levels-yet-the-corpus-uses-them)
+  - [C3. Class A now, Rev5 Program Certification later?](#c3-class-a-now-rev5-program-certification-later)
+  - [C4. June 11, 2027 ends new applications or new certifications?](#c4-june-11-2027-ends-new-applications-or-new-certifications)
+  - [C5. Advisor website data: the rule's list and the schema's required fields differ](#c5-advisor-website-data-the-rules-list-and-the-schemas-required-fields-differ)
+  - [C6. Where to send notices: email or form](#c6-where-to-send-notices-email-or-form)
+  - [C7. Agency review of Ongoing Certification Reports: SHOULD or MUST](#c7-agency-review-of-ongoing-certification-reports-should-or-must)
+  - [C8. The changelog and the per-rule history disagree](#c8-the-changelog-and-the-per-rule-history-disagree)
+- [APPLICABILITY-MISMATCH](#applicability-mismatch) — 9 items
+  - [A1. Class A obligations sit inside subsets tagged Classes B–D](#a1-class-a-obligations-sit-inside-subsets-tagged-classes-bd)
+  - [A2. What a Class A certification package must contain](#a2-what-a-class-a-certification-package-must-contain)
+  - [A3. Initial Implementation listing rules have no class scope and no exit](#a3-initial-implementation-listing-rules-have-no-class-scope-and-no-exit)
+  - [A4. Moving between classes, especially on 20x](#a4-moving-between-classes-especially-on-20x)
+  - [A5. 20x Class D appears in rules but is not yet offered](#a5-20x-class-d-appears-in-rules-but-is-not-yet-offered)
+  - [A6. FRC-CLA-RFR still recommends a Rev5 rule to Class A](#a6-frc-cla-rfr-still-recommends-a-rev5-rule-to-class-a)
+  - [A7. OCR contents: "(if applicable)" versus required schema keys](#a7-ocr-contents-if-applicable-versus-required-schema-keys)
+  - [A8. The AGU (agency) family is marked "placeholder"](#a8-the-agu-agency-family-is-marked-placeholder)
+  - [A9. Generated 20x pages show an Agency path](#a9-generated-20x-pages-show-an-agency-path)
+- [DATE-CONFLICT](#date-conflict) — 9 items
+  - [D1. When "until next assessment" grace periods end](#d1-when-until-next-assessment-grace-periods-end)
+  - [D2. FRC-CLA-MFR requires VDR-CSO-DET before the VDR rules take effect](#d2-frc-cla-mfr-requires-vdr-cso-det-before-the-vdr-rules-take-effect)
+  - [D3. The listing rule requires a rule that is not yet effective for Rev5 or tagged for Class A](#d3-the-listing-rule-requires-a-rule-that-is-not-yet-effective-for-rev5-or-tagged-for-class-a)
+  - [D4. FedRAMP Ready conversion dates and criteria](#d4-fedramp-ready-conversion-dates-and-criteria)
+  - [D5. Lost Sponsor/Ready Conversion pipeline dates](#d5-lost-sponsorready-conversion-pipeline-dates)
+  - [D6. The Important Dates page conflicts with the ruleset dates](#d6-the-important-dates-page-conflicts-with-the-ruleset-dates)
+  - [D7. AFC and SCG dates predate the rules](#d7-afc-and-scg-dates-predate-the-rules)
+  - [D8. M-24-15 release year](#d8-m-24-15-release-year)
+  - [D9. The definitions grace date is earlier than their obtain date](#d9-the-definitions-grace-date-is-earlier-than-their-obtain-date)
+- [NARRATIVE-VS-RULE](#narrative-vs-rule) — 7 items
+  - [N1. "Every provider works with an independent assessor"](#n1-every-provider-works-with-an-independent-assessor)
+  - [N2. Listing obligations: the narrative asks for more, or different, than the rules](#n2-listing-obligations-the-narrative-asks-for-more-or-different-than-the-rules)
+  - [N3. "Multiple federal agency customers" versus "agency customers"](#n3-multiple-federal-agency-customers-versus-agency-customers)
+  - [N4. Agency add-on requirements: "expected and acceptable" versus AGU-AGC-NAR](#n4-agency-add-on-requirements-expected-and-acceptable-versus-agu-agc-nar)
+  - [N5. "Optional OSCAL" has no rule behind it](#n5-optional-oscal-has-no-rule-behind-it)
+  - [N6. "Every rule, every assessment" versus 3-year control rotation](#n6-every-rule-every-assessment-versus-3-year-control-rotation)
+  - [N7. A security assessment report in transformative-change notices](#n7-a-security-assessment-report-in-transformative-change-notices)
+- [SILENT](#silent) — 23 items
+  - [S1. How long a Class A certification lasts](#s1-how-long-a-class-a-certification-lasts)
+  - [S2. New certification for providers that run their own infrastructure after June 11, 2027](#s2-new-certification-for-providers-that-run-their-own-infrastructure-after-june-11-2027)
+  - [S3. How a provider finds an agency sponsor](#s3-how-a-provider-finds-an-agency-sponsor)
+  - [S4. FedRAMP review time, fees, appeals and total duration](#s4-fedramp-review-time-fees-appeals-and-total-duration)
+  - [S5. Mapping scanner severity to PAIN](#s5-mapping-scanner-severity-to-pain)
+  - [S6. What happens when SHOULD timeframes are missed](#s6-what-happens-when-should-timeframes-are-missed)
+  - [S7. Incident report clocks](#s7-incident-report-clocks)
+  - [S8. Who decides that a trust center is "FedRAMP-compatible"](#s8-who-decides-that-a-trust-center-is-fedramp-compatible)
+  - [S9. Existing Rev5 authorizations: class, transition and end date](#s9-existing-rev5-authorizations-class-transition-and-end-date)
+  - [S10. M-24-15 mechanisms with no mapping in the 2026 rules](#s10-m-24-15-mechanisms-with-no-mapping-in-the-2026-rules)
+  - [S11. Class A materials for a provider with a full Rev5 certification](#s11-class-a-materials-for-a-provider-with-a-full-rev5-certification)
+  - [S12. Advisor independence and disclosure](#s12-advisor-independence-and-disclosure)
+  - [S13. Whether an advisor may contact FedRAMP](#s13-whether-an-advisor-may-contact-fedramp)
+  - [S14. Keeping an advisor listing current, and where advisors appear](#s14-keeping-an-advisor-listing-current-and-where-advisors-appear)
+  - [S15. Advisors at Quarterly Reviews](#s15-advisors-at-quarterly-reviews)
+  - [S16. Assessor independence details and Recognition intake](#s16-assessor-independence-details-and-recognition-intake)
+  - [S17. Which assessor rules govern an optional Class A assessment](#s17-which-assessor-rules-govern-an-optional-class-a-assessment)
+  - [S18. How force words and provider-style dates bind agencies](#s18-how-force-words-and-provider-style-dates-bind-agencies)
+  - [S19. Statutory and M-24-15 duties that have no rule, and unlisted scope exclusions](#s19-statutory-and-m-24-15-duties-that-have-no-rule-and-unlisted-scope-exclusions)
+  - [S20. Sunset of the FedRAMP Authorization Act](#s20-sunset-of-the-fedramp-authorization-act)
+  - [S21. Documents the corpus relies on but does not contain](#s21-documents-the-corpus-relies-on-but-does-not-contain)
+  - [S22. Undated future milestones](#s22-undated-future-milestones)
+  - [S23. Schema versioning](#s23-schema-versioning)
+  - [S24. KEV due dates versus BOD 26-04 Table 1](#s24-kev-due-dates-versus-bod-26-04-table-1)
+- [ERRATUM](#erratum) — 10 items
+  - [E1. Nonexistent rule ID "IFP-APP-AFC"](#e1-nonexistent-rule-id-ifp-app-afc)
+  - [E2. "FedRAMP Certification Act"](#e2-fedramp-certification-act)
+  - [E3. Example rule ID "VDR-RPT-VDT"](#e3-example-rule-id-vdr-rpt-vdt)
+  - [E4. The accepted-vulnerability definition points to the wrong family](#e4-the-accepted-vulnerability-definition-points-to-the-wrong-family)
+  - [E5. "Accepted Weaknesses" versus Accepted Vulnerability](#e5-accepted-weaknesses-versus-accepted-vulnerability)
+  - [E6. FRC-CCL-DCC note says "with" where "without" is meant](#e6-frc-ccl-dcc-note-says-with-where-without-is-meant)
+  - [E7. Listing form names do not match](#e7-listing-form-names-do-not-match)
+  - [E8. Legacy or wrong names in narrative and guidance](#e8-legacy-or-wrong-names-in-narrative-and-guidance)
+  - [E9. Typos in rule and definition text](#e9-typos-in-rule-and-definition-text)
+  - [E10. Navigation text points to files and subsets that do not exist](#e10-navigation-text-points-to-files-and-subsets-that-do-not-exist)
+
+## CONTRADICTION
+
+### C1. Class A suitability is described two ways
+- **Evidence.**
+  - Provider guidance says Class A Certifications "include adequate information for most non-sensitive use cases and some Low, Moderate, or High security objectives" (`providers/start/class.md:101`).
+  - Agency guidance says Class A is "Adequate for use in pilots, during configuration and testing, or for extremely low or negligible risk use cases" (`agencies/use/classes.md:56`).
+  - Neither table is a rule. The only rule on agency use of Class A is AGU-USE-CLA: agencies SHOULD NOT authorize Class A use for more than 12 months unless the offering is "actively seeking" Class B, C, or D.
+- **Consequence.** A provider told that Class A covers some Moderate or High use may meet agency buyers who have been told it covers pilots and negligible-risk use only.
+- **How to answer meanwhile.** Quote both tables and AGU-USE-CLA. For sales planning, use the agency table, which is the narrower reading. The authorizing official makes the call (`providers/start/class.md:95-97`). FedRAMP has not reconciled the two tables.
+
+### C2. "FedRAMP no longer uses impact levels", yet the corpus uses them
+- **Evidence.**
+  - `providers/start/advisor.md:85` calls an advisor who talks about impact levels (Low, Moderate, High) "an immediate warning", "because FedRAMP no longer uses that terminology".
+  - The rest of the corpus still uses the terms:
+    - FRD-SCT defines Security Category and lists "impact level" and "impact levels" as alternate forms (`definitions.md:955`, `:960`).
+    - CDS-CSO-PUB requires a service list with security categories.
+    - FRC-CLA-ASF accepts FedRAMP Rev5 "at any historical Impact Level" and GovRAMP "at any Impact Level".
+    - Both class tables are written in Low/Moderate/High terms (`providers/start/class.md:95-104`; `agencies/use/classes.md:54-59`).
+    - `providers/updating/changes.md:32` maps Impact Levels to Certification Classes and says agencies must still set impact levels under FIPS 200.
+- **Consequence.**
+  - Advisory copy that leads with impact levels trips the red-flag warning.
+  - Copy that avoids the terms entirely cannot explain security categories or FRC-CLA-ASF.
+- **How to answer meanwhile.**
+  - Use "Certification Class" for the FedRAMP certification level.
+  - Use "security category" (FRD-SCT) for categorizing data and services, and "impact level" only for the agency's own system.
+  - Never describe a FedRAMP Certification as being "at" an impact level. Classes do not map one-to-one to impact levels (`providers/start/class.md:76-78`).
+
+### C3. Class A now, Rev5 Program Certification later?
+- **Evidence.**
+  - FRC-CLA-MFR's note says the Key Security Indicators are required for Class A "even if the provider intends to pursue a Rev 5 Program Certification path in the future" (added 2026-07-14, `changelog.md:67`).
+  - FRC-CSO-POP says Providers MUST NOT seek both a Rev5 Program Certification and a 20x Program Certification for the same offering. Its note permits a Rev5 Agency Certification alongside a 20x Program Certification, though it is "strongly discouraged".
+  - `providers/start/path.md:35` names the Agency path as the route from 20x Class A to Rev5 Class B, C, or D.
+  - Rev5 Program pipelines are limited to Lost Sponsor/Ready Conversion cases and close on June 11, 2027 (`providers/start/path.md:58-59`, `:73-91`).
+- **Consequence.** A client planning "20x Class A, then Rev5 Program Class B" may be planning something FRC-CSO-POP forbids. Inference: this depends on whether "seek both" also covers seeking one while holding the other.
+- **How to answer meanwhile.** Stricter reading: do not plan a Rev5 Program Certification for an offering that holds or is seeking a 20x Program Certification. Move to Rev5 by the Agency path (`providers/start/path.md:35`), or stay on 20x and upgrade (A4). FRC-CSO-POP does not say whether holding one certification while seeking the other counts as seeking both.
+
+### C4. June 11, 2027 ends new applications or new certifications?
+- **Evidence.**
+  - "Stop accepting any new FedRAMP Rev5 Certifications on June 11, 2027" (`providers/updating/changes.md:38`).
+  - Other pages speak of applications:
+    - "stop accepting applications for new FedRAMP Rev5 Certifications" (`providers/rev5/index.md:14`)
+    - "no longer accept applications" (`timeline.md:28`)
+    - "No new applications ... will be accepted" (`providers/updating/deadlines/index.md:32`)
+  - Agencies are told to reach "the FedRAMP submission stage before the Rev5 application cutoff" (`agencies/sponsoring/index.md:26`).
+- **Consequence.** The corpus does not say what happens to a Rev5 application that is submitted before June 11, 2027 but not yet decided on that date.
+- **How to answer meanwhile.** Most sources say the cutoff applies to applications, so a Rev5 application must be submitted before June 11, 2027. The stricter plan is to have the certification decided by that date. FedRAMP offers only a 30-day goal for an initial decision, with no SLA (`providers/implement/get-certified.md:47-52`), so leave margin.
+
+### C5. Advisor website data: the rule's list and the schema's required fields differ
+- **Evidence.**
+  - MKT-CAS-WEB (MUST, Advisors) requires a website that publicly supplies, "in consistent machine-readable and human-readable formats":
+    - a general description of the service
+    - contact information
+    - the types of services offered
+    - optionally, customer attestations or references
+  - The rule names the schema `fedramp-advisor-information-schema-2026-06-24.json`. That schema requires `advisorName`, `logo`, `serviceDescription`, `contactInformation` and `servicesOffered` (`schemas/fedramp-advisor-information-schema-2026-06-24.json`). Name and logo are not on the rule's list.
+  - FRC-CSO-JSN, the rule that requires JSON to validate against its schema, binds only Providers. No advisor rule says the advisor JSON must validate.
+- **Consequence.** An advisor file that covers everything on the rule's list can still fail the official schema.
+- **How to answer meanwhile.** Stricter reading, and our practice: publish advisor JSON that validates against the bundled schema, so it includes name and logo, plus a human-readable page with the same facts. The duty to validate is an inference, not rule text.
+
+### C6. Where to send notices: email or form
+- **Evidence.**
+  - **General support.** `support.md:166-173` says web forms are not yet available on that page, tells readers to use info@fedramp.gov "in the interim", and says email support for private entities will end "in the near term", with no date.
+  - **Rules that name forms.** Many rules name help.fedramp.gov forms: AFC-CSO-NOC, CDS-UTC-AAD, FRC-APP-AFC, MKT-CSO-PML, MKT-CAS-LRQ, MKT-IAS-LRQ, REC-IAS-AFI, REC-IAS-CFI, AGU-AGC-NAA, AGU-AGC-NAI and AGU-USE-NFC. MKT-CSO-PML's note says FedRAMP "does not accept applications for a FedRAMP Marketplace Listing via email!"
+  - **Agency concerns.** `agencies/support/concerns.md:21` tells agencies to email info@fedramp.gov about compliance concerns, but AGU-USE-NFC names the "Report Concerns on Ongoing Certifications" form.
+  - **Agency additional requirements.** AGU-AGC-NAR and AGU-AGC-TPP name info@fedramp.gov for the demonstrable-need notice. AGU-AGC-NAI names a form whose title covers "Additional Information, Security Requirements, or Certification Change". CDS-CSF-TCM names info@fedramp.gov.
+- **Consequence.** A notice sent through the wrong channel may not count, for example a listing request sent by email.
+- **How to answer meanwhile.**
+  - Use the channel in the specific rule's notification field (`R rule <ID>` prints it). Where a rule names a form, use the form.
+  - For help that no rule covers, info@fedramp.gov is the only channel the corpus currently gives. Mention that FedRAMP is moving away from email.
+
+### C7. Agency review of Ongoing Certification Reports: SHOULD or MUST
+- **Evidence.**
+  - AGU-USE-ROR: Agencies SHOULD review each Ongoing Certification Report. It covers Classes A–D and is effective 2026-07-04.
+  - CCM-AGM-ROR: Agencies MUST review each Ongoing Certification Report, in nearly identical words. It covers Classes B–D only, with these dates:
+    - 20x: obtain 2026-07-04, maintain 2027-01-01
+    - Rev5: obtain 2027-01-01, maintain 2027-04-02, grace 2027-10-01
+  - The 2026-06-25 release removed other duplicate CCM and VER agency rules but kept this pair (`changelog.md:127`).
+- **Consequence.** Agencies, and providers planning Quarterly Reviews, cannot tell whether OCR review is mandatory.
+- **How to answer meanwhile.** For Class B–D offerings, the stricter reading is CCM-AGM-ROR (MUST) from its track's dates. For Class A, only AGU-USE-ROR (SHOULD) applies. Quote both rules and say FedRAMP has not reconciled them.
+
+### C8. The changelog and the per-rule history disagree
+- **Evidence.**
+  - **Release 2026.09.13.02** (`changelog.md:38-56`) lists these changes:
+    - AGU-USE-ABU
+    - CCM-QTR-SAR timeframe metadata
+    - the Rev5 grace move to 2027-07-01 for CPO-CSO-OVR, CPO-CSO-MTD, CPO-CSO-OSA and CPO-CSF-CPM
+    - class narrowing for CPO-CSF-CPM and FRC-CCL-UCC/DCC/DNP
+    - timeframe metadata for IVV-CSF-MCA, MKT-CAS-RFR, MKT-IIP-DLA and VDR-TFR-NMV
+
+    None of these appears in the rules' `updated` history. `R changed --since 2026-09-01` returns only IEC-CSO-OIR, CCM-OCR-AVL, AGU-AGC-LIA and five FRD force definitions.
+  - **Release 2026.07.14.01** lists edits to FRD-PAI and FRC-CSO-PKG (`changelog.md:64-65`) that their histories lack.
+  - **Launch.** The changelog says it covers releases "after June 23, 2026" (`changelog.md:12`), but it has no entry for the 2026-06-24 launch.
+- **Consequence.** Relying on `R changed` alone understates what moved. A date or class change can be missed.
+- **How to answer meanwhile.** For "what changed" questions, read both sources and treat a change listed in either one as real. For the current state, read the dates and applicability directly (`R dates`, `R rule`) instead of relying on the histories.
+
+## APPLICABILITY-MISMATCH
+
+### A1. Class A obligations sit inside subsets tagged Classes B–D
+- **Evidence.**
+  - `rules.md:63` says class applicability "is universal by default". In the JSON, however, 33 of the 45 family-level subsets list Classes B–D only.
+  - **Class A statements in B–D subsets.** These 22 rules carry Class A statements although their subsets list B–D:
+    - CCM-QTR-MTG
+    - CDS-CSO-AVR, CDS-CSO-PSM
+    - CMU-CSO-UVM
+    - CPO-CSO-OSA
+    - FRC-CSX-VVK, FRC-CSX-MOT, FRC-CSX-VVR
+    - IEC-CSO-IIR, IEC-CSO-OIR, IEC-CSO-FIR
+    - IVV-CSO-FIA, IVV-CSX-AIA
+    - SDR-CSX-KMT
+    - VDR-TFR-PDD, VDR-TFR-PCD, VDR-TFR-PVR, VDR-TFR-PSD
+    - VER-TFR-MRH, VER-TFR-EVU, VER-TFR-IRI, VER-TFR-NRI
+
+    VDR-TFR-MVX (20x) has the same pattern.
+  - **AFC-FRP-ERT.** This FedRAMP obligation sits in a B–D subset yet sets a Class A default timeframe (5th business day).
+  - **FRC-CLA-MFR's list.** Every non-FRC rule that FRC-CLA-MFR makes mandatory for Class A sits in a subset tagged B–D:
+    - MAS-CSO-IIR
+    - CDS-CSO-PUB, CDS-CSO-UTC, CDS-UTC-AAD
+    - AFC-CSO-INB, AFC-CSO-RCV, AFC-CSO-CRA
+    - IEC-CSO-EFR, IEC-CSO-FIR
+    - VDR-CSO-DET
+    - CCM-OCR-AVL, CCM-OCR-NRD
+    - IVV-CSX-AIA
+- **Consequence.** Filtering by subset applicability drops real Class A duties. For example, IEC-CSO-FIR is MUST for Class A.
+- **How to answer meanwhile.**
+  - Build the Class A obligation set from the FRC-CLA rules plus the lists in FRC-CLA-MFR (MUST), FRC-CLA-RFR (SHOULD) and FRC-CLA-OFR (MAY), plus the seven KSIs that FRC-CLA-MFR names. `reference/20x/a/` renders this set.
+  - Where a listed rule has a Class A statement, quote that statement.
+  - Never infer "not applicable to Class A" from subset metadata alone.
+
+### A2. What a Class A certification package must contain
+- **Evidence.**
+  - FRC-CSO-PKG (MUST, Classes A–D, on the FRC-CLA-MFR list) requires a package with three parts:
+    - offering information "following CPO-CSO-OVR"
+    - implementation, validation and assessment information "as defined in SDR-CSO-FRR"
+    - a real or example OCR "following CCM-OCR-AVL"
+  - CPO-CSO-OVR and SDR-CSO-FRR sit in subsets tagged B–D, and neither appears on the FRC-CLA-MFR list.
+  - FRC-CLA-MFR asks for "the appropriate artifacts or information mapping for all rules". Its note asks for "a sufficiently detailed summary", not "see SOC 2 report".
+  - For FRC-CLA-RFR (SHOULD) and FRC-CLA-OFR (MAY) items, the corpus does not say what "address" requires beyond the force definitions (FRD-SHD, FRD-MAY).
+- **Consequence.** It is unclear whether a Class A package needs a full, schema-valid Certification Package Overview and Security Decision Record, or a lighter mapping document. The SDR schema requires `fedRampRequirements`.
+- **How to answer meanwhile.** Stricter reading:
+  - Supply the three schema-valid documents:
+    - a Certification Package Overview
+    - a Security Decision Record covering the FRC-CLA rules, the FRC-CLA-MFR rules and the seven KSIs
+    - a real or example OCR
+
+    FRC-CSO-JSN applies to all classes and is on the FRC-CLA-MFR list.
+  - Record a decision for every FRC-CLA-RFR and FRC-CLA-OFR item. FRD-SHD says SHOULD decisions MUST be explained; FRD-MAY says MAY decisions SHOULD be explained.
+  - Say that FedRAMP has not stated whether a lighter mapping is enough.
+
+### A3. Initial Implementation listing rules have no class scope and no exit
+- **Evidence.**
+  - The IIP subset (MKT-IIP-AGU, MKT-IIP-DCP, MKT-IIP-DLA) lists types and paths but an empty class list (`R rule MKT-IIP-DLA`).
+  - MKT-IIP-DLA: Providers MUST show that an assessment for Class B, C, or D "has been scheduled within 2 years of initial listing in the Initial Implementation Phase". Otherwise FedRAMP removes the listing until a scheduled assessment is shown.
+  - Nothing says whether an offering that obtains a Class A Certification leaves the Initial Implementation Phase.
+  - FRC-APP-MLF requires MKT-IIP-AGU and MKT-IIP-DCP before applying, but does not list MKT-IIP-DLA.
+- **Consequence.** A Class A-certified client cannot tell whether its listing is at risk at the 2-year mark if no Class B–D assessment is scheduled.
+- **How to answer meanwhile.** Stricter reading: assume MKT-IIP-DLA keeps running after Class A certification, and schedule a Class B–D assessment within 2 years of the initial listing. This matches AGU-USE-CLA's "actively seeking" condition (S1). Say FedRAMP has not addressed the point.
+
+### A4. Moving between classes, especially on 20x
+- **Evidence.**
+  - **The class-change rules are narrowly scoped.** FRC-CCL-UCC (MUST apply for a new Certification to upgrade), FRC-CCL-DCC (MUST apply to downgrade) and FRC-CCL-DNP (SHOULD give 120 days' notice) apply only to Rev5, Agency path, Classes B–D (`changelog.md:46`).
+  - **Their notes still describe Class A moves**, such as "from A to B, C, or D" and moves down to A. Class A exists only on the 20x Program path (FRC-CLA subset).
+  - **The narrative recommends upgrading.** It suggests starting at Class A and upgrading later (`providers/start/class.md:38-41`; `providers/start/index.md:35`), and moving from 20x Class C to 20x Class D (`providers/start/type.md:39-42`).
+  - **SCN-CSO-EVA** (Classes B–D) says a class change "requires a new assessment and cannot be done under the Significant Change Notification rules".
+  - No rule covers a 20x class change.
+- **Consequence.** No rule says how a 20x Class A offering becomes Class B, or how a 20x Class B offering moves up or down.
+- **How to answer meanwhile.** Inference, by analogy to FRC-CCL (label it as such):
+  - Treat an upgrade as a new application that meets every target-class rule in advance. That includes a fresh independent assessment within 3 months (FRC-APP-FIA, MUST for B–D) and a Marketplace listing (FRC-APP-MLF).
+  - Give all necessary parties 120 days' notice before any downgrade.
+
+### A5. 20x Class D appears in rules but is not yet offered
+- **Evidence.**
+  - The narrative says 20x Class D is "Coming In 2027" (`providers/start/path.md:44`), with a pilot in late 2026 and availability in early 2027 (`providers/start/type.md:37-42`). `reference/20x/` has folders `a`, `b` and `c` only.
+  - Several 20x rules already carry Class D statements:
+    - FRC-CSX-VVK: at least 4 automated methods per KSI
+    - FRC-CSX-MOT and FRC-CSX-VVR
+    - CPO-CSX-CPM and IVV-CSX-AIA
+    - SDR-CSX-KMT: specifics "to be set during the 20x Phase 4 Pilot"
+  - VDR-TFR-MVX, the 20x machine verification cadence, has Class A, B and C statements only.
+- **Consequence.** A 20x Class D plan built from rule text has a missing cadence (VDR-TFR-MVX) and a placeholder (SDR-CSX-KMT).
+- **How to answer meanwhile.** 20x Class D is not available as of this snapshot. Present its statements as published direction, not a usable profile. Do not extrapolate a Class D cadence for VDR-TFR-MVX from Class C's 3 days.
+
+### A6. FRC-CLA-RFR still recommends a Rev5 rule to Class A
+- **Evidence.**
+  - FRC-CLA-RFR lists CPO-CSF-CPM ("Certification Package Maintenance for Rev5"), and `reference/20x/a/related.md:404` still renders it.
+  - The corpus has since moved that rule away from Class A:
+    - 2026-07-01: "All class a packages will use the 20x rules" (`changelog.md:102`).
+    - 2026-07-14: the rule's Class A variant was removed because "Class A certifications are now handled under 20x" (`changelog.md:66`).
+    - 2026-09-13: its subset was narrowed to Classes B–D (`changelog.md:45`).
+- **Consequence.** A Class A provider reading FRC-CLA-RFR finds a Rev5 rule with no Class A statement.
+- **How to answer meanwhile.** For Class A package maintenance, use CPO-CSX-CPM (Class A: SHOULD), which is also on the FRC-CLA-RFR list. Treat CPO-CSF-CPM as not applicable to Class A, per the changelog, and note the leftover entry.
+
+### A7. OCR contents: "(if applicable)" versus required schema keys
+- **Evidence.**
+  - Since 2026-09-13, CCM-OCR-AVL (MUST; mandatory for Class A through FRC-CLA-MFR) requires its listed summaries "(if applicable)". Its history says this depends "on the FedRAMP Certification Type or Class".
+  - No rule says which items apply to which type or class.
+  - The OCR schema requires a key for each listed topic: `certificationDataChanges`, `plannedCertificationDataChanges`, `acceptedVulnerabilities`, `transformativeChanges`, `updatedRecommendations`, `activeAgencies` and `reportableIncidents`. An empty incidents array attests that no incidents occurred (`schemas/fedramp-ongoing-certification-report-schema-2026-06-24.json`).
+- **Consequence.** The accepted-vulnerability rule (VER-TFR-MAV) and the transformative-change rules (SCN-TRF) are tagged B–D and appear on no Class A list. A Class A provider therefore cannot tell what to put in those fields.
+- **How to answer meanwhile.** Stricter reading (inference): include every schema key. Where a topic does not apply, give an empty value and a one-line explanation in the human-readable report.
+
+### A8. The AGU (agency) family is marked "placeholder"
+- **Evidence.** In the JSON, `FRR.AGU.info.status` is `placeholder`, while `effective.is` is `required` with every date set to 2026-07-04 (`R family AGU`). Every other family is `stable`. The rendered page shows AGU as Required, with no caveat (`agencies/rules/agency-use.md:21-26`).
+- **Consequence.** The agency rules may change more than the other families.
+- **How to answer meanwhile.** Treat the AGU rules as in force, since their effective status is required. Mention the placeholder flag when an agency or provider will build a process on them, and re-check after each sync.
+
+### A9. Generated 20x pages show an Agency path
+- **Evidence.**
+  - Some FRC subset headers on the generated 20x pages read "Path: Program, Agency": `reference/20x/a/fedramp-certification.md:38`, `:335` and `reference/20x/b/fedramp-certification.md:38`, `:155`. These subsets carry shared metadata for both tracks.
+  - FRD-CPH says the Agency path "is only available for FedRAMP Rev5", and `providers/start/path.md:41-44` marks the 20x Agency path "Unavailable".
+- **Consequence.** Readers of the class-filtered 20x pages may think a 20x Agency path exists.
+- **How to answer meanwhile.** 20x is Program path only. Cite FRD-CPH and `providers/start/path.md:41-44`.
+
+## DATE-CONFLICT
+
+### D1. When "until next assessment" grace periods end
+- **Evidence.**
+  - **Hard cap versus assessment-based graces.**
+    - `providers/updating/deadlines/index.md:33` says all grace periods expire on February 1, 2028.
+    - Many graces instead end "On the first FedRAMP independent assessment started after" a date:
+      - 20x: CCM, CDS, CMU, CPO, FRC, IEC, IVV, MAS, SCN and SDR, after 2027-01-01 (`providers/updating/deadlines/20x.md:20-29`)
+      - Rev5: FRC, IVV and MAS after 2027-01-01, CPO after 2027-07-01, and SDR after 2027-08-01 (`providers/updating/deadlines/rev5.md:21-29`)
+    - An annual cycle can put that first assessment after 2028-02-01.
+  - **"Completed" versus "started".** The same page says these graces "coincide with the next completed FedRAMP independent assessment" (`providers/updating/deadlines/index.md:46`). Release 2026.06.25.01 changed "completed" to "started" (`changelog.md:118`), and the generated tables say "started".
+  - **Timing within the assessment.** Nothing says whether the rules must be followed when that assessment starts or only verified by its end.
+  - **No extensions.** The page says there are no extensions past the default grace period (`providers/updating/deadlines/index.md:48-57`).
+- **Consequence.** A provider whose next assessment starts in late 2027 or later cannot tell whether its grace runs past February 1, 2028.
+- **How to answer meanwhile.** Stricter reading: grace ends at the earlier of two dates:
+  - the start of the first independent assessment after the listed date
+  - February 1, 2028
+
+  The provider should already follow the rules when that assessment starts. "Started" is the current text; the changelog says the change keeps the rules from shifting mid-assessment. Say FedRAMP has not addressed the interaction.
+
+### D2. FRC-CLA-MFR requires VDR-CSO-DET before the VDR rules take effect
+- **Evidence.**
+  - FRC-CLA-MFR (20x obtain date 2026-07-04) makes VDR-CSO-DET mandatory for Class A applicants.
+  - The VDR family's obtain and maintain dates are 2026-12-07, with grace to 2027-03-07, on both tracks (`R dates --family VDR`; `providers/updating/deadlines/20x.md:18`).
+  - The Class A pipeline opened on August 3, 2026 (`timeline.md:24`).
+- **Consequence.** Class A applicants between August 3 and December 7, 2026 cannot tell whether vulnerability detection is already required.
+- **How to answer meanwhile.** Stricter reading: FRC-CLA-MFR's MUST applies now, because it is an FRC rule in force and it names VDR-CSO-DET explicitly. Quote both dates.
+
+### D3. The listing rule requires a rule that is not yet effective for Rev5 or tagged for Class A
+- **Evidence.**
+  - MKT-CSO-MLR is MUST for Classes A–D, effective 2026-07-04 with no grace. It requires CDS-CSO-PUB before a provider applies for, or updates, a Marketplace listing.
+  - CDS-CSO-PUB's Rev5 obtain date is 2027-01-01 (maintain 2027-08-01, grace 2028-02-01), and its subset lists Classes B–D.
+  - FRC-APP-MLF makes the listing a precondition of applying.
+- **Consequence.** Rev5 listing applicants before 2027 face a MUST that points to a rule not yet in force for them.
+- **How to answer meanwhile.** Stricter reading: meet CDS-CSO-PUB's public-information list, in human-readable and JSON form, before any listing request, whatever the track or class. For Class A, FRC-CLA-MFR requires CDS-CSO-PUB anyway.
+
+### D4. FedRAMP Ready conversion dates and criteria
+- **Evidence.**
+  - FRC-CSF-RDY (MUST) says Ready holders must convert "by whichever of the follow dates is later": the expiration of their annual assessment or November 17, 2026. Legacy Ready status is removed on December 31, 2027.
+  - The rule sits in the Rev5-specific subset (Rev5, Classes B–D), whose obtain and maintain dates are 2027-01-01, after its own deadline.
+  - Its note recommends converting to 20x Class A, which that subset does not cover.
+  - Its note says offerings that "do not meet conversion criteria" become Legacy FedRAMP Ready. No conversion criteria are defined, apart from the pipeline eligibility list at `providers/start/path.md:81-89`.
+  - `timeline.md:23` says no Ready submissions are accepted after July 28, 2026.
+- **Consequence.** Ready holders cannot tell whether November 17, 2026 binds before the rule is effective, or what counts as converting.
+- **How to answer meanwhile.**
+  - Stricter reading: the later of November 17, 2026 and the annual-assessment expiration binds now, and converting means obtaining a FedRAMP Certification (the rule's words).
+  - For the Class A route, cite FRC-CLA-ASF (accepts FedRAMP Ready "at any historical Impact Level" within 12 months) and FRC-CLA-EAM (Readiness Assessment Report and Security Assessment Plan).
+
+### D5. Lost Sponsor/Ready Conversion pipeline dates
+- **Evidence.**
+  - **What the page says.** `providers/start/path.md:73-97` describes the pipeline:
+    - opens August 10, 2026
+    - "CR26 Grace Period Ends: February 19, 2027"
+    - eligibility window January 2025 to March 2026
+    - applicants agree "to follow all updated rules for FedRAMP Rev5 by February 19, 2027" (`:91`)
+  - **A second date on the same page.** `providers/start/path.md:66-70` says all rules become mandatory on January 1, 2027 for any pipeline applicant "that did not apply prior to that date".
+  - **Mismatch with the rulesets.** Neither date matches any Rev5 ruleset grace date, which are fixed dates from 2026-07-01 to 2028-02-01 or the next assessment (`providers/updating/deadlines/rev5.md:15-29`).
+  - **Missing source.** No rule codifies the pipeline. It rests on public notice NTC-0008 (`providers/start/path.md:75`). The corpus does not contain that notice; it is now bundled as a secondary source at `corpus/secondary/notices/NTC-0008.md`.
+  - **Stale wording.** The page still opens with "Two extremely limited ... pipelines" (`:58`), although release 2026.07.06.01 merged them into one (`changelog.md:77-78`).
+- **Consequence.** Pipeline applicants cannot reconcile February 19, 2027 with the ruleset grace dates.
+- **How to answer meanwhile.**
+  - For pipeline applicants, the more specific and stricter date is February 19, 2027 for full Rev5 rule compliance. Those applying on or after January 1, 2027 must comply at application.
+  - Treat it as one pipeline with two eligibility forms (`providers/start/path.md:93-97`).
+  - FedRAMP confirms eligibility. The underlying notice, NTC-0008, is outside the corpus. Quote the bundled copy, labelled secondary, if the client needs its wording.
+
+### D6. The Important Dates page conflicts with the ruleset dates
+- **Evidence.**
+  - **July 4, 2026.** `timeline.md:21` calls this date "Optional Early Adoption". Yet most 20x families have an obtain date of 2026-07-04, and new 20x applications "MUST follow all applicable" rules from then (`providers/updating/deadlines/index.md:29`). MKT, REC and AGU are fully in force from 2026-07-04 with no grace.
+  - **January 1, 2027.** `timeline.md:27` says providers must follow the rules "Over the next year", but Rev5 graces run to 2028-02-01 (`providers/updating/deadlines/rev5.md:28`).
+  - **Missing dates.** The page omits:
+    - 2026-11-17 (FRC-CSF-RDY)
+    - 2026-12-07 and 2027-03-07 (VDR/VER)
+    - 2027-12-31 (Ready status removed)
+    - 2028-02-01 (all graces expire)
+    - 2028-12-31: CR26 practices expire (`providers/updating/deadlines/index.md:62`), and existing Rev5 Certifications stay active "until at least" this date (`providers/updating/changes.md:40`)
+- **Consequence.** A plan built from `timeline.md` alone misses binding dates.
+- **How to answer meanwhile.** Take dates from `R dates` and `providers/updating/deadlines/{20x,rev5}.md`. Use `timeline.md` only for pipeline openings.
+
+### D7. AFC and SCG dates predate the rules
+- **Evidence.**
+  - AFC (obtain and maintain 2026-01-05) and SCG (2026-03-01) both have grace ending 2026-07-01 and no optional-adoption date (`providers/updating/deadlines/20x.md:15-16`).
+  - These dates precede the 2026-06-24 launch recorded in every rule history.
+  - The corpus does not explain how they applied before publication, or whether any 20x certifications existed before launch.
+- **Consequence.** Minor: both families are past grace today.
+- **How to answer meanwhile.**
+  - AFC and SCG are fully in force now for Classes B–D.
+  - For Class A, AFC-CSO-INB, AFC-CSO-RCV and AFC-CSO-CRA apply through FRC-CLA-MFR.
+  - Do not speculate about enforcement before launch.
+
+### D8. M-24-15 release year
+- **Evidence.**
+  - One footnote says M-24-15 "was released on July 25, 2025" (`authority/law/agencies.md:59`).
+  - Every other source says July 25, 2024: `authority/m-24-15/index.md:15` and `:25`, `authority/law/index.md:18`, `authority/rescinded-2011-fedramp-memo.md:16` and `providers/updating/index.md:28`.
+  - The same footnote's own deadline, January 21, 2025, is 180 days after July 25, 2024 (inference).
+- **Consequence.** Minor. A reader may misdate the memo.
+- **How to answer meanwhile.** July 25, 2024. The 2025 date is a typo.
+
+### D9. The definitions grace date is earlier than their obtain date
+- **Evidence.** `FRD.info.effective.date.grace.default` is 2026-05-04, before the FRD obtain and maintain date of 2026-07-04 (rules JSON, `FRD.info`).
+- **Consequence.** Negligible.
+- **How to answer meanwhile.** Definitions bind whenever a rule that uses them applies. Ignore the grace value.
+
+## NARRATIVE-VS-RULE
+
+### N1. "Every provider works with an independent assessor"
+- **Evidence.**
+  - **Narrative.**
+    - "All cloud service providers work with an independent assessor" (`providers/start/advisor.md:21`).
+    - Provider responsibilities include "Partnering with an independent assessment service for initial and ongoing assessment" (`responsibilities/providers.md:26`).
+  - **Rules.**
+    - For Class A, an assessment by a FedRAMP Recognized assessor is optional: FRC-CLA-IVV (MAY), FRC-APP-FIA Class A (MAY) and IVV-CSO-FIA Class A (MAY).
+    - `providers/implement/index.md:52` also says "You can skip this for a Class A".
+    - Class A still rests on an outside assessment:
+      - FRC-CLA-ASF requires the alternative framework certification "including an independent assessment if applicable".
+      - IVV-CSX-AIA Class A requires meeting "the expectations of their underlying alternative security framework".
+- **Consequence.** Class A clients may budget for a FedRAMP Recognized assessor they do not need.
+- **How to answer meanwhile.**
+  - The rules govern. A Recognized assessor is optional for Class A and required for Classes B–D (FRC-APP-FIA, IVV-CSO-FIA).
+  - Class A still depends on the SOC 2 Type II, GovRAMP or Rev5 assessment behind it.
+
+### N2. Listing obligations: the narrative asks for more, or different, than the rules
+- **Evidence.**
+  - **Narrative** (`providers/implement/marketplace/index.md`):
+    - "You will need a basic FedRAMP-compatible Trust Center" (`:38`)
+    - "beginning an assessment to receive a FedRAMP Certification of some kind within 2 years" (`:43-45`)
+  - **Rules.**
+    - MKT-CSO-MLR requires only CDS-CSO-PUB (public information). The CDS-CSO-PUB note says that information "generally" goes on a public webpage or in a trust center.
+    - MKT-IIP-DCP requires progress updates in "their Trust Center or website".
+    - MKT-IIP-DLA requires an assessment for Class B, C, or D to be "scheduled" within 2 years.
+- **Consequence.** "Some kind" of certification suggests a Class A path meets the deadline, but the rule says Class B, C, or D, and "scheduled".
+- **How to answer meanwhile.**
+  - Quote MKT-IIP-DLA: a scheduled Class B–D assessment within 2 years.
+  - Treat a trust center as expected at listing. This is the stricter reading and comes from the narrative, not the listing rule.
+  - See A3 for Class A.
+
+### N3. "Multiple federal agency customers" versus "agency customers"
+- **Evidence.**
+  - **Narrative.** `providers/index.md:19-23` requires "government-wide use cases": direct use "by multiple federal agency customers".
+  - **Rule.** MKT-IIP-AGU requires direct use "by agency customers" or indirect use. Its note excludes services used only to meet other compliance requirements, such as CMMC, that do not also meet one of these use cases.
+  - **Scope.** Separately, systems used only for a single agency's operations are out of scope (`scope.md:50-52`).
+- **Consequence.** An offering with one agency customer may be told it is ineligible, or told it is fine, depending on the page.
+- **How to answer meanwhile.**
+  - The rule text controls eligibility for a listing.
+  - A single-agency, non-shared system is still a scope risk under `scope.md:50-52`.
+  - FedRAMP decides scope for listing (MKT-FRP-SOF); only the agency decides whether its own use case is in scope (`scope.md:29-33`).
+
+### N4. Agency add-on requirements: "expected and acceptable" versus AGU-AGC-NAR
+- **Evidence.**
+  - **Narrative.** `responsibilities/agencies.md:29` and `responsibilities/providers.md:31` call contract-based additional materials or capabilities "expected and acceptable". The example is monthly reports instead of quarterly (`responsibilities/agencies.md:33`).
+  - **Rules.**
+    - AGU-AGC-NAR (MUST NOT): agencies may not require information or materials "beyond those required by FedRAMP UNLESS the head of the agency or an authorized delegate determines there is a demonstrable need and notifies FedRAMP".
+    - AGU-AGC-NAI (MUST): agencies must notify FedRAMP after requesting additional information.
+- **Consequence.** It is unclear whether a contract clause for monthly OCRs needs a head-of-agency finding.
+- **How to answer meanwhile.**
+  - Stricter reading: contract-based requests for extra materials fall under AGU-AGC-NAR and AGU-AGC-NAI. These are the agency's obligations, not the provider's.
+  - Providers must still avoid contract terms that stop them following FedRAMP rules (`responsibilities/providers.md:31`).
+
+### N5. "Optional OSCAL" has no rule behind it
+- **Evidence.**
+  - **Narrative.** `providers/updating/changes.md:56-58` says Rev5 packages move to "simplified JSON documents or (in some cases) optional OSCAL".
+  - **Provider rule.** FRC-CSO-JSN requires JSON that validates against the schema whenever a rule names one, "UNLESS otherwise specified in the rule". No provider rule names OSCAL.
+  - **Agency rule.** AGU-AGC-GRC requires agency tools to handle OSCAL and JSON.
+  - **M-24-15 wording differs.**
+    - Agency tools use "OSCAL or any succeeding formats as identified by FedRAMP" (`authority/m-24-15/roles.md:119`), or "OSCAL, or any succeeding protocol as identified by FedRAMP" (`authority/m-24-15/implementation.md:26`).
+    - A footnote says "OSCAL until such time as NIST formally designates a successor" (`authority/m-24-15/automation.md:100-102`).
+- **Consequence.** A provider cannot tell when, if ever, OSCAL may stand in for the schema-valid JSON.
+- **How to answer meanwhile.** Deliver schema-valid JSON for every rule that names a schema. Offer OSCAL only in addition, unless FedRAMP specifies otherwise. The "in some cases" is undefined.
+
+### N6. "Every rule, every assessment" versus 3-year control rotation
+- **Evidence.**
+  - **Assessor narrative.**
+    - "Every single rule must be verified and validated during each FedRAMP independent assessment" (`assessors/updating/changes.md:71-73`).
+    - "each applicable FedRAMP rule must be assessed" (`assessors/fedramp-assessments/index.md:32-38`).
+  - **Annual assessment.** IVV-CSO-FIA requires an assessment of all applicable rules at least yearly (MUST for Classes B–D).
+  - **Rev5 controls.** IVV-CSF-MCA requires all applicable Rev5 Controls to be assessed every 3 years, but not all in the same assessment. Its note calls this "a ceiling and not a floor".
+  - **Controls come from a rule.** The Rev5 control baseline itself comes from a rule (FRC-CSF-BSL).
+- **Consequence.** Rev5 planners conflate rules and controls, and assessment scope is argued both ways.
+- **How to answer meanwhile.** Inference: every applicable rule is assessed every year, while Rev5 controls may rotate over 3 years under IVV-CSF-MCA. FedRAMP prefers broader coverage (IVV-CSF-PCA). Present this as a reading, not a ruling.
+
+### N7. A security assessment report in transformative-change notices
+- **Evidence.**
+  - SCN-TRF-NAV asks for a "Copy of the security assessment report (if applicable)".
+  - FedRAMP requires no separate SAP or SAR "for FedRAMP 20x or FedRAMP Rev5 Certifications" (IVV-IAS-SUM note; see also `assessors/updating/changes.md:49` and `assessors/fedramp-assessments/index.md:52`).
+  - A sponsoring agency may still require the legacy SAP/SAR (`assessors/fedramp-assessments/rev5.md:36-38`).
+- **Consequence.** Minor. Program-path providers may think they need to produce a SAR.
+- **How to answer meanwhile.** Inference: "if applicable" means send a SAR only where one exists, such as when an agency requires it. Otherwise send the updated assessment summaries that belong in the Security Decision Record (IVV-IAS-SUM).
+
+## SILENT
+
+### S1. How long a Class A certification lasts
+- **Evidence.**
+  - **No term in the rules.** No rule sets a Class A term.
+  - **The agency limit is unclear.** AGU-USE-CLA says agencies SHOULD NOT authorize Class A use beyond 12 months unless the offering is "actively seeking" Class B, C, or D. The rule does not say when the 12 months start or what "actively seeking" means. `agencies/use/initial/index.md:66` paraphrases it as "seeking".
+  - **Narrative hints only.** `providers/implement/index.md:52` says a Recognized assessor is needed "when it's time to move up to a permanent Certification Class". Inference: Class A is not one.
+  - **The 12-month look-back is framed for applicants.** FRC-CLA-ASF sets it for providers "seeking" Class A. After certification, IVV-CSX-AIA Class A only requires meeting "the expectations of their underlying alternative security framework".
+  - **The M-24-15 analogue is not linked.** M-24-15 describes a temporary authorization of up to 12 months, pending FedRAMP procedures (`authority/m-24-15/process.md:218-230`). The corpus never links Class A to it.
+- **Consequence.** Clients ask whether Class A expires, and the corpus gives no rule-based answer.
+- **How to answer meanwhile.**
+  - The rules set no expiry. Agencies SHOULD NOT use Class A beyond 12 months unless the provider is actively seeking Class B–D.
+  - Stricter plan:
+    - keep the underlying SOC 2 Type II, GovRAMP or Rev5 assessment current each year
+    - keep a documented, scheduled path to Class B–D (see A3)
+  - Do not call Class A a "temporary authorization"; the corpus does not.
+
+### S2. New certification for providers that run their own infrastructure after June 11, 2027
+- **Evidence.**
+  - Rev5 is "currently the only option for cloud services that run their own infrastructure or require a FedRAMP Class D Certification" (`providers/start/type.md:33-35`; see also `providers/start/index.md:36`).
+  - 20x is aimed at offerings built on FedRAMP Certified infrastructure (`providers/start/type.md:28-31`).
+  - New Rev5 applications stop on June 11, 2027 (`providers/updating/deadlines/index.md:32`).
+  - Nothing says what path such providers use after that date.
+- **Consequence.** Self-hosted providers cannot plan beyond the cutoff.
+- **How to answer meanwhile.** Say the corpus is silent. Time any Rev5 application before the cutoff (C4). 20x Class D is expected in 2027 (`providers/start/type.md:37-42`), but the corpus does not say 20x will accept self-hosted infrastructure.
+
+### S3. How a provider finds an agency sponsor
+- **Evidence.**
+  - Sponsorship is defined (`agencies/sponsoring/index.md:30`), but agencies starting a new sponsorship are sent to an external legacy playbook (`agencies/sponsoring/initial.md:26`) and are encouraged to steer providers to 20x (`agencies/sponsoring/initial.md:16`).
+  - Agency Liaisons answer general questions and "clarification on the status of cloud vendors within their own federal agencies" (`agencies/support/liaisons.md:26`).
+  - Agency Support Groups are "only open to federal agency personnel" (`agencies/support/groups.md:15`).
+  - FedRAMP will not meet with companies (`support.md:189-193`).
+  - "FedRAMP itself can be your sponsor for FedRAMP 20x" (`providers/start/index.md:34`).
+- **Consequence.** The corpus gives no sponsor-matching channel.
+- **How to answer meanwhile.**
+  - Do not invent a channel.
+  - The Rev5 Agency path needs a completed ATO and a signed ATO letter sent to FedRAMP (FRC-APS-ATO).
+  - Where the offering is eligible, 20x needs no sponsor.
+
+### S4. FedRAMP review time, fees, appeals and total duration
+- **Evidence.**
+  - FedRAMP has an internal goal of an initial decision within 30 days. There is no SLA, and the clock pauses while FedRAMP waits on the provider (`providers/implement/get-certified.md:47-52`, `:72-78`).
+  - FedRAMP grants no prioritized or delayed reviews and no exemptions (`providers/implement/get-certified.md:80-90`).
+  - Help requests have no SLA (`support.md:139`).
+  - Implementation time "varies wildly" (`providers/implement/index.md:27-33`).
+  - Providers bear all costs, including the assessor (`responsibilities/providers.md:15`).
+  - The corpus is silent on:
+    - FedRAMP fees
+    - review time after the initial decision
+    - appeal of a rejection
+    - any end-to-end timeline
+- **Consequence.** Clients want dates and budgets that the corpus cannot give.
+- **How to answer meanwhile.** Quote the 30-day goal as a goal. Label any schedule or cost estimate as ours, not FedRAMP's.
+
+### S5. Mapping scanner severity to PAIN
+- **Evidence.**
+  - Remediation and evaluation timeframes key on the Potential Agency Impact N-rating (PAIN), likely exploitability and internet reachability (VDR-TFR-PVR; VER-EVA-EPA).
+  - FRD-PAI's note says the PAIN levels are defined in VER-EVA-EPA (`changelog.md:64`).
+  - The corpus has no "critical/high/medium" scale and no mapping from CVSS or scanner severities.
+- **Consequence.** Clients try to reuse scanner severity as PAIN.
+- **How to answer meanwhile.** Inference: evaluate each finding under the VER-EVA rules before any VDR-TFR-PVR timeframe applies. Do not map CVSS scores mechanically.
+
+### S6. What happens when SHOULD timeframes are missed
+- **Evidence.**
+  - VDR-TFR-PVR is SHOULD for every class.
+  - FRD-SHD requires the decision to be explained in security documentation.
+  - FRD-ODV defines an overdue vulnerability against timeframes "recommended or required by FedRAMP".
+  - VER-TFR-MAV (MUST, Classes B–D) requires anything not fully fixed within 192 days of evaluation to be treated as an accepted vulnerability.
+  - FRD-MST ties corrective action to MUST failures. Nothing says when repeated SHOULD misses lead to corrective action.
+- **Consequence.** Providers cannot gauge the risk of routinely missing recommended timeframes.
+- **How to answer meanwhile.** Document every departure (FRD-SHD) and treat 192 days after evaluation as the point where an unremediated vulnerability MUST be categorized as accepted (VER-TFR-MAV, Classes B–D). Do not claim penalties that the corpus does not state.
+
+### S7. Incident report clocks
+- **Evidence.**
+  - The IEC flow says the "Reporting clock starts" once reportability is evaluated (`providers/20x/rules/incident-evaluation-and-communication.md:41-42`).
+  - IEC-CSO-OIR requires updates "as new information becomes available" and gives per-PAIN timeframes (for example, Class D PAIN-5: 3 hours). It does not say whether that is the maximum interval between updates.
+  - IEC-CSO-FIR requires the final report "once the incident has been resolved and recovery is complete" (Class A and B: 3 business days) without naming the start event.
+- **Consequence.** Incident runbooks cannot be built from rule text alone.
+- **How to answer meanwhile.** Stricter reading (inference):
+  - The OIR timeframe is the longest allowed gap between updates while the incident is open.
+  - The FIR clock starts when resolution and recovery are complete.
+
+### S8. Who decides that a trust center is "FedRAMP-compatible"
+- **Evidence.**
+  - Trust centers "must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible" (FRD-TRC, `definitions.md:1060`).
+  - Existing self-managed Rev5 Class D repositories must move to a FedRAMP-compatible trust center by August 1, 2027 (`agencies/use/packages/index.md:41`).
+  - The corpus has no approval, listing or attestation process for trust centers.
+- **Consequence.** Clients ask whether a vendor's trust center is "approved".
+- **How to answer meanwhile.** Compatibility means following the CDS rules. Inference: the provider shows this through its package and assessment. The corpus names no FedRAMP approval step, so do not describe any tool as FedRAMP-approved.
+
+### S9. Existing Rev5 authorizations: class, transition and end date
+- **Evidence.**
+  - **End date.** Existing Rev5 Certifications stay active "until at least December 31, 2028, unless FedRAMP is otherwise directed", and providers should plan to move to 20x (`providers/updating/changes.md:40-41`).
+  - **Class mapping.** The only mappings are a generic table (`providers/updating/changes.md:32`) and the phrase "legacy Rev5 Class D (High)" (`agencies/use/packages/index.md:37-39`). Legacy Low and Moderate packages have no stated class.
+  - **JAB P-ATOs.** They "will be re-designated as determined by the FedRAMP PMO" (`authority/m-24-15/process.md:270-277`). The corpus gives no outcome.
+  - **Agency guidance.** There is none on transitioning services already in use, and no firm end date for Rev5.
+- **Consequence.** Buyers ask what class a legacy Moderate authorization equals.
+- **How to answer meanwhile.**
+  - Do not assign a class to a legacy Low or Moderate authorization. The corpus names only legacy High packages as Class D.
+  - Rev5 Certifications stay active through at least December 31, 2028.
+
+### S10. M-24-15 mechanisms with no mapping in the 2026 rules
+- **Evidence.**
+  - **Presumption of adequacy.**
+    - M-24-15 ties it to a FIPS 199 impact level (`authority/m-24-15/process.md:37-43`).
+    - Classes only "loosely align" with baselines, with "not a direct correlation" (`providers/start/class.md:72-78`).
+    - The only class-to-impact table is non-rule guidance headed "Presumption of Adequacy" (`agencies/use/classes.md:54-59`).
+  - **Joint multi-agency authorizations.** M-24-15 describes them (`authority/m-24-15/process.md:109-119`), but the 2026 paths are only Program and Agency (FRD-CPH).
+  - **External frameworks.** M-24-15 promises criteria for external frameworks, including certifications that "can serve as a full FedRAMP authorization" and recognition at higher impact levels (`authority/m-24-15/automation.md:60-74`). The corpus uses external frameworks only as the Class A prerequisite (FRC-CLA-ASF).
+- **Consequence.** Clients ask whether SOC 2 or GovRAMP "counts" beyond Class A, and how the presumption applies to a class.
+- **How to answer meanwhile.**
+  - The notes on AGU-AGC-NAR and AGU-AGC-TPP relate those rules to the Presumption of Adequacy; no rule restates the presumption itself.
+  - Quote the class-to-impact table as guidance only.
+  - SOC 2 Type II and GovRAMP count only as Class A prerequisites. "FedRAMP does not support or provide 'equivalency.'" (`providers/index.md:25`).
+
+### S11. Class A materials for a provider with a full Rev5 certification
+- **Evidence.**
+  - FRC-CLA-ASF accepts "FedRAMP Rev5 (including FedRAMP Ready) at any historical Impact Level".
+  - FRC-CLA-EAM lists required materials for SOC 2 Type II, FedRAMP Ready and GovRAMP only. Nothing is listed for a full Rev5 certification.
+- **Consequence.** A Rev5-certified provider moving to Class A has no materials list.
+- **How to answer meanwhile.** Stricter reading (inference): supply the Rev5 assessment materials (SAP, SAR or equivalent) plus anything FedRAMP requests. Say the rule is silent.
+
+### S12. Advisor independence and disclosure
+- **Evidence.**
+  - The only rule separating advisory work from assessment is REC-IAS-SEP, and it binds Assessors.
+  - No rule sets advisor conflict-of-interest or disclosure duties.
+  - The narrative says a company that both advises and assesses "must take care to clearly specify which capacity they are acting under at all times" (`advisors/index.md:24`).
+  - FedRAMP does not vet or endorse advisors, and the page calls it a red flag when an advisor presents a listing as "any special badge or certification from FedRAMP" (`responsibilities/advisors.md:15-23`).
+- **Consequence.** Advisors have no rule-based independence standard to point clients to.
+- **How to answer meanwhile.** For our own practice:
+  - State the capacity we act in.
+  - Never present advice as an assessment result.
+  - Never describe the listing as an endorsement.
+  - Remind clients that REC-IAS-SEP disqualifies an assessor that advised the same offering within 2 years.
+
+### S13. Whether an advisor may contact FedRAMP
+- **Evidence.**
+  - `advisors/index.md:20` says the section "explains how advisory services can get support from FedRAMP", but the section contains only the listing rules.
+  - FedRAMP typically tells third parties to have the provider contact FedRAMP directly (`support.md:142-146`).
+  - FedRAMP will not meet companies "or their representatives", give advice, or mediate provider-advisor disputes (`support.md:189-203`).
+  - MKT-CAS-RFR requires advisors to reply within 5 business days to @fedramp.gov or @gsa.gov requests.
+  - The corpus is silent on whether a listed advisor may ask FedRAMP about its own listing or about the rules.
+- **Consequence.** Advisors do not know whether they may raise client questions with FedRAMP.
+- **How to answer meanwhile.**
+  - Have clients contact FedRAMP themselves.
+  - Keep our own contact with FedRAMP to the listing form and to MKT-CAS-RFR replies.
+  - Never ask FedRAMP for advice.
+
+### S14. Keeping an advisor listing current, and where advisors appear
+- **Evidence.**
+  - MKT-CAS-WEB, MKT-CAS-LRQ and MKT-CAS-RFR set no update cadence, no renewal and no consequence for stale website data.
+  - The only removal trigger is MKT-CAS-RFR: if a FedRAMP or GSA request and FedRAMP's follow-up both go unanswered for 5 business days each, the listing is removed, with at least 6 months of ineligibility "unless there are extenuating circumstances".
+  - `marketplace.md:19` says the Marketplace catalogs advisors, but its browse cards (`:21-45`) cover only Products, Agencies and Assessors, and the corpus gives no advisor listing URL.
+  - `advisors/index.md:17-18` says FedRAMP "will start listing advisory services ... in 2026".
+- **Consequence.** Advisors cannot tell how often to update their listing data, or where buyers will find them.
+- **How to answer meanwhile.** Stricter practice:
+  - Keep the website and JSON current and consistent with each other (MKT-CAS-WEB).
+  - Watch the listing contact inbox against the 5-business-day clock.
+
+### S15. Advisors at Quarterly Reviews
+- **Evidence.**
+  - CCM-QTR-RTP: Providers SHOULD NOT invite third parties to Quarterly Reviews unless they have "specific relevance". The provider's assessor "should be considered relevant by default".
+  - Advisors are not mentioned.
+- **Consequence.** Providers do not know whether to bring their advisor.
+- **How to answer meanwhile.** Inference: an advisor attends only with specific relevance, and the provider documents why (FRD-SNT).
+
+### S16. Assessor independence details and Recognition intake
+- **Evidence.**
+  - **REC-IAS-SEP.** Assessors MUST NOT assess the same offering within 2 years after supplying "advisory or consulting services" for it, unless FedRAMP publishes an exception. The rule leaves these open:
+    - what counts as advisory or consulting services
+    - when the 2 years start
+    - whether affiliates, subcontractors or staff moving between firms are covered
+    - whether advising one offering bars assessing another offering from the same provider
+    - which exceptions exist (the corpus lists none)
+  - **Related objectivity rules.** REC-IAS-PST (performance standards) and IVV-IAS-SHA (sharing advice) also address assessor objectivity.
+  - **Recognition intake.** The REC conditions are listed (`reference/fedramp-recognition.md`), and REC-IAS-ACC makes A2LA accreditation a condition, but the corpus gives no FedRAMP application form or intake procedure for Recognition (`responsibilities/assessors.md:24-26`).
+- **Consequence.** Firms cannot confirm eligibility for an engagement, and new assessors cannot find the process.
+- **How to answer meanwhile.**
+  - Stricter reading: any advisory work on the same offering by the assessor firm, or on its behalf, in the prior 2 years disqualifies it.
+  - Say that the corpus has no Recognition intake procedure.
+
+### S17. Which assessor rules govern an optional Class A assessment
+- **Evidence.**
+  - FRC-CLA-IVV lets a FedRAMP Recognized assessor verify and validate a Class A package.
+  - The assessor rules in IVV (IAS subset) list Classes B–D only.
+- **Consequence.** An assessor taking a Class A engagement has no stated rule set.
+- **How to answer meanwhile.** Stricter reading (inference): apply the IVV assessor rules as for Class B, and say so in the engagement terms.
+
+### S18. How force words and provider-style dates bind agencies
+- **Evidence.**
+  - **Force words.** FRD-MST and FRD-SHD are framed around "security documentation", FRD-MST also names the denial of certification, and agencies hold no certification. The consequence the corpus names for agencies is audit by OMB, Inspectors General and GAO (`agencies/index.md:29-32`).
+  - **Dates.** The CCM and VER agency rules carry obtain, maintain and grace dates, including "the first FedRAMP independent assessment started after 2027-01-01" (`agencies/rules/collaborative-continuous-monitoring.md:15-27`). The corpus does not say what those dates mean for an agency.
+- **Consequence.** Agencies cannot tell when the agency-facing CCM and VER rules start to bind them.
+- **How to answer meanwhile.** Inference:
+  - For agencies, read MUST as binding and SHOULD as a decision that must be documented.
+  - Stricter reading on dates: an agency rule applies from the obtain date on the track of the offering being used.
+
+### S19. Statutory and M-24-15 duties that have no rule, and unlisted scope exclusions
+- **Evidence.**
+  - **Duties with no specific AGU rule.** Apart from AGU-AGC-AIP's general duty to keep agency-wide policy aligned with M-24-15, none of these has an AGU rule:
+    - the Act's duty to document "wholly or substantially deficient" findings (`authority/law/agencies.md:33`)
+    - M-24-15's step of informing the PMO of a deficiency (`authority/m-24-15/process.md:62-64`)
+    - the §VII.d duties on artifact quality for reuse, metrics, cost reporting and contract language (`authority/m-24-15/roles.md:111-125`)
+  - **The rules do not replace the law.** Agency rules "do not replace" the Act or M-24-15 (`agencies/rules/index.md:17-21`).
+  - **Scope exclusions.** The corpus lists no categories designated by the FedRAMP Board (`scope.md:67-68`) and no exceptions made by the FedRAMP Director (`scope.md:46-48`).
+- **Consequence.** Agencies may assume that the AGU rules cover every duty they have.
+- **How to answer meanwhile.**
+  - Cite those duties from the authority pages, not from an AGU rule.
+  - For scope, apply the five named exclusion categories and state that no Board designations appear in the corpus.
+
+### S20. Sunset of the FedRAMP Authorization Act
+- **Evidence.**
+  - The Act strikes §§ 3607–3616 "5 years after the date of enactment" (`authority/law/index.md:87-99`).
+  - The corpus dates the Act's establishment of FedRAMP to December 23, 2022 (`authority/m-24-15/index.md:15`). Inference: the sunset date is December 23, 2027.
+  - The corpus does not state that date or say what would happen to FedRAMP, the rules or existing certifications.
+- **Consequence.** Long-range planning questions have no corpus answer.
+- **How to answer meanwhile.** Quote the sunset clause and give the date as an inference. Do not predict the outcome.
+
+### S21. Documents the corpus relies on but does not contain
+- **Evidence.**
+  - **Referenced but not bundled.**
+    - public notice NTC-0008 (`providers/start/path.md:75`)
+    - public notices NTC-0006, NTC-0010 and NTC-0014 (`agencies/support/cisa-directives.md:27-29`)
+    - the fedramp.gov changelog, blog, notices and RFCs (`support.md:91-133`)
+    - the legacy playbook (`agencies/sponsoring/initial.md:26`; `assessors/fedramp-assessments/rev5.md:42`)
+  - **CISA status.** VDR and VER both carry the status "Mandated by CISA BOD 26-04" (`reference/vulnerability-detection-and-response.md:21`; JSON `FRR.VDR.info.effective.current_status`). The directive itself is not in the corpus. It is bundled as a secondary source at `corpus/secondary/directives/bod-26-04-prioritizing-security-updates-based-risk.md`, with its Table 1 as `-fig1.png`.
+  - **FedRAMP's own standard.** `support.md:46` says: "If it is not written down in these rules or on fedramp.gov then it is not real."
+- **Consequence.** Some answers depend on text outside the snapshot.
+- **Resolved in part (2026-09-16).** `sync.sh` now fetches every FedRAMP public notice and the CISA and OMB documents the corpus links into `corpus/secondary/`. It also keeps the legacy playbook pages in `corpus/legacy/`. `references/secondary-index.md` lists them all. The blog, the RFCs and the fedramp.gov changelog page remain outside.
+- **How to answer meanwhile.**
+  - Answer from the corpus first. Then quote the bundled notice or directive, labelled as secondary, with its number or title, date and URL.
+  - Treat legacy playbook text as historical. Use it only to describe the pre-2026 process, and always pair it with the dated 2026 rule that replaces it.
+  - For anything still unbundled, say the content is outside the corpus, and do not reconstruct it.
+
+### S22. Undated future milestones
+- **Evidence.**
+  - 20x Class D has only "late 2026" (pilot) and "early 2027" (availability) (`providers/start/type.md:39-40`).
+  - CR26 practices expire "no later than December 31, 2028", and providers must move to "the Consolidated Rules for 2027 or 2028" before then (`providers/updating/deadlines/index.md:60-64`). No release date is given for either.
+  - Rev5 Certifications have no end date beyond "until at least December 31, 2028" (`providers/updating/changes.md:40`).
+- **Consequence.** Multi-year roadmaps rest on dates FedRAMP has not set.
+- **How to answer meanwhile.** Present these as FedRAMP's stated intentions with no fixed dates. Re-sync before any date-sensitive answer.
+
+### S23. Schema versioning
+- **Evidence.**
+  - Release 2026.07.02.01 made "Many updates to key names in schema files" (`changelog.md:88`), and release 2026.07.01.01 renamed schema files (`changelog.md:96-97`). Yet every schema URL still ends in `2026-06-24`.
+  - Each schema carries its own `$schemaVersion`, for example 1.0.1 for the advisor schema and 0.1.4 for the Certification Package Overview. The rules cite only the URL.
+  - The corpus has no schema version policy. The bundled copies were fetched on 2026-09-16 (`schemas/MANIFEST.json`), after the markdown snapshot.
+- **Consequence.** A document that validated against an earlier copy of the same URL can fail today.
+- **How to answer meanwhile.** Validate against the bundled copy and record its `$schemaVersion` and sha256 from `MANIFEST.json`. Re-fetch the schema before any submission.
+
+### S24. KEV due dates versus BOD 26-04 Table 1
+- **Evidence.**
+  - VDR-TFR-KEV (SHOULD, Classes B–D) tells providers to remediate KEVs "according to the due dates in the CISA Known Exploited Vulnerabilities Catalog ... as required by CISA Binding Operational Directive (BOD) 26-04" (`reference/vulnerability-detection-and-response.md:409`).
+  - BOD 26-04 itself (secondary, `corpus/secondary/directives/bod-26-04-prioritizing-security-updates-based-risk.md`) sets agency timelines in Table 1 (`-fig1.png`), using public exposure, KEV status, automatability and technical impact. For example, a publicly exposed KEV gets 3 days, plus forensic triage where the exploit gives total control. The directive does not describe a per-entry catalog due date.
+  - NTC-0014 (secondary) says VDR-TFR-KEV "requires the remediation of KEVs according to the timelines in BOD 26-04". The rule text says SHOULD and refers to catalog due dates.
+  - BOD 26-04 binds agencies. It reaches contractors only through their contracts, and it tells agencies to work through FedRAMP for FedRAMP-certified offerings.
+- **Consequence.** A provider cannot tell from the corpus which date VDR-TFR-KEV points to, and the notice overstates the force of the rule.
+- **How to answer meanwhile.** Quote the rule text and its force (SHOULD). Give the matching Table 1 timeline as a secondary reference, and plan to whichever date is shorter (label this as inference). Do not repeat the notice's "requires".
+
+## ERRATUM
+
+### E1. Nonexistent rule ID "IFP-APP-AFC"
+- **Evidence.** `providers/implement/get-certified.md:38` cites "IFP-APP-AFC (Applying for FedRAMP Certification)". The rule is FRC-APP-AFC, and no IFP family exists in the JSON.
+- **Consequence.** Lookups fail.
+- **How to answer meanwhile.** Cite FRC-APP-AFC.
+
+### E2. "FedRAMP Certification Act"
+- **Evidence.**
+  - Three places say "FedRAMP Certification Act":
+    - the FRD-FCT and FRD-FCR reference fields, which cite "FedRAMP Certification Act (44 USC § 3608)" and link to fedramp.gov/docs (`definitions.md:371`, `:389`)
+    - the note on MAS-CSO-IIR
+  - The statute's short title is the FedRAMP Authorization Act (`authority/law/index.md:31`).
+  - `AGENTS.md:27` says not to use fedramp.gov/docs as an authority.
+- **Consequence.** Client documents may repeat the wrong statute name.
+- **How to answer meanwhile.** Say "FedRAMP Authorization Act (44 USC chapter 36)" and cite `authority/law/`, not the fedramp.gov/docs link.
+
+### E3. Example rule ID "VDR-RPT-VDT"
+- **Evidence.** `rules.md:167` uses "VDR-RPT-VDT" as an example ID. The rule is VER-RPT-VDT (Vulnerability Evaluation and Reporting).
+- **Consequence.** Lookups fail.
+- **How to answer meanwhile.** Cite VER-RPT-VDT.
+
+### E4. The accepted-vulnerability definition points to the wrong family
+- **Evidence.**
+  - FRD-ACV (`definitions.md:40`) ties "accepted vulnerability" to "the maximum overdue period in FedRAMP Vulnerability Detection and Response rules".
+  - No rule defines a "maximum overdue period". The explicit 192-day threshold is VER-TFR-MAV, a Vulnerability Evaluation and Reporting rule.
+  - VDR-TFR-PVR's longest timeframe is also 192 days.
+- **Consequence.** Readers search the VDR rules for a threshold that lives in VER.
+- **How to answer meanwhile.** Cite VER-TFR-MAV (MUST, Classes B–D) for the 192-day line, alongside FRD-ACV.
+
+### E5. "Accepted Weaknesses" versus Accepted Vulnerability
+- **Evidence.**
+  - `providers/updating/changes.md:67-69` says POA&Ms were replaced "with a list of Accepted Weaknesses".
+  - The defined term is Accepted Vulnerability (FRD-ACV, `definitions.md:40`). "Accepted weakness" is not defined.
+- **Consequence.** Mixed terminology in client documents.
+- **How to answer meanwhile.** Use "accepted vulnerability". Mention the narrative's term only to connect the two.
+
+### E6. FRC-CCL-DCC note says "with" where "without" is meant
+- **Evidence.** The note reads "please DO NOT downgrade Certification Class with providing advance notification to all necessary parties!" (`providers/rev5/rules/fedramp-certification.md:371`; `reference/fedramp-certification.md:561`). The rule it cites, FRC-CCL-DNP, asks for 120 days' notice.
+- **Consequence.** Read literally, the note says the opposite of what is meant.
+- **How to answer meanwhile.** Read the note as "without providing advance notification", and cite FRC-CCL-DNP (SHOULD, 120 days).
+
+### E7. Listing form names do not match
+- **Evidence.**
+  - MKT-CAS-LRQ names an "Advisor Listing Request Form" and MKT-IAS-LRQ an "Assessor Listing Request Form". Both link to one form, "[For Assessors/Advisors] Marketplace Listing Form" (`reference/marketplace-listing.md:177`, `:226`).
+  - MKT-CSO-PML's text says "Providing Listing Request Form" (`reference/marketplace-listing.md:113`), while its link says "Provider" (`:109`).
+- **Consequence.** Clients look for forms that do not exist under those names.
+- **How to answer meanwhile.** Name the form exactly as the rule's notification link names it.
+
+### E8. Legacy or wrong names in narrative and guidance
+- **Evidence.**
+  - "Ongoing Authorization Reports reports" (`responsibilities/agencies.md:33`) and "Ongoing Authorization Reports" (`:39`) should be Ongoing Certification Report (`definitions.md:746`).
+  - "Continuous Collaborative Monitoring" in the Rev5 control guidance, for example CA-07 at `reference/rev5-control-guidance.md:308`, should be Collaborative Continuous Monitoring (CCM).
+  - `assessors/fedramp-assessments/rev5.md:31` says a sponsor-less Program assessment supports "an initial ATO". FRC-APS-ATO, the ATO rule, applies only to the Agency path.
+- **Consequence.** Legacy terms leak into client documents.
+- **How to answer meanwhile.** Use the defined 2026 terms. Program Certification comes directly from FedRAMP (FRD-CPH).
+
+### E9. Typos in rule and definition text
+- **Evidence.**
+  - "must be understand" appears in FRD-SNT (`definitions.md:993`) and `rules.md:141`. FRD-SHD has the correct "understood".
+  - FRC-CSF-RDY says "whichever of the follow dates" (`reference/fedramp-certification.md:1730`).
+- **Consequence.** None beyond quotation.
+- **How to answer meanwhile.** When quoting verbatim, keep the text and add [sic].
+
+### E10. Navigation text points to files and subsets that do not exist
+- **Evidence.**
+  - `AGENTS.md:66` points to `certification.md` and `shared-responsibilities.md`. Neither is in the snapshot.
+  - `AGENTS.md:82-83` points to `assessors/20x/rules/` and `assessors/rev5/rules/`. Only `assessors/rules/` exists.
+  - `rules.md:77-78` describes "20x-Specific" and "Rev5-Specific Independent Assessor Responsibilities" subsets. The IVV family has only the general assessor subset (IAS).
+- **Consequence.** Searches following these pointers come back empty.
+- **How to answer meanwhile.** Use these instead:
+  - `providers/start/{type,path,class}.md`
+  - `reference/fedramp-certification.md`
+  - `responsibilities/*.md`
+  - `assessors/rules/`
