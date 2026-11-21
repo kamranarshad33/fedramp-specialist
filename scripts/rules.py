@@ -50,8 +50,8 @@ FAMILY_PAGE_DIRS = [
 
 def load() -> dict:
     if not RULES_JSON.exists():
-        sys.exit(f"rules JSON not found at {RULES_JSON}\nRun: bash {ROOT}/scripts/sync.sh --force")
-    return json.loads(RULES_JSON.read_text())
+        sys.exit(f"rules JSON not found at {RULES_JSON}\nRun: bash {ROOT.as_posix()}/scripts/sync.sh --force")
+    return json.loads(RULES_JSON.read_text(encoding="utf-8"))
 
 
 # --------------------------------------------------------------------- walking
@@ -176,18 +176,25 @@ def md_locations(needle: str, limit: int = 6) -> list[str]:
     try:
         out = subprocess.run(
             ["grep", "-rnF", "--include=*.md", needle, str(MD)],
-            capture_output=True, text=True, timeout=20,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20,
         ).stdout
     except Exception:
         return []
     hits = []
     for line in out.splitlines():
-        path, _, rest = line.partition(":")
-        lineno = rest.split(":", 1)[0]
-        rel = str(Path(path).relative_to(MD))
-        if "/.git/" in path:
+        # "<path>:<line>:<text>". A Windows path has a colon of its own after the drive
+        # letter, so split on the ".md:<digits>:" that ends the path, not on the first colon.
+        m = re.match(r"(.+?\.md):(\d+):", line)
+        if not m:
             continue
-        hits.append(f"{rel}:{lineno}")
+        path = Path(m.group(1))
+        if ".git" in path.parts:
+            continue
+        try:
+            rel = path.relative_to(MD).as_posix()
+        except ValueError:
+            continue
+        hits.append(f"{rel}:{m.group(2)}")
     # The definitional rendering (`??? abstract "ID"`) is the one to cite first.
     hits.sort(key=lambda h: (not h.startswith("reference/"), h.count("/"), h))
     return hits[:limit]
@@ -198,7 +205,7 @@ def family_pages(web_name: str) -> list[str]:
     for d in FAMILY_PAGE_DIRS:
         p = MD / d / f"{web_name}.md"
         if p.exists():
-            pages.append(str(p.relative_to(MD)))
+            pages.append(p.relative_to(MD).as_posix())
     return pages
 
 
@@ -605,7 +612,7 @@ def cmd_info(d, a):
           f"control guidance: {sum(len(v) for v in d['CTL'].values())}")
     src = MD / "_sources.json"
     if src.exists():
-        s = json.loads(src.read_text())
+        s = json.loads(src.read_text(encoding="utf-8"))
         print(f"markdown built {s.get('generated_at')} from rules@{s['rules']['sha'][:8]}, site@{s['site']['sha'][:8]}")
     print("default artifacts expected for every rule:")
     for x in i.get("default_artifacts", {}).get("FRR", []):
@@ -632,6 +639,10 @@ def main():
     s = sp.add_parser("info"); s.set_defaults(fn=cmd_info)
 
     a = p.parse_args()
+    # Rule text is UTF-8. A Windows pipe would otherwise get a legacy code page and \r\n.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     a.fn(load(), a)
 
 

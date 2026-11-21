@@ -110,7 +110,7 @@ def build_digest(d: dict) -> str:
     src = {}
     sp = R.MD / "_sources.json"
     if sp.exists():
-        src = json.loads(sp.read_text())
+        src = json.loads(sp.read_text(encoding="utf-8"))
     L: list[str] = []
     L += [
         "# FedRAMP Consolidated Rules for 2026 — complete digest",
@@ -178,29 +178,32 @@ def install_agent(digest: str, d: dict) -> None:
     if not TEMPLATE.exists():
         print(f"no agent template at {TEMPLATE}; skipping agent install")
         return
-    t = TEMPLATE.read_text()
+    t = TEMPLATE.read_text(encoding="utf-8")
     # The briefing is hand-curated from the verified research guides: concepts and
     # structure a specialist needs in mind, each with a citation. It deliberately
     # quotes no rule text — the generated digest below it is the authority for that,
     # and it is the half that moves when FedRAMP edits a rule.
     brief_path = ROOT / "references" / "agent-briefing.md"
-    briefing = (brief_path.read_text().split("\n", 1)[1].strip()
+    briefing = (brief_path.read_text(encoding="utf-8").split("\n", 1)[1].strip()
                 if brief_path.exists()
                 else "_No briefing file yet — rely on the digest and the references._")
+    # SKILL_DIR uses forward slashes on every platform: the agent pastes it into bash
+    # commands, where a Windows backslash would be read as an escape.
     body = (t.replace("{{BRIEFING}}", briefing)
              .replace("{{RULES_DIGEST}}", digest)
              .replace("{{RULES_VERSION}}", d["info"]["version"])
              .replace("{{RULES_UPDATED}}", d["info"]["last_updated"])
-             .replace("{{SKILL_DIR}}", str(ROOT)))
+             .replace("{{SKILL_DIR}}", ROOT.as_posix()))
     AGENT.parent.mkdir(parents=True, exist_ok=True)
-    AGENT.write_text(body)
+    # Bytes, not write_text: Windows would otherwise write a legacy code page and \r\n.
+    AGENT.write_bytes(body.encode("utf-8"))
     print(f"installed {AGENT} ({len(body.split()):,} words)")
 
 
 def main():
     d = R.load()
     digest = build_digest(d)
-    DIGEST.write_text(digest)
+    DIGEST.write_bytes(digest.encode("utf-8"))
     print(f"wrote {DIGEST} ({len(digest.split()):,} words, ~{len(digest)//4:,} tokens)")
     if "--digest-only" not in sys.argv:
         install_agent(digest, d)

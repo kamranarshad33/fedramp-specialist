@@ -1,0 +1,3 @@
+# Keep LF line endings on every platform. Git for Windows would otherwise check the
+# scripts out with CRLF, and bash cannot run a script that has them.
+* text=auto eol=lf

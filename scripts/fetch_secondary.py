@@ -104,11 +104,12 @@ def harvest() -> dict[str, dict]:
         if label and label not in e["labels"]:
             e["labels"].append(label)
 
-    for p in sorted(MD.rglob("*.md")):
+    # Sorted on path parts, and cited with forward slashes, so the output is the same on Windows.
+    for p in sorted(MD.rglob("*.md"), key=lambda q: q.relative_to(MD).parts):
         if ".git" in p.parts:
             continue
-        rel = p.relative_to(MD)
-        for n, line in enumerate(p.read_text(errors="replace").splitlines(), 1):
+        rel = p.relative_to(MD).as_posix()
+        for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             for m in URL_RE.finditer(line):
                 add(m.group(0), f"{rel}:{n}")
             for m in LINK_RE.finditer(line):
@@ -128,7 +129,7 @@ def harvest() -> dict[str, dict]:
             elif isinstance(o, str):
                 for m in URL_RE.finditer(o):
                     add(m.group(0), f"rules JSON {rid}")
-        walk(json.loads(RULES.read_text()))
+        walk(json.loads(RULES.read_text(encoding="utf-8")))
     return found
 
 
@@ -308,11 +309,16 @@ def notice_markdown(url: str) -> tuple[str, str, str] | None:
 
 def pdf_title(pdf: Path) -> str | None:
     exe = shutil.which("pdfinfo")
-    if not exe:
-        return None
-    r = subprocess.run([exe, str(pdf)], capture_output=True, text=True, timeout=60)
-    m = re.search(r"^Title:\s*(.+)$", r.stdout, re.M)
-    t = m.group(1).strip() if m else ""
+    if exe:
+        r = subprocess.run([exe, "-enc", "UTF-8", str(pdf)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60)
+        m = re.search(r"^Title:\s*(.+)$", r.stdout, re.M)
+        t = m.group(1).strip() if m else ""
+    else:
+        # No pdfinfo (Git for Windows ships pdftotext without it): take the title from the PDF's
+        # XMP metadata packet, which is stored uncompressed.
+        m = re.search(rb"<dc:title>.*?<rdf:li[^>]*>(.*?)</rdf:li>", pdf.read_bytes(), re.S)
+        t = unescape(m.group(1).decode("utf-8", errors="replace")).strip() if m else ""
     # Word-processor defaults ("Microsoft Word - x.docx", "untitled") are not titles.
     return t if len(t) > 8 and not re.search(r"^(microsoft|untitled)|\.docx?$", t, re.I) else None
 
@@ -321,7 +327,9 @@ def pdf_to_text(pdf: Path) -> str | None:
     exe = shutil.which("pdftotext")
     if not exe:
         return None
-    r = subprocess.run([exe, "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=120)
+    # -enc UTF-8: poppler's pdftotext already defaults to it, xpdf's (the one Git for Windows ships) to Latin-1.
+    r = subprocess.run([exe, "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=120)
     return r.stdout if r.returncode == 0 else None
 
 
@@ -368,10 +376,10 @@ def legacy_pages() -> list[tuple[str, str]]:
     if not content.exists():
         return []
     rows = []
-    for p in sorted(content.rglob("*.md")):
-        text = p.read_text(errors="replace")
+    for p in sorted(content.rglob("*.md"), key=lambda q: q.relative_to(LEGACY).parts):
+        text = p.read_text(encoding="utf-8", errors="replace")
         m = re.search(r"^#\s+(.+)$", text, re.M) or re.search(r"^title:\s*(.+)$", text, re.M)
-        rows.append((str(p.relative_to(LEGACY)), (m.group(1).strip() if m else p.stem)))
+        rows.append((p.relative_to(LEGACY).as_posix(), (m.group(1).strip() if m else p.stem)))
     return rows
 
 
@@ -408,7 +416,8 @@ def write_index(manifest: dict, failures: list[str]) -> None:
     L.append("")
     if failures:
         L += ["## Fetch failures on the last run", ""] + [f"- {f}" for f in failures] + [""]
-    INDEX.write_text("\n".join(L))
+    # Bytes, not write_text: Windows would otherwise write a legacy code page and \r\n.
+    INDEX.write_bytes("\n".join(L).encode("utf-8"))
 
 
 def main():
@@ -423,7 +432,7 @@ def main():
     old = {}
     mf = OUT / "MANIFEST.json"
     if mf.exists():
-        old = json.loads(mf.read_text())
+        old = json.loads(mf.read_text(encoding="utf-8"))
     manifest = {}
     changed: list[str] = []
     today = dt.date.today().isoformat()
@@ -450,7 +459,7 @@ def main():
                       if not re.search(r"^http|available at|click|\bhere\b|version of this", x, re.I)]
             rec["title"] = (pdf_title(pdf) or (max(labels, key=len) if labels else None)
                             or (m.group(0).strip() if m else name))
-            rec["pdf"] = str(pdf.relative_to(OUT))
+            rec["pdf"] = pdf.relative_to(OUT).as_posix()
             body_md = text if text else "_No text layer extracted; read the PDF next to this file._"
             body_md = "```text\n" + body_md.strip() + "\n```" if text else body_md
         else:
@@ -463,7 +472,7 @@ def main():
             if len(body_md) < 200:
                 failures.append(f"{url}: extracted only {len(body_md)} characters; check the page layout")
         dest = sub / f"{name}.md"
-        rec["file"] = str(dest.relative_to(OUT))
+        rec["file"] = dest.relative_to(OUT).as_posix()
         # Hash the extracted text, not the response: government pages embed per-request tokens.
         rec["sha256"] = hashlib.sha256(body_md.encode()).hexdigest()
         prev = old.get(url, {})
@@ -473,9 +482,9 @@ def main():
                 changed.append(rec["file"])
         else:
             rec["changed_on"] = prev.get("changed_on", today)
-        dest.write_text(header(rec) + body_md + "\n")
+        dest.write_bytes((header(rec) + body_md + "\n").encode("utf-8"))
         manifest[url] = rec
-    mf.write_text(json.dumps(manifest, indent=2))
+    mf.write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
     write_index(manifest, failures)
     n = {t: sum(1 for v in manifest.values() if v["tier"] == t) for t in ("notice", "directive")}
     added = [v["file"] for u, v in manifest.items() if u not in old] if old else []

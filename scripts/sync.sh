@@ -22,6 +22,9 @@
 # should say which one it used.
 set -euo pipefail
 
+# On Windows, Python prints in a legacy code page unless told otherwise. The corpus is UTF-8.
+export PYTHONUTF8=1
+
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CORPUS="$HERE/corpus"
 STAMP="$CORPUS/.last-sync"
@@ -75,9 +78,14 @@ age_days() {
   echo $(( (now - then) / 86400 ))
 }
 
+# Epoch seconds as local time. GNU date (Linux, Git Bash) takes -d @<seconds>; BSD date (macOS) takes -r <seconds>.
+fmt_epoch() {
+  if date --version >/dev/null 2>&1; then date -d "@$1" '+%Y-%m-%d %H:%M'; else date -r "$1" '+%Y-%m-%d %H:%M'; fi
+}
+
 report() {
   echo "corpus: $CORPUS"
-  echo "last sync: $( [[ -f "$STAMP" ]] && date -r "$(cat "$STAMP")" '+%Y-%m-%d %H:%M' || echo never ) ($(age_days) days ago)"
+  echo "last sync: $( [[ -f "$STAMP" ]] && fmt_epoch "$(cat "$STAMP")" || echo never ) ($(age_days) days ago)"
   for name in 2026-markdown rules legacy; do
     local d="$CORPUS/$name"
     if [[ -d "$d/.git" ]]; then
@@ -88,7 +96,8 @@ report() {
   done
   if [[ -f "$CORPUS/2026-markdown/_sources.json" && -d "$CORPUS/rules/.git" ]]; then
     local pinned head
-    pinned=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['rules']['sha'])" "$CORPUS/2026-markdown/_sources.json")
+    # tr: Python on Windows ends a printed line with \r\n, and $(...) strips only the \n.
+    pinned=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1], encoding='utf-8'))['rules']['sha'])" "$CORPUS/2026-markdown/_sources.json" | tr -d '\r')
     head=$(git -C "$CORPUS/rules" rev-parse HEAD)
     if [[ "$pinned" == "$head" ]]; then
       echo "  markdown was built from rules@${head:0:8} — in sync"
@@ -99,7 +108,7 @@ report() {
     fi
   fi
   local rv
-  rv=$(python3 -c "import json,sys;d=json.load(open(sys.argv[1]))['info'];print(d['version'],d['last_updated'])" "$CORPUS/rules/fedramp-consolidated-rules.json" 2>/dev/null || echo "?")
+  rv=$(python3 -c "import json,sys;d=json.load(open(sys.argv[1], encoding='utf-8'))['info'];print(d['version'],d['last_updated'])" "$CORPUS/rules/fedramp-consolidated-rules.json" 2>/dev/null | tr -d '\r' || echo "?")
   echo "  rules version: $rv"
 }
 
