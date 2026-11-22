@@ -6,7 +6,7 @@ Paths are relative to `corpus/2026-markdown/`. Unless a row says otherwise, a ru
 
 ## Answer first
 
-- **The profile is three choices, and choosing one is mandatory.** Type (20x/Rev5) + Path (Program/Agency) + Class (A–D) (`definitions.md:238`); providers MUST identify a target (FRC-CSO-FCP). 20x is Program-only with Classes A–C now and D "Coming In 2027"; Rev5 is B–D, normally Agency path, with Program open only via the Lost Sponsor/Ready Conversion pipeline (`providers/start/path.md:41-53`, `:73-91`).
+- **The profile is three choices, and choosing one is mandatory.** Type (20x/Rev5) + Path (Program/Agency) + Class (A–D) (`definitions.md:294`); providers MUST identify a target (FRC-CSO-FCP). 20x is Program-only with Classes A–C now and D "Coming In 2027"; Rev5 is B–D, normally Agency path, with Program open only via the Lost Sponsor/Ready Conversion pipeline (`providers/start/path.md:41-53`, `:73-91`).
 - **Rev5 has a closing date.** FedRAMP stops accepting new Rev5 Certifications on June 11, 2027; existing Rev5 Certifications stay active until at least December 31, 2028 (`providers/updating/changes.md:38-40`).
 - **Get listed before you apply** (FRC-APP-MLF). Listing needs CDS-CSO-PUB public info (MKT-CSO-MLR), the listing request form (MKT-CSO-PML), a direct or indirect use case (MKT-IIP-AGU; `providers/index.md:19-23` calls these "government-wide"), and progress updates at least quarterly (MKT-IIP-DCP). An Implementation-phase listing is removed if no Class B/C/D assessment is scheduled within 2 years of initial listing (MKT-IIP-DLA).
 - **Class A (20x only) builds on an existing assessment.** SOC 2 Type II, GovRAMP, or FedRAMP Rev5/Ready completed within the past 12 months (FRC-CLA-ASF), plus a named rule set and 7 KSIs (FRC-CLA-MFR); Recognized-assessor review is only MAY (FRC-CLA-IVV). Classes B/C/D MUST supply a FedRAMP Recognized independent assessment completed within the previous 3 months (FRC-APP-FIA).
@@ -45,9 +45,9 @@ Paths are relative to `corpus/2026-markdown/`. Unless a row says otherwise, a ru
 | POA&Ms | "eliminated entirely" and replaced by accepted weaknesses/vulnerabilities | `providers/updating/changes.md:66-69`; VER-TFR-MAV |
 | Word/Excel templates | JSON documents or, in some cases, optional OSCAL. FedRAMP no longer supplies traditional templates for Rev5 | `providers/updating/changes.md:56-59`; `providers/rev5/index.md:55-58` |
 | FIPS-140 everywhere | Expected only where sensitive data is protected; providers document their module use | `providers/updating/changes.md:63-65`; CMU-CSO-CMD |
-| 3PAO | **Independent assessment service** | `definitions.md:160` |
+| 3PAO | **Independent assessment service** | `definitions.md:196` |
 | FedRAMP Ready | Became legacy on July 28, 2026; Ready holders MUST convert (FRC-CSF-RDY) | `timeline.md:23` |
-| Security inbox | **AFC** family (formerly FedRAMP Security Inbox) | `providers/20x/rules/addressing-fedramp-communication.md:12` |
+| Security inbox | **AFC** family (formerly FedRAMP Security Inbox) | `providers/20x/rules/addressing-fedramp-communication.md:14` |
 | Advisors who talk about Low/Moderate/High or "Authorization" | Described as an "immediate warning" sign | `providers/start/advisor.md:83-85` |
 | CMMC "equivalency" | FedRAMP does not support it | `providers/index.md:25-30` |
 
@@ -62,7 +62,7 @@ Paths are relative to `corpus/2026-markdown/`. Unless a row says otherwise, a ru
 | Class | Start with Class A, which is designed for products that already hold SOC 2 Type II and have a mature security program. Providers "generally should not" go straight to C or D unless an existing agency contract requires it | `providers/start/class.md:38-47` |
 | 20x Class D | Pilot planned for late 2026, formal availability planned for early 2027. Going 20x C and then D is expected to be faster than Rev5 D | `providers/start/type.md:37-42` |
 | A → Rev5 | The corpus notes a provider may obtain 20x Class A and then move to Rev5 Class B/C/D through Agency Certification | `providers/start/path.md:35` |
-| Class A at agencies | Agencies SHOULD NOT authorize use of a Class A offering for more than 12 months unless the provider is actively seeking B/C/D. This binds **agencies**, not providers | AGU-USE-CLA (`reference/agency-use.md:406`) |
+| Class A at agencies | Agencies SHOULD NOT authorize use of a Class A offering for more than 12 months unless the provider is actively seeking B/C/D. This binds **agencies**, not providers | AGU-USE-CLA (`reference/agency-use.md:450`) |
 
 ## 3. Journey: 20x (Program path)
 
@@ -70,34 +70,34 @@ Paths are relative to `corpus/2026-markdown/`. Unless a row says otherwise, a ru
 |---|---|---|---|
 | 1 | Prepare | Confirm the use case. Engaging an advisor is recommended, not required | MKT-IIP-AGU; `providers/start/index.md:33`; `providers/start/advisor.md:23` |
 | 2 | Prepare | Pick the target profile. Picking 20x means the Program path automatically | FRC-CSO-FCP; FRC-CSO-POP; `providers/start/path.md:31` |
-| 3 | Scope | Define the cloud service offering using MAS (see §5). Providers SHOULD apply all KSIs to everything in MAS | MAS-CSO-IIR/FLO/TPR/MDI; FRC-CSX-MAS (`providers/20x/rules/fedramp-certification.md:570`) |
-| 4 | List | Initial Implementation ("Implementing") listing: public info (CDS-CSO-PUB), request form (MKT-CSO-PML), use case, quarterly progress, assessment scheduled within 2 years. These listings opened July 6, 2026 | MKT-CSO-MLR; MKT-IIP-DCP; MKT-IIP-DLA (`providers/20x/rules/marketplace-listing.md:44-141`); `timeline.md:22` |
+| 3 | Scope | Define the cloud service offering using MAS (see §5). Providers SHOULD apply all KSIs to everything in MAS | MAS-CSO-IIR/FLO/TPR/MDI; FRC-CSX-MAS (`providers/20x/rules/fedramp-certification.md:614`) |
+| 4 | List | Initial Implementation ("Implementing") listing: public info (CDS-CSO-PUB), request form (MKT-CSO-PML), use case, quarterly progress, assessment scheduled within 2 years. These listings opened July 6, 2026 | MKT-CSO-MLR; MKT-IIP-DCP; MKT-IIP-DLA (`providers/20x/rules/marketplace-listing.md:46-155`); `timeline.md:22` |
 | 5 | Implement | "Address" every applicable rule: implement it or document why not, and record it in the SDR. The recommended order is CPO (boundary rulesets) first, then SDR, then assurance rulesets | `providers/implement/rules.md:31-36`; `providers/implement/work.md:61-74` |
 | 6 | Implement | Build the ongoing machinery **before** applying. You "will need to prove you are ready to meet all Ongoing FedRAMP Certification requirements" | `providers/implement/work.md:69-74`; FRC-CSO-PKG item 3 (real or example OCR) |
 | 7 | Implement | KSIs in the SDR with automation and metrics, scaled by class (§8) | SDR-CSX-KSI; SDR-CSX-KMT; FRC-CSX-VVK; FRC-CSX-MOT |
-| 8a | Assess (Class A) | Alternative-framework assessment within the past 12 months; its materials supplied to all necessary parties; Recognized-assessor review optional | FRC-CLA-ASF (`providers/20x/rules/fedramp-certification.md:163`); FRC-CLA-EAM (`:184`); FRC-CLA-IVV (`:315`) |
-| 8b | Assess (Class B/C) | Fresh FedRAMP Recognized independent assessment within 3 months (MUST). Evidence of implementation and effectiveness MUST be supplied. Results go into the package without inappropriate modification. The assessor's overall summary goes into the CPO | FRC-APP-FIA (`:397`); IVV-CSO-SEI/SEE/ICP; CPO-CSO-OSA |
-| 8c | Assess (stale) | A stale assessment MAY be refreshed by an assessor's change review instead of a full reassessment, unless it is more than 9 months old | FRC-APP-USA (`:453`) |
-| 9 | Apply | Complete the application form in full; submit a fresh package (V&V within 7 days); valid JSON; no third-party applicant. The Class A pipeline opened Aug 3, 2026 and the B/C pipeline opened Aug 31, 2026 | FRC-APP-AFC (`:363`); FRC-APP-FCP (`:380`); FRC-CSO-JSN; FRC-APP-NTP (`:432`); `timeline.md:24-26` |
+| 8a | Assess (Class A) | Alternative-framework assessment within the past 12 months; its materials supplied to all necessary parties; Recognized-assessor review optional | FRC-CLA-ASF (`providers/20x/rules/fedramp-certification.md:186`); FRC-CLA-EAM (`:209`); FRC-CLA-IVV (`:358`) |
+| 8b | Assess (Class B/C) | Fresh FedRAMP Recognized independent assessment within 3 months (MUST). Evidence of implementation and effectiveness MUST be supplied. Results go into the package without inappropriate modification. The assessor's overall summary goes into the CPO | FRC-APP-FIA (`:448`); IVV-CSO-SEI/SEE/ICP; CPO-CSO-OSA |
+| 8c | Assess (stale) | A stale assessment MAY be refreshed by an assessor's change review instead of a full reassessment, unless it is more than 9 months old | FRC-APP-USA (`:508`) |
+| 9 | Apply | Complete the application form in full; submit a fresh package (V&V within 7 days); valid JSON; no third-party applicant. The Class A pipeline opened Aug 3, 2026 and the B/C pipeline opened Aug 31, 2026 | FRC-APP-AFC (`:410`); FRC-APP-FCP (`:429`); FRC-CSO-JSN; FRC-APP-NTP (`:485`); `timeline.md:24-26` |
 | 10 | FedRAMP review | Target is an initial decision within 30 days, with no SLA. The clock stops while FedRAMP waits on the provider. For 20x, expect a "Deep Dive" on the CPO and SDR. FedRAMP will not grant special considerations | `providers/implement/get-certified.md:47-52`, `:57-70`, `:72-78`, `:80-86` |
-| 11 | Certified | Post FedRAMP Certification Reports within 2 weeks of receiving them; include the FedRAMP ID in all certification data | CDS-CSO-FRC (`providers/20x/rules/certification-data-sharing.md:127`); CDS-CSO-FID (`:104`) |
-| 12 | Maintain | Everything in §7. Most 20x families reach "maintain" on 2027-01-01; AFC (2026-01-05), SCG (2026-03-01), MKT (2026-07-04) and VDR/VER (2026-12-07) are earlier | `providers/updating/deadlines/20x.md:15-29` |
+| 11 | Certified | Post FedRAMP Certification Reports within 2 weeks of receiving them; include the FedRAMP ID in all certification data | CDS-CSO-FRC (`providers/20x/rules/certification-data-sharing.md:141`); CDS-CSO-FID (`:116`) |
+| 12 | Maintain | Everything in §7. Most 20x families reach "maintain" on 2027-01-01; AFC (2026-01-05), SCG (2026-03-01), MKT (2026-07-04) and VDR/VER (2026-12-07) are earlier | `providers/updating/deadlines/20x.md:25-39` |
 
 ## 4. Journey: Rev5
 
 | # | Phase | What binds the provider | Cite |
 |---|---|---|---|
 | 1 | Prepare | Rev5 is a legacy type, and FedRAMP is "actively working to replace and retire" it. New applications end June 11, 2027. Rev5 offers Classes B–D only; Class A is unavailable | `providers/start/type.md:52-54`; `providers/rev5/index.md:14`; `providers/start/path.md:48-53` |
-| 2a | Path: Agency | The sponsor MUST have completed its ATO, ending with a formal signed ATO letter sent to FedRAMP over official government channels. A sponsor accepts risk only for its own use | FRC-APS-ATO (`providers/rev5/rules/fedramp-certification.md:302`); `agencies/sponsoring/index.md:30-32` |
+| 2a | Path: Agency | The sponsor MUST have completed its ATO, ending with a formal signed ATO letter sent to FedRAMP over official government channels. A sponsor accepts risk only for its own use | FRC-APS-ATO (`providers/rev5/rules/fedramp-certification.md:337`); `agencies/sponsoring/index.md:30-32` |
 | 2b | Path: Program (limited) | Lost Sponsor/Ready Conversion pipeline. Opened Aug 10, 2026; Class B or C only; the qualifying event must fall between Jan 2025 and Mar 2026; FedRAMP must confirm eligibility first. The pipeline's "CR26 Grace Period" ends Feb 19, 2027 | `providers/start/path.md:73-97` |
-| 2c | FedRAMP Ready holders | MUST convert by the later of their annual assessment's expiration or Nov 17, 2026. Legacy Ready status is removed Dec 31, 2027. The rule notes that 20x Class A is the simplest conversion | FRC-CSF-RDY (`providers/rev5/rules/fedramp-certification.md:1413`) |
-| 3 | Scope | Same MAS rules as 20x | MAS-CSO-* (`providers/rev5/rules/minimum-assessment-scope.md:39-125`) |
-| 4 | List | Same MKT rules; listing still comes first | FRC-APP-MLF (`providers/rev5/rules/fedramp-certification.md:164`) |
-| 5 | Implement | SDR carries per-control summaries; all organization-defined parameters MUST be assigned; FedRAMP Rev5 Controls Guidance MUST be followed; baseline per class (§9) | SDR-CSF-CTF; FRC-CSF-ACP (`:1381`); FRC-CSF-FFG (`:1398`); FRC-CSF-BSL (`:408`) |
-| 6 | Assess | Fresh independent assessment within 3 months (Classes B–D, MUST). Agency path: the agency may still require the legacy SAP/SAR, **plus** a modern IVV/CPO/SDR assessment. Program path: the legacy SAP/SAR "is not necessary" | FRC-APP-FIA (`providers/rev5/rules/fedramp-certification.md:218`); `assessors/fedramp-assessments/rev5.md:36-56` |
-| 7 | Apply | Same application rules (FRC-APP-AFC/FCP/NTP). From Jan 1, 2027, every new Rev5 application MUST follow the 2026 rules | `providers/rev5/rules/fedramp-certification.md:184-253`; `providers/updating/deadlines/index.md:30` |
-| 8 | Maintain | §7 obligations on Rev5 effective dates (§12). Migrating to a trust center MUST be announced to all necessary parties, with instructions left in the USDA Connect folders | CDS-CSF-TCM (`providers/rev5/rules/certification-data-sharing.md:560`) |
-| 9 | Change class | Upgrading or downgrading MUST go through a new application. Providers SHOULD give all necessary parties at least 120 days' notice of a downgrade or cancellation. JSON applicability for all three rules: Rev5, Agency path, Classes B–D (their notes still mention Class A moves; `changelog.md:46`) | FRC-CCL-UCC/DCC/DNP (`providers/rev5/rules/fedramp-certification.md:330-376`) |
+| 2c | FedRAMP Ready holders | MUST convert by the later of their annual assessment's expiration or Nov 17, 2026. Legacy Ready status is removed Dec 31, 2027. The rule notes that 20x Class A is the simplest conversion | FRC-CSF-RDY (`providers/rev5/rules/fedramp-certification.md:1471`) |
+| 3 | Scope | Same MAS rules as 20x | MAS-CSO-* (`providers/rev5/rules/minimum-assessment-scope.md:41-156`) |
+| 4 | List | Same MKT rules; listing still comes first | FRC-APP-MLF (`providers/rev5/rules/fedramp-certification.md:187`) |
+| 5 | Implement | SDR carries per-control summaries; all organization-defined parameters MUST be assigned; FedRAMP Rev5 Controls Guidance MUST be followed; baseline per class (§9) | SDR-CSF-CTF; FRC-CSF-ACP (`:1435`); FRC-CSF-FFG (`:1454`); FRC-CSF-BSL (`:460`) |
+| 6 | Assess | Fresh independent assessment within 3 months (Classes B–D, MUST). Agency path: the agency may still require the legacy SAP/SAR, **plus** a modern IVV/CPO/SDR assessment. Program path: the legacy SAP/SAR "is not necessary" | FRC-APP-FIA (`providers/rev5/rules/fedramp-certification.md:247`); `assessors/fedramp-assessments/rev5.md:36-56` |
+| 7 | Apply | Same application rules (FRC-APP-AFC/FCP/NTP). From Jan 1, 2027, every new Rev5 application MUST follow the 2026 rules | `providers/rev5/rules/fedramp-certification.md:209-284`; `providers/updating/deadlines/index.md:30` |
+| 8 | Maintain | §7 obligations on Rev5 effective dates (§12). Migrating to a trust center MUST be announced to all necessary parties, with instructions left in the USDA Connect folders | CDS-CSF-TCM (`providers/rev5/rules/certification-data-sharing.md:608`) |
+| 9 | Change class | Upgrading or downgrading MUST go through a new application. Providers SHOULD give all necessary parties at least 120 days' notice of a downgrade or cancellation. JSON applicability for all three rules: Rev5, Agency path, Classes B–D (their notes still mention Class A moves; `changelog.md:114`) | FRC-CCL-UCC/DCC/DNP (`providers/rev5/rules/fedramp-certification.md:367-426`) |
 | 10 | Exit | All providers with Rev5 Certifications "should begin planning now to transition to FedRAMP 20x" | `providers/updating/changes.md:40-42` |
 
 ## 5. Boundary and Minimum Assessment Scope
@@ -117,7 +117,7 @@ Paths are relative to `corpus/2026-markdown/`. Unless a row says otherwise, a ru
 | CDS-CSO-SVC | MUST | Publish a service list complete enough for a customer to tell what is in and out of MAS without asking for access. |
 
 - **Artifacts FedRAMP expects for each MAS rule:** a machine-readable output, a human-readable explanation of how it was derived, and "the code for the automated process" that generated it (MAS-CSO-IIR/FLO/TPR/MDI artifacts in the JSON).
-- **Definitions that shape scope:** a *third-party information resource* is anything "not entirely included in the Minimum Assessment Scope" (`definitions.md:1015`); *federal customer data* excludes provider-generated metadata and telemetry (`definitions.md:347`).
+- **Definitions that shape scope:** a *third-party information resource* is anything "not entirely included in the Minimum Assessment Scope" (`definitions.md:1322`); *federal customer data* excludes provider-generated metadata and telemetry (`definitions.md:435`).
 - **Crypto (CMU) is in the boundary group:** document modules and CMVP status (CMU-CSO-CMD, MUST); validated modules are MAY for A/B, SHOULD for C, MUST for D (CMU-CSO-UVM); agency tenants SHOULD default to validated modules (CMU-CSO-CAT).
 - **Rev5 guidance routes CM-12 and CM-12(01) to MAS** (`reference/rev5-control-guidance.md:430`, `:450`).
 
@@ -127,7 +127,7 @@ Paths are relative to `corpus/2026-markdown/`. Unless a row says otherwise, a ru
 
 | Component | Rule / force | Must contain | Format |
 |---|---|---|---|
-| Certification Package Overview | CPO-CSO-OVR, MUST (B–D) | Information required by CPO-CSO-MTD, CDS-CSO-PUB, CDS-CSO-SVC, CDS-CSO-IRP, MAS-CSO-IIR/FLO/TPR, CMU-CSO-CMD and IVV-CSO-ICP. For Rev5 it replaces the SSP (excluding appendices) (`providers/rev5/rules/certification-package-overview.md:73`) | Human-readable **and** JSON |
+| Certification Package Overview | CPO-CSO-OVR, MUST (B–D) | Information required by CPO-CSO-MTD, CDS-CSO-PUB, CDS-CSO-SVC, CDS-CSO-IRP, MAS-CSO-IIR/FLO/TPR, CMU-CSO-CMD and IVV-CSO-ICP. For Rev5 it replaces the SSP (excluding appendices) (`providers/rev5/rules/certification-package-overview.md:77`) | Human-readable **and** JSON |
 | CPO metadata | CPO-CSO-MTD, MUST | Name, title and contact of the accountable official; version; date/time of last update; source of update | — |
 | Assessment summary | CPO-CSO-OSA | A: MAY; B/C/D: MUST include the assessor's overall summary (per IVV-IAS-OSA) | — |
 | Security Decision Record | SDR-CSO-FRR, MUST (B–D) | For each rule: how it is followed (or why not, and the risk to customers); verification; validation; independent verification; independent validation; responses to IVV comments; rule-specific artifacts | Human-readable **and** JSON |
@@ -177,7 +177,7 @@ The CPO-CSF-CPM note calls the yearly Rev5 cadence the "poorest worst case".
 | CCM-QTR-SAR | SHOULD | Hold the review 3–10 business days after the OCR | 3–10 bizdays |
 | CCM-OCR-LSI / CCM-QTR-NID | MUST NOT | No irresponsible disclosure of sensitive information | — |
 
-Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/deadlines/rev5.md:26`).
+Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/deadlines/rev5.md:36`).
 
 ### 7b. Significant Change Notification (SCN)
 
@@ -185,14 +185,14 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 
 | Change type (definition) | Rule | Force | Clock |
 |---|---|---|---|
-| Routine recurring (`definitions.md:935`) | SCN-RTR-NNR | SHOULD NOT notify | exempt |
-| Adaptive (`definitions.md:53`) | SCN-ADP-NTF | MUST | within **10 business days after finishing**, including a summary of new risks |
-| Transformative (`definitions.md:1044`): initial plans | SCN-TRF-NIP (`providers/{20x,rev5}/rules/significant-change-notification.md:400`) | MUST | **≥30 business days before** starting |
-| Transformative: final plans | SCN-TRF-NFP (`:421`) | MUST | **≥10 business days before** starting |
-| Transformative: after finishing | SCN-TRF-NAF (`:442`) | MUST | within **5 business days** |
-| Transformative: after verification | SCN-TRF-NAV (`:463`) | MUST | within **5 business days** after completing verification, assessment and/or validation; include the security assessment report if applicable |
-| Transformative: documentation | SCN-TRF-UPD (`:488`) | MUST | within **30 business days** after finishing. Covers service docs and Marketplace info, not the package |
-| Transformative: third-party review | SCN-TRF-TPR (`:511`) | SHOULD | before starting, if human validation is needed |
+| Routine recurring (`definitions.md:1215`) | SCN-RTR-NNR | SHOULD NOT notify | exempt |
+| Adaptive (`definitions.md:57`) | SCN-ADP-NTF | MUST | within **10 business days after finishing**, including a summary of new risks |
+| Transformative (`definitions.md:1359`): initial plans | SCN-TRF-NIP (`providers/{20x,rev5}/rules/significant-change-notification.md:436`) | MUST | **≥30 business days before** starting |
+| Transformative: final plans | SCN-TRF-NFP (`:459`) | MUST | **≥10 business days before** starting |
+| Transformative: after finishing | SCN-TRF-NAF (`:482`) | MUST | within **5 business days** |
+| Transformative: after verification | SCN-TRF-NAV (`:505`) | MUST | within **5 business days** after completing verification, assessment and/or validation; include the security assessment report if applicable |
+| Transformative: documentation | SCN-TRF-UPD (`:532`) | MUST | within **30 business days** after finishing. Covers service docs and Marketplace info, not the package |
+| Transformative: third-party review | SCN-TRF-TPR (`:557`) | SHOULD | before starting, if human validation is needed |
 | Emergency | SCN-CSO-EMG | MAY skip advance notice | Providers MUST follow relevant procedures, notify all necessary parties, retroactively supply SCN materials, and complete appropriate assessment after the incident |
 
 **Supporting obligations (all MUST):** SCN-CSO-INF sets the required fields (FedRAMP ID, assessor, related vulnerability, type and rationale, description, reason, customer impact, plan and timeline, impact analysis, approver); SCN-CSO-MAR requires auditable evaluation records available to FedRAMP on request; SCN-CSO-HIS requires **12 months** of history. FedRAMP MAY impose delays or advance approval under a Corrective Action Plan (SCN-FRP-CAP, `reference/significant-change-notification.md:56`).
@@ -229,7 +229,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 
 ### 7d. Incident Evaluation and Communication (IEC)
 
-**How the clock starts:** incident identified → reportability evaluated (IEC-CSO-EFR, MUST; "reportable" = affects or is likely to affect confidentiality or integrity of federal customer data) → PAIN estimated (IEC-CSO-EFI, SHOULD) or defaulted to 5 (IEC-CSO-DPR, MUST) → reporting clock starts (`providers/20x/rules/incident-evaluation-and-communication.md:39-42`).
+**How the clock starts:** incident identified → reportability evaluated (IEC-CSO-EFR, MUST; "reportable" = affects or is likely to affect confidentiality or integrity of federal customer data) → PAIN estimated (IEC-CSO-EFI, SHOULD) or defaulted to 5 (IEC-CSO-DPR, MUST) → reporting clock starts (`providers/20x/rules/incident-evaluation-and-communication.md:41-44`).
 
 **Where reports go** (notification blocks): FedRAMP at `fedramp_security@fedramp.gov`; agency customers via each agency's procedure; all necessary parties via a trust center or USDA Connect update.
 
@@ -241,7 +241,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 
 - Automated reporting is SHOULD (IEC-CSO-AIR).
 - FedRAMP MUST periodically review how providers are implementing IEC. Where a provider is unaware of the rules or lacks proper procedures, FedRAMP requests a Corrective Action Plan and allows a 3-month grace period (IEC-FRP-ORV, `reference/incident-evaluation-and-communication.md:85`).
-- Rev5 IEC grace ends 2027-06-01 (`providers/updating/deadlines/rev5.md:22`).
+- Rev5 IEC grace ends 2027-06-01 (`providers/updating/deadlines/rev5.md:32`).
 
 ### 7e. Other clocks
 
@@ -256,7 +256,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 | IVV | IVV-CSO-FIA | A MAY · B–D MUST | FedRAMP independent assessment **at least once per year** |
 | IVV | IVV-CSX-AIA (20x) | A MUST meet the alternative framework's expectations · B–D MUST include all KSIs yearly | yearly |
 | IVV | IVV-CSF-AIA / MCA / ACF (Rev5) | MUST | Named controls yearly; **all** controls within 3 years; prior negative findings in the next assessment |
-| AFC | AFC-CSO-CRA | MUST | Complete required actions in Emergency and Emergency Test messages within the timeframe the message gives. AFC-FRP-ERT (a FedRAMP obligation) gives default timeframes "to provide an estimated resolution time": D within 12 h; C by 3 p.m. ET on the 2nd business day; B the 3rd; A the 5th (`reference/addressing-fedramp-communication.md:146`) |
+| AFC | AFC-CSO-CRA | MUST | Complete required actions in Emergency and Emergency Test messages within the timeframe the message gives. AFC-FRP-ERT (a FedRAMP obligation) gives default timeframes "to provide an estimated resolution time": D within 12 h; C by 3 p.m. ET on the 2nd business day; B the 3rd; A the 5th (`reference/addressing-fedramp-communication.md:156`) |
 | AFC | AFC-CSO-NOC | MUST | Notify FedRAMP **immediately**, via form, of any change to the FedRAMP Security Inbox address |
 | AFC | AFC-CSO-INB/TFG/RCV/EMR | MUST | Keep the inbox; treat @fedramp.gov and @gsa.gov mail as FedRAMP; no CAPTCHA or portal barriers; route Emergency messages to a senior security official |
 | AFC | AFC-CSO-IMA / AFC-CSO-ACK | SHOULD | Act on Important messages; acknowledge receipt automatically |
@@ -269,7 +269,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 - **What they are for.** The KSI overview says 20x asks providers "to demonstrate desired security capabilities instead of telling them to meet specific security requirements" (`providers/20x/key-security-indicators/index.md:14-15`). A minimum set of information for each KSI belongs in the SDR (`:39-41`).
 - **How to approach them.** KSIs are not to be treated as traditional compliance (`:43-47`). FedRAMP does "not mandate specific numbers or implementations in most cases" (`:67-72`).
 - **10 themes, 46 indicators** (`rules.py ksi`; `reference/key-security-indicators.md`): CED 1, CMT 4, CNA 8, IAM 6, INR 3, MLA 5, PIY 5, RPL 4, SCR 2, SVC 8. Each KSI record maps to SP 800-53 controls.
-- **Class A MUST address 7 KSIs** (FRC-CLA-MFR): KSI-CMT-LMC, KSI-CNA-RNT, KSI-CED-RAT, KSI-IAM-AAM, KSI-IAM-APM, KSI-INR-RIR, KSI-SVC-SIN. The Class A reference lists exactly these (`reference/20x/a/key-security-indicators.md:19-145`). Per the 2026-07-14 note, this holds even if the provider later plans Rev5 Program Certification.
+- **Class A MUST address 7 KSIs** (FRC-CLA-MFR): KSI-CMT-LMC, KSI-CNA-RNT, KSI-CED-RAT, KSI-IAM-AAM, KSI-IAM-APM, KSI-INR-RIR, KSI-SVC-SIN. The Class A reference lists exactly these (`reference/20x/a/key-security-indicators.md:21-183`). Per the 2026-07-14 note, this holds even if the provider later plans Rev5 Program Certification.
 - **Classes B and C:** their reference pages list all 46 (`reference/20x/b/key-security-indicators.md`, `reference/20x/c/key-security-indicators.md`).
 
 | Expectation | Class A | Class B | Class C | Class D |
@@ -286,7 +286,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 
 ## 9. Rev5 controls
 
-- **Baselines.** FRC-CSF-BSL (MUST) names the minimum SP 800-53 Rev. 5 controls each class's SDR must include (`providers/rev5/rules/fedramp-certification.md:408`). _Inference_ (counted from the JSON `rev5_controls_list`): B = 155, C = 322, D = 409 controls and enhancements, each across 18 families.
+- **Baselines.** FRC-CSF-BSL (MUST) names the minimum SP 800-53 Rev. 5 controls each class's SDR must include (`providers/rev5/rules/fedramp-certification.md:460`). _Inference_ (counted from the JSON `rev5_controls_list`): B = 155, C = 322, D = 409 controls and enhancements, each across 18 families.
 - **Parameters and guidance.** Providers MUST assign every organization-defined parameter and record it in the SDR (FRC-CSF-ACP) and MUST follow the Rev5 Controls Guidance (FRC-CSF-FFG). FedRAMP "has removed most of the FedRAMP-defined 'organizational requirements'" (`providers/updating/changes.md:60-62`).
 - **Where the guidance lives.** CTL carries FedRAMP guidance for 79 controls (`rules.py info`), rendered in `reference/rev5-control-guidance.md` and the 14 family pages under `providers/rev5/controls/`. `reference/controls/` holds the full NIST catalog of 1,014 active controls and enhancements in 20 families (`reference/controls/index.md:13`).
 - **Many controls point straight to rule families:**
@@ -306,7 +306,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 
 ## 10. What to publish or share, and with whom
 
-"All necessary parties" always includes FedRAMP and every agency customer using the offering (`definitions.md:123`). "All affected parties" always includes FedRAMP and directly impacted agencies (`definitions.md:97`).
+"All necessary parties" always includes FedRAMP and every agency customer using the offering (`definitions.md:147`). "All affected parties" always includes FedRAMP and directly impacted agencies (`definitions.md:113`).
 
 | Audience | What | Rule (force) |
 |---|---|---|
@@ -330,16 +330,16 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 **Guardrails and discretion:**
 - Certification data MUST be sufficient for agency decisions but SHOULD NOT include exploit-enabling detail (CDS-CSO-RIS).
 - A provider may deny an agency's access request as a business decision, but it must notify FedRAMP (`agencies/use/packages/index.md:27`; CDS-UTC-AAD).
-- The CDS-UTC rules do not apply to providers still using USDA Connect (`providers/20x/rules/certification-data-sharing.md:499`).
+- The CDS-UTC rules do not apply to providers still using USDA Connect (`providers/20x/rules/certification-data-sharing.md:543`).
 - Existing self-managed Rev5 Class D repositories must move to a trust center by Aug 1, 2027 (`agencies/use/packages/index.md:41`).
 
 ## 11. Third parties and accountability
 
-- **The core rule.** FRC-CSO-MRA (MUST), verbatim: "Providers MUST maintain responsibility and accountability for the accuracy and completeness of all information in the FedRAMP Certification Package, especially when they engage a third party (such as an independent assessor, advisory service, or external tools) to supply information on their behalf." (`providers/20x/rules/fedramp-certification.md:114`)
+- **The core rule.** FRC-CSO-MRA (MUST), verbatim: "Providers MUST maintain responsibility and accountability for the accuracy and completeness of all information in the FedRAMP Certification Package, especially when they engage a third party (such as an independent assessor, advisory service, or external tools) to supply information on their behalf." (`providers/20x/rules/fedramp-certification.md:133`)
 - **Applications.** Providers MUST NOT use any third party, including an independent assessment service, to apply on their behalf. Third parties MAY help prepare the materials (FRC-APP-NTP notes).
 - **Legal exposure.** Providers are "***entirely*** responsible" for the accuracy of information they give FedRAMP and agencies. Indications of false claims are referred to the Department of Justice (`responsibilities/providers.md:17-19`). Providers also bear all costs, including assessors (`:15`).
 - **Advisors.** An advisor claiming it can "produce artifacts and meet ongoing requirements on your behalf" is "misrepresenting" FedRAMP (`providers/start/advisor.md:46-48`). FedRAMP lists advisors without quality review (`:25-27`).
-- **Assessor independence.** Assessors MUST NOT perform a FedRAMP independent assessment of an offering within 2 years after supplying advisory or consulting services for it, unless FedRAMP publishes a specific exception for a limited pilot or other explicitly scoped process (REC-IAS-SEP, `reference/fedramp-recognition.md:346`); the obligation is the assessor's, and _inference:_ providers should not plan to use their advisor as their assessor. FedRAMP MUST NOT accept attestations from assessors that are not FedRAMP Recognized (REC-FRP-RAO). Providers MAY take assessor advice unless it is likely to compromise objectivity (IVV-CSO-RAA).
+- **Assessor independence.** Assessors MUST NOT perform a FedRAMP independent assessment of an offering within 2 years after supplying advisory or consulting services for it, unless FedRAMP publishes a specific exception for a limited pilot or other explicitly scoped process (REC-IAS-SEP, `reference/fedramp-recognition.md:376`); the obligation is the assessor's, and _inference:_ providers should not plan to use their advisor as their assessor. FedRAMP MUST NOT accept attestations from assessors that are not FedRAMP Recognized (REC-FRP-RAO). Providers MAY take assessor advice unless it is likely to compromise objectivity (IVV-CSO-RAA).
 - **Third-party resources inside the service.** MAS-CSO-TPR (MUST) covers documentation and mitigation. Reliance on third-party infrastructure or platform services that are not FedRAMP Certified is one of the listed factors in how long Initial Implementation takes (`providers/implement/index.md:26-32`).
 - **Quarterly Reviews.** Providers SHOULD NOT invite third parties unless they are relevant; the provider's assessor counts as relevant by default (CCM-QTR-RTP).
 - **Contracts.** Providers must avoid any agency contract term that prevents them from following FedRAMP rules, "unless they are willing to lose their FedRAMP Certification" (`responsibilities/providers.md:31`).
@@ -359,7 +359,7 @@ Rev5 CCM maintain date: 2027-04-02; grace ends 2027-10-01 (`providers/updating/d
 | CMU, IEC, SCN | same pattern as CDS | 2027-01-01 / 2027-01-01 / 2027-06-01 |
 | FRC, IVV, MAS | same pattern as CDS | 2027-01-01 / 2027-01-01 / next assessment after 2027-01-01 |
 
-Sources: `providers/updating/deadlines/20x.md:15-29`, `providers/updating/deadlines/rev5.md:15-29`.
+Sources: `providers/updating/deadlines/20x.md:25-39`, `providers/updating/deadlines/rev5.md:25-39`.
 
 **Program-wide milestones:**
 - **Jan 1, 2027:** 20x certified offerings MUST follow all applicable 2026 rules, or FedRAMP requests corrective action (`providers/updating/deadlines/index.md:31`).
@@ -388,29 +388,29 @@ _Inference:_ each item below is derived from a MUST rule with a clock or a stand
 
 **Consequences named in the corpus:**
 - Corrective action is requested during the grace period, and certification is revoked with public notice once the grace period ends (`providers/updating/deadlines/index.md:45-53`).
-- Failing a MUST is "a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification" (`definitions.md:692`).
+- Failing a MUST is "a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification" (`definitions.md:898`).
 - An Implementation-phase listing is removed if no assessment is scheduled within 2 years (MKT-IIP-DLA).
 
 ## Where to look
 
 | Question type | File(s) | Command |
 |---|---|---|
-| Which profile, type, path or class? | `providers/start/{type,path,class}.md`; `definitions.md:225-251` | `rules.py rule FRC-CSO-FCP FRC-CSO-POP` |
-| Class A entry criteria | `providers/20x/rules/fedramp-certification.md:163-315`; `reference/20x/a/` | `rules.py rule FRC-CLA-ASF FRC-CLA-MFR FRC-CLA-RFR FRC-CLA-OFR` |
+| Which profile, type, path or class? | `providers/start/{type,path,class}.md`; `definitions.md:277-311` | `rules.py rule FRC-CSO-FCP FRC-CSO-POP` |
+| Class A entry criteria | `providers/20x/rules/fedramp-certification.md:186-358`; `reference/20x/a/` | `rules.py rule FRC-CLA-ASF FRC-CLA-MFR FRC-CLA-RFR FRC-CLA-OFR` |
 | Applying and FedRAMP review | `providers/implement/get-certified.md`; `providers/{20x,rev5}/rules/fedramp-certification.md` | `rules.py search "^" --family FRC --brief` |
 | Lost Sponsor / Ready conversion | `providers/start/path.md:56-97` | `rules.py rule FRC-CSF-RDY` |
 | Marketplace listing | `providers/implement/marketplace/`; `providers/20x/rules/marketplace-listing.md` | `rules.py search "" --family MKT --affects Providers` |
 | Scope, boundary, third-party resources | `providers/{20x,rev5}/boundary/index.md`; `providers/{20x,rev5}/rules/minimum-assessment-scope.md` | `rules.py family MAS` |
 | Package contents and schemas | `providers/{20x,rev5}/rules/certification-package-overview.md`; `providers/{20x,rev5}/rules/security-decision-record.md` | `rules.py rule FRC-CSO-PKG CPO-CSO-OVR SDR-CSO-FRR FRC-CSO-JSN` |
 | OCR and Quarterly Review cadence | `providers/{20x,rev5}/rules/collaborative-continuous-monitoring.md` | `rules.py family CCM` |
-| Significant change type and clocks | `providers/{20x,rev5}/rules/significant-change-notification.md`; `definitions.md:53`, `:935`, `:1044` | `rules.py family SCN`; `rules.py define "adaptive change"` |
-| Vulnerability timeframes and PAIN | `providers/{20x,rev5}/rules/vulnerability-detection-and-response.md:224-463`; `providers/{20x,rev5}/rules/vulnerability-evaluation-and-reporting.md` | `rules.py rule VDR-TFR-PVR VER-TFR-MAV` (prints the per-class PAIN timeframe tables) |
-| Incident reporting clocks | `providers/{20x,rev5}/rules/incident-evaluation-and-communication.md:108-455` | `rules.py family IEC` |
-| Trust center and data sharing | `providers/20x/rules/certification-data-sharing.md:380-531`; `providers/rev5/rules/certification-data-sharing.md:381-560`; `agencies/use/packages/index.md` | `rules.py family CDS` |
+| Significant change type and clocks | `providers/{20x,rev5}/rules/significant-change-notification.md`; `definitions.md:57`, `:1215`, `:1359` | `rules.py family SCN`; `rules.py define "adaptive change"` |
+| Vulnerability timeframes and PAIN | `providers/{20x,rev5}/rules/vulnerability-detection-and-response.md:300-568`; `providers/{20x,rev5}/rules/vulnerability-evaluation-and-reporting.md` | `rules.py rule VDR-TFR-PVR VER-TFR-MAV` (prints the per-class PAIN timeframe tables) |
+| Incident reporting clocks | `providers/{20x,rev5}/rules/incident-evaluation-and-communication.md:122-499` | `rules.py family IEC` |
+| Trust center and data sharing | `providers/20x/rules/certification-data-sharing.md:412-577`; `providers/rev5/rules/certification-data-sharing.md:413-608`; `agencies/use/packages/index.md` | `rules.py family CDS` |
 | KSIs | `providers/20x/key-security-indicators/`; `reference/key-security-indicators.md` | `rules.py ksi [KSI-XXX]`; `rules.py rule FRC-CSX-VVK FRC-CSX-MOT SDR-CSX-KMT` |
 | Rev5 controls and parameters | `providers/rev5/controls/`; `reference/rev5-control-guidance.md`; `reference/controls/` | `rules.py control <ID>`; `rules.py rule FRC-CSF-BSL IVV-CSF-AIA` |
 | Annual assessment scope | `providers/{20x,rev5}/rules/independent-verification-and-validation.md` | `rules.py family IVV` |
-| FedRAMP inbox and emergency messages | `providers/{20x,rev5}/rules/addressing-fedramp-communication.md`; `reference/addressing-fedramp-communication.md:146` | `rules.py family AFC` |
+| FedRAMP inbox and emergency messages | `providers/{20x,rev5}/rules/addressing-fedramp-communication.md`; `reference/addressing-fedramp-communication.md:156` | `rules.py family AFC` |
 | Deadlines and grace periods | `providers/updating/deadlines/{index,20x,rev5}.md`; `timeline.md` | `rules.py dates [--family X]` |
 | Old term → new term | `providers/updating/changes.md:29-34`; `definitions.md` | `rules.py define "<term>" --anywhere` |
 | Everything a provider owes | `providers/{20x,rev5}/rules/` | `rules.py party Providers [--full]`; `rules.py search "" --affects Providers --force MUST --track 20x --class B` |

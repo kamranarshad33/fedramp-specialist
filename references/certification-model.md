@@ -6,8 +6,8 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `python3 sc
 
 ## Answer first
 
-- **The term changed.** "FedRAMP Certification" is the 2026 name for what the law calls a "FedRAMP authorization" (`providers/updating/changes.md:31`). "FedRAMP Certified" is the status that meets the legal requirement to be FedRAMP authorized (FRD-FCT, `definitions.md:383-387`).
-- **Every certification is a Profile.** A Profile is Type (20x or Rev5) + Path (Program or Agency) + Class (A, B, C or D) (FRD-CPF, `definitions.md:245`). Providers MUST pick a target Profile (FRC-CSO-FCP).
+- **The term changed.** "FedRAMP Certification" is the 2026 name for what the law calls a "FedRAMP authorization" (`providers/updating/changes.md:31`). "FedRAMP Certified" is the status that meets the legal requirement to be FedRAMP authorized (FRD-FCT, `definitions.md:481-485`).
+- **Every certification is a Profile.** A Profile is Type (20x or Rev5) + Path (Program or Agency) + Class (A, B, C or D) (FRD-CPF, `definitions.md:305`). Providers MUST pick a target Profile (FRC-CSO-FCP).
 - **Profiles available on 2026-09-16:**
   - 20x Program, Classes A, B and C.
   - Rev5 Agency, Classes B, C and D.
@@ -16,7 +16,7 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `python3 sc
   - Rev5 Class A and a 20x Agency path do not exist (`providers/start/path.md:39-53`, `providers/start/type.md:37-42`).
 - **20x vs Rev5.**
   - 20x is based on measured outcomes (Key Security Indicators, KSIs). It is meant for services built on FedRAMP Certified infrastructure. FedRAMP processes it directly, with no sponsor.
-  - Rev5 is based on documented plans (NIST SP 800-53 Rev. 5 controls). It is for providers that run their own infrastructure or need Class D, and it typically requires a sponsor (FRD-CTY `definitions.md:258`; `providers/start/type.md:28-35`).
+  - Rev5 is based on documented plans (NIST SP 800-53 Rev. 5 controls). It is for providers that run their own infrastructure or need Class D, and it typically requires a sponsor (FRD-CTY `definitions.md:322`; `providers/start/type.md:28-35`).
   - FedRAMP stops accepting new Rev5 applications on June 11, 2027 (`providers/rev5/index.md:14`).
 - **Pick one Program type.** Providers MUST NOT seek both a Rev5 Program Certification and a 20x Program Certification for the same offering. Holding a Rev5 Agency Certification and a 20x Program Certification together is allowed but "strongly discouraged" (FRC-CSO-POP).
 - **Class A is 20x Program only.** It requires a SOC 2 Type II, GovRAMP, or FedRAMP Rev5 (including Ready) certification or equivalent process completed within the past 12 months (FRC-CLA-ASF). It also requires a fixed list of 16 rules plus 7 KSIs (FRC-CLA-MFR). A fresh independent assessment is optional (FRC-APP-FIA Class A = MAY; FRC-CLA-IVV).
@@ -55,12 +55,12 @@ The corpus states that FedRAMP changed its terms so they line up with private-se
 | Historical term | 2026 term | Corpus basis |
 |---|---|---|
 | FedRAMP authorization | FedRAMP Certification | The goal is to avoid confusing it with an agency ATO under OMB A-130 (`providers/updating/changes.md:31`) |
-| "FedRAMP authorized" | "FedRAMP Certified" | The current program term for the statutory concept (FRD-FCT, `definitions.md:387`) |
+| "FedRAMP authorized" | "FedRAMP Certified" | The current program term for the statutory concept (FRD-FCT, `definitions.md:485`) |
 | Impact Levels (Low / Moderate / High) | Certification Class (A / B / C / D) | `providers/updating/changes.md:32`. There is no direct correlation (`providers/start/class.md:76-82`) |
 | System Security Plan and appendices | Certification Package Overview + Security Decision Record | `providers/updating/changes.md:33`. For Rev5, the CPO replaces the SSP "not including appendices" (CPO-CSO-OVR note) |
 | Continuous Monitoring (provider side) | Ongoing Certification | "Continuous monitoring" is now "generally" used only for Collaborative Continuous Monitoring with agencies (`providers/updating/changes.md:34`) |
-| 3PAO | Independent assessment service | `definitions.md:160`; `assessors/updating/index.md:20-37` |
-| Authorization package | Certification Package | FRD-CRP takes the meaning of "authorization package" from 44 USC § 3607(b)(8) (`definitions.md:214`) |
+| 3PAO | Independent assessment service | `definitions.md:196`; `assessors/updating/index.md:20-37` |
+| Authorization package | Certification Package | FRD-CRP takes the meaning of "authorization package" from 44 USC § 3607(b)(8) (`definitions.md:266`) |
 | FedRAMP Ready | Legacy FedRAMP Ready (retired) | FRC-CSF-RDY note; `timeline.md:23` |
 
 - M-24-15 defines Agency authorizations as signed by the agency authorizing official (`authority/m-24-15/process.md:99`). It defines Program authorizations as signed by the FedRAMP Director (`authority/m-24-15/process.md:123`).
@@ -74,9 +74,9 @@ The corpus states that FedRAMP changed its terms so they line up with private-se
 
 | Component | Definition (verbatim core) | Values |
 |---|---|---|
-| Certification Type (FRD-CTY) | "The form of assurance ... either Rev5 or 20x. Rev5 follows a legacy approach based primarily on documented plans while 20x follows a modern approach based primarily on measured outcomes." (`definitions.md:258`) | 20x, Rev5 |
-| Certification Path (FRD-CPH) | "The underlying source of the FedRAMP Certification, either from a federal agency sponsored authorization to operate or directly from FedRAMP itself. The agency path is a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP." (`definitions.md:232`) | Program, Agency |
-| Certification Class (FRD-CCL) | "The category of assurance ... increasing from minimal assurance at Class A to significant assurance at Class D" (`definitions.md:172`) | A, B, C, D |
+| Certification Type (FRD-CTY) | "The form of assurance ... either Rev5 or 20x. Rev5 follows a legacy approach based primarily on documented plans while 20x follows a modern approach based primarily on measured outcomes." (`definitions.md:322`) | 20x, Rev5 |
+| Certification Path (FRD-CPH) | "The underlying source of the FedRAMP Certification, either from a federal agency sponsored authorization to operate or directly from FedRAMP itself. The agency path is a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP." (`definitions.md:288`) | Program, Agency |
+| Certification Class (FRD-CCL) | "The category of assurance ... increasing from minimal assurance at Class A to significant assurance at Class D" (`definitions.md:212`) | A, B, C, D |
 | FedRAMP Practices (FRD-FPR) | Practices are "expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules" | — |
 
 FedRAMP's recommended order for choosing (`providers/start/index.md:31-37`):
@@ -119,7 +119,7 @@ FedRAMP's recommended order for choosing (`providers/start/index.md:31-37`):
   - Class D: 409.
 - Rev5 providers are expected to adopt 20x-era Practices through "Balance Improvement Releases" (`providers/rev5/index.md:50-53`).
 
-> **FRC-CSO-POP** (MUST NOT, Providers, all): "Providers MUST NOT seek both FedRAMP Rev5 Program Certification and FedRAMP 20x Program Certification for the same cloud service offering; pick one type." Note: this "does not prevent a provider from seeking and maintaining a FedRAMP Rev5 Agency Certification and a FedRAMP 20x Program Certification for the same cloud service offering, however, doing so is strongly discouraged". (`reference/fedramp-certification.md:142`; restated at `providers/start/path.md:61-63`)
+> **FRC-CSO-POP** (MUST NOT, Providers, all): "Providers MUST NOT seek both FedRAMP Rev5 Program Certification and FedRAMP 20x Program Certification for the same cloud service offering; pick one type." Note: this "does not prevent a provider from seeking and maintaining a FedRAMP Rev5 Agency Certification and a FedRAMP 20x Program Certification for the same cloud service offering, however, doing so is strongly discouraged". (`reference/fedramp-certification.md:161`; restated at `providers/start/path.md:61-63`)
 
 ## 4. Certification Paths: Program vs Agency
 
@@ -127,19 +127,19 @@ FedRAMP's recommended order for choosing (`providers/start/index.md:31-37`):
 |---|---|---|
 | Meaning | "Provided directly by FedRAMP and does not require a federal agency to 'sponsor' the service" (`providers/start/path.md:23`) | "Requires a federal agency to authorize the service in advance, following the legacy FedRAMP process, then 'sponsor' the service" (`providers/start/path.md:24`) |
 | Types | "Mostly only available for the 20x Certification Type" (`providers/start/path.md:23`). Rev5 only through the limited pipelines (`providers/start/path.md:56-59`) | "Only available for the Rev5 Certification Type" (`providers/start/path.md:24`; FRD-CPH) |
-| Who assesses | FedRAMP completes the official assessment. Assessors verify and validate but no longer make certification recommendations (`assessors/updating/changes.md:39-50`). FedRAMP is "the final assessor" (FRD-ASR, `definitions.md:156`) | The agency AO relies on the assessor's recommendation. Both the agency's and FedRAMP's expectations must be met (`assessors/updating/changes.md:19-35`) |
+| Who assesses | FedRAMP completes the official assessment. Assessors verify and validate but no longer make certification recommendations (`assessors/updating/changes.md:39-50`). FedRAMP is "the final assessor" (FRD-ASR, `definitions.md:192`) | The agency AO relies on the assessor's recommendation. Both the agency's and FedRAMP's expectations must be met (`assessors/updating/changes.md:19-35`) |
 | Extra FRC rules | none | FRC-APS-ATO (signed ATO letter). FRC-CCL-* (class change) |
-| FedRAMP Certification Report | Provided for all Program-path offerings (CDS-CSO-FRC note, a Classes B–D rule; `reference/certification-data-sharing.md:153`) | "May" be provided (same note) |
+| FedRAMP Certification Report | Provided for all Program-path offerings (CDS-CSO-FRC note, a Classes B–D rule; `reference/certification-data-sharing.md:167`) | "May" be provided (same note) |
 | Future | FedRAMP's strategy is that "only FedRAMP provides the initial FedRAMP Certification via the Program Certification Path" (`agencies/sponsoring/initial.md:18-19`) | Temporary. No sponsored applications after June 11, 2027 (`agencies/sponsoring/index.md:16-18`) |
 
 **Sponsorship facts** (all from `agencies/sponsoring/`):
 
-- The sponsor completes the first agency authorization that supports the Rev5 Agency request (`index.md:30`).
-- The sponsor "accepts risk only for its own use" and is not a government-wide authorizing official (`index.md:32-36`).
-- Sponsor duties end when the certification is granted. The provider then moves straight to Collaborative Continuous Monitoring (`ongoing.md:14-18`).
+- The sponsor completes the first agency authorization that supports the Rev5 Agency request (`agencies/sponsoring/index.md:30`).
+- The sponsor "accepts risk only for its own use" and is not a government-wide authorizing official (`agencies/sponsoring/index.md:32-36`).
+- Sponsor duties end when the certification is granted. The provider then moves straight to Collaborative Continuous Monitoring (`agencies/sponsoring/ongoing.md:14-18`).
 - Agencies MUST follow the most recent Consolidated Rules when starting agency-sponsored certification (AGU-SPN-MRC, Rev5 Agency B–D).
-- Sponsorship still makes sense only when all four of these hold (`index.md:40-52`): urgent mission need, realistic completion, quick package production, and a credible path to submission before June 11, 2027.
-- Active sponsorships with real progress should be finished (`index.md:22-26`).
+- Sponsorship still makes sense only when all four of these hold (`agencies/sponsoring/index.md:40-52`): urgent mission need, realistic completion, quick package production, and a credible path to submission before June 11, 2027.
+- Active sponsorships with real progress should be finished (`agencies/sponsoring/index.md:22-26`).
 
 **Temporary Rev5 Program pipeline ("Lost Sponsor/Ready Conversion")** (`providers/start/path.md:56-97`; `timeline.md:25`):
 
@@ -187,7 +187,7 @@ FedRAMP's recommended order for choosing (`providers/start/index.md:31-37`):
 | SDR-CSX-KMT (20x) metrics in the SDR | MAY | MUST | MUST | MUST "significantly supersede ... specifics to be set during the 20x Phase 4 Pilot" |
 | IVV-CSX-AIA (20x) annual assessment | MUST meet the underlying alternative framework's expectations | MUST include all KSIs yearly | same as B | same as B |
 | CPO-CSX-CPM (20x) package kept current | SHOULD, every 3 months | MUST, monthly | MUST, every 2 weeks | MUST, weekly |
-| CPO-CSF-CPM (Rev5) package kept current | n/a (Class A variant removed, `changelog.md:66`) | MUST, yearly | MUST, yearly | MUST, every six months |
+| CPO-CSF-CPM (Rev5) package kept current | n/a (Class A variant removed, `changelog.md:134`) | MUST, yearly | MUST, yearly | MUST, every six months |
 | FRC-CSF-BSL (Rev5) minimum controls in the SDR | n/a | MUST (155) | MUST (322) | MUST (409) |
 
 - FRC-CSX-MAS (20x, SHOULD) is not class-specific. It says: apply ALL KSIs to ALL aspects of the offering within the Minimum Assessment Scope.
@@ -207,8 +207,8 @@ Sources for the table: `providers/start/path.md:39-53`; `timeline.md:24-26`.
 
 - **Rule data includes 20x Class D.**
   - The JSON gives the FRC 20x-specific subset (CSX) applicability as classes B, C, D (`rules.py rule FRC-CSX-VVK`).
-  - FRC-CSX-VVK, FRC-CSX-MOT and FRC-CSX-VVR carry "Providers seeking 20x Class D Certification ..." statements (`providers/20x/rules/fedramp-certification.md:501`, `:528`, `:559`).
-  - CPO-CSX-CPM, IVV-CSX-AIA and SDR-CSX-KMT do the same (`providers/20x/rules/certification-package-overview.md:165`; `providers/20x/rules/independent-verification-and-validation.md:259`; `providers/20x/rules/security-decision-record.md:157`).
+  - FRC-CSX-VVK, FRC-CSX-MOT and FRC-CSX-VVR carry "Providers seeking 20x Class D Certification ..." statements (`providers/20x/rules/fedramp-certification.md:564`, `:528`, `:600`).
+  - CPO-CSX-CPM, IVV-CSX-AIA and SDR-CSX-KMT do the same (`providers/20x/rules/certification-package-overview.md:182`; `providers/20x/rules/independent-verification-and-validation.md:286`; `providers/20x/rules/security-decision-record.md:171`).
 - **The narrative says it is not available yet.**
   - Program Certification is available "for Class A, Class B, and Class C" (`providers/start/type.md:50`).
   - 20x Class D is "Coming In 2027" (`providers/start/path.md:44`).
@@ -218,9 +218,9 @@ Sources for the table: `providers/start/path.md:39-53`; `timeline.md:24-26`.
 - **Settled reading:** 20x Class D rule text exists ahead of availability, and applications cannot target it today.
   - Class D today means Rev5 Agency (`providers/start/path.md:53`; `providers/start/type.md:34-35`).
   - FedRAMP suggests early-stage providers pursue 20x Class C now and plan for 20x Class D (`agencies/sponsoring/index.md:58`; `providers/start/type.md:40-42`).
-- **Rev5 Class A does not exist either.** Class A rules (FRC-CLA) were narrowed to 20x Program (`changelog.md:123`). "All class a packages will use the 20x rules" (`changelog.md:102`).
+- **Rev5 Class A does not exist either.** Class A rules (FRC-CLA) were narrowed to 20x Program (`changelog.md:191`). "All class a packages will use the 20x rules" (`changelog.md:170`).
 
-**Changing class (FRC-CCL).** JSON applicability for these rules is Rev5, Agency path, Classes B–D. The corpus notes that this range was narrowed from A–D on 2026-09-13 (`changelog.md:46`).
+**Changing class (FRC-CCL).** JSON applicability for these rules is Rev5, Agency path, Classes B–D. The corpus notes that this range was narrowed from A–D on 2026-09-13 (`changelog.md:114`).
 
 - **FRC-CCL-UCC** (MUST): "Providers MUST apply for a new FedRAMP Certification to upgrade their Certification Class; all applicable requirements MUST be met in advance."
   - Notes list A→B/C/D, B→C/D and C→D as upgrade paths.
@@ -234,11 +234,11 @@ Sources for the table: `providers/start/path.md:39-53`; `timeline.md:24-26`.
 
 ## 6. Class A in full (FRC-CLA)
 
-All FRC-CLA rules apply to Providers, 20x, Program path, Class A (JSON subset applicability; rendered at `providers/20x/rules/fedramp-certification.md:150-328`).
+All FRC-CLA rules apply to Providers, 20x, Program path, Class A (JSON subset applicability; rendered at `providers/20x/rules/fedramp-certification.md:173-373`).
 
-> **FRC-CLA-ASF** (MUST): "Providers seeking a FedRAMP Class A Certification MUST have completed a certification or equivalent process, including an independent assessment if applicable, from one of the following alternative security frameworks within the past 12 months:" — (1) "FedRAMP Rev5 (including FedRAMP Ready) at any historical Impact Level"; (2) "SOC 2 Type II"; (3) "GovRAMP at any Impact Level". (`providers/20x/rules/fedramp-certification.md:163`)
+> **FRC-CLA-ASF** (MUST): "Providers seeking a FedRAMP Class A Certification MUST have completed a certification or equivalent process, including an independent assessment if applicable, from one of the following alternative security frameworks within the past 12 months:" — (1) "FedRAMP Rev5 (including FedRAMP Ready) at any historical Impact Level"; (2) "SOC 2 Type II"; (3) "GovRAMP at any Impact Level". (`providers/20x/rules/fedramp-certification.md:186`)
 
-> **FRC-CLA-EAM** (MUST): "Providers seeking a FedRAMP Class A Certification MUST supply the following materials from their alternative security framework assessment to all necessary parties:" (`providers/20x/rules/fedramp-certification.md:184`)
+> **FRC-CLA-EAM** (MUST): "Providers seeking a FedRAMP Class A Certification MUST supply the following materials from their alternative security framework assessment to all necessary parties:" (`providers/20x/rules/fedramp-certification.md:209`)
 
 | Framework | Required materials (FRC-CLA-EAM, verbatim) |
 |---|---|
@@ -246,7 +246,7 @@ All FRC-CLA rules apply to Providers, 20x, Program path, Class A (JSON subset ap
 | FedRAMP Ready | "Readiness Assessment Report, Security Assessment Plan, and any other materials required by FedRAMP." |
 | GovRAMP | "Readiness Assessment Report, Security Assessment Plan, and any other materials required by GovRAMP." |
 
-> **FRC-CLA-MFR** (MUST): "Providers seeking a Class A FedRAMP Certification MUST address all rules in this FedRAMP Class A Certification subset (FRC-CLA) AND the following additional FedRAMP Class A rules; the appropriate artifacts or information mapping for all rules MUST be supplied in the FedRAMP Certification Package." (`providers/20x/rules/fedramp-certification.md:205`)
+> **FRC-CLA-MFR** (MUST): "Providers seeking a Class A FedRAMP Certification MUST address all rules in this FedRAMP Class A Certification subset (FRC-CLA) AND the following additional FedRAMP Class A rules; the appropriate artifacts or information mapping for all rules MUST be supplied in the FedRAMP Certification Package." (`providers/20x/rules/fedramp-certification.md:232`)
 
 | Area | Mandatory for Class A (FRC-CLA-MFR) |
 |---|---|
@@ -279,11 +279,11 @@ The FRC-CSO and FRC-APP subsets (Classes A–D) also apply to Class A through th
   - Step 3 of the implementation guidance says the assessor step "you can skip ... for a Class A FedRAMP Certification" (`providers/implement/index.md:52`).
 - **Class A ongoing.** IVV-CSX-AIA Class A: "MUST meet the expectations of their underlying alternative security framework as part of their persistent independent verification and validation assessment."
   - Inference: for a SOC 2 Type II basis, this means keeping the SOC 2 Type II cycle current. The rule names no specific cadence.
-- **Where to read Class A rules.** The class-filtered pages are `reference/20x/a/index.md` (CPO, FRC, MKT only) and `reference/20x/a/related.md`. The second page groups the MFR, RFR and OFR rules pulled in from other families under "Mandatory", "Recommended" and "Optional" headings (`reference/20x/a/related.md:19`, `:372`, `:663`).
+- **Where to read Class A rules.** The class-filtered pages are `reference/20x/a/index.md` (CPO, FRC, MKT only) and `reference/20x/a/related.md`. The second page groups the MFR, RFR and OFR rules pulled in from other families under "Mandatory", "Recommended" and "Optional" headings (`reference/20x/a/related.md:21`, `:481`, `:792`).
 
 ## 7. The Certification Package
 
-> **FRC-CSO-PKG** (MUST, Providers, A–D, both types): "Providers seeking a Certification MUST supply a complete FedRAMP Certification Package to FedRAMP for initial certification; the FedRAMP Certification Package MUST include at least the following information:" (`reference/fedramp-certification.md:78`)
+> **FRC-CSO-PKG** (MUST, Providers, A–D, both types): "Providers seeking a Certification MUST supply a complete FedRAMP Certification Package to FedRAMP for initial certification; the FedRAMP Certification Package MUST include at least the following information:" (`reference/fedramp-certification.md:80`)
 
 | Package element (FRC-CSO-PKG) | Points to | What that rule requires |
 |---|---|---|
@@ -296,7 +296,7 @@ Related package obligations:
 - **FRC-CSO-JSN** (MUST): JSON documents valid against the schema whenever a rule contains a FedRAMP JSON schema, "UNLESS otherwise specified in the rule". The schema for FRC-CSO-PKG is `fedramp-certification-package-overview-schema-2026-06-24.json`.
 - **FRC-CSO-MRA** (MUST): the provider stays responsible and accountable for accuracy and completeness, "especially when they engage a third party (such as an independent assessor, advisory service, or external tools) to supply information on their behalf".
 - **CPO-CSO-OSA:** the assessor-supplied overall summary is MUST for B–D and MAY for A.
-- **FedRAMP Certification Report (FRD-FCR):** FedRAMP produces it, and offerings "must include these reports in their FedRAMP Certification Package" (`definitions.md:368`). CDS-CSO-FRC (MUST; subset applicability Classes B–D) requires including them with Certification Data without inappropriate modification and making them available within 2 weeks of receipt.
+- **FedRAMP Certification Report (FRD-FCR):** FedRAMP produces it, and offerings "must include these reports in their FedRAMP Certification Package" (`definitions.md:464`). CDS-CSO-FRC (MUST; subset applicability Classes B–D) requires including them with Certification Data without inappropriate modification and making them available within 2 weeks of receipt.
 - **Freshness at application:** verified and validated within the previous 7 days (FRC-APP-FCP).
 - **Maintenance cadence** by class: CPO-CSX-CPM (20x) and CPO-CSF-CPM (Rev5), shown in §5.
 - **The package is living data.** It is shared through a trust center, portal, files or APIs, not as a static folder (`agencies/use/packages/20x.md:13-15`). Depending on the Certification Class, a 20x package may include a CPO, SDR, KSIs, a Secure Configuration Guide and ongoing certification data (`agencies/use/packages/20x.md:19-29`). For Rev5, they should also expect control documentation and independent assessment materials (`agencies/use/packages/rev5.md:27-39`).
@@ -317,7 +317,7 @@ Related package obligations:
 
 **With an agency sponsor.** This applies only to Rev5 Agency, Classes B–D.
 
-> **FRC-APS-ATO** (MUST): "Providers seeking a FedRAMP Rev5 Agency Certification MUST have completed the Authorization to Operate (ATO) process with their agency sponsor for the cloud service offering, concluding with a formal signed ATO letter that the agency has sent over official government channels to FedRAMP." (`providers/rev5/rules/fedramp-certification.md:302`)
+> **FRC-APS-ATO** (MUST): "Providers seeking a FedRAMP Rev5 Agency Certification MUST have completed the Authorization to Operate (ATO) process with their agency sponsor for the cloud service offering, concluding with a formal signed ATO letter that the agency has sent over official government channels to FedRAMP." (`providers/rev5/rules/fedramp-certification.md:337`)
 
 - FedRAMP still requires rules-compliant materials even when the sponsor requests a legacy SAP/SAR or static evidence (`assessors/updating/changes.md:28-35`).
 - Agencies starting a sponsorship use the legacy documentation reference (`agencies/sponsoring/initial.md:26`).
@@ -359,7 +359,7 @@ Related package obligations:
 | 2028-02-01 | All CR26 grace periods expire. Non-conforming offerings lose certification | `providers/updating/deadlines/index.md:33` |
 | 2028-12-31 | Existing Rev5 Certifications remain active "until at least" this date, "unless FedRAMP is otherwise directed". CR26 Practices expire no later than this date | `providers/updating/changes.md:40-42`; `providers/updating/deadlines/index.md:62` |
 
-> **FRC-CSF-RDY** (MUST; Rev5-specific subset): "Providers with FedRAMP Rev5 Ready status MUST convert to a FedRAMP Certification by whichever of the follow dates is later: the expiration of their annual assessment or November 17, 2026 (the legacy FedRAMP Ready status will be entirely removed on December 31, 2027)." Notes: "The simplest conversion in most cases would be to a FedRAMP 20x Class A Certification." Services that do not convert or do not meet conversion criteria "will be renamed Legacy FedRAMP Ready and otherwise retired from FedRAMP Ready." (`providers/rev5/rules/fedramp-certification.md:1413`)
+> **FRC-CSF-RDY** (MUST; Rev5-specific subset): "Providers with FedRAMP Rev5 Ready status MUST convert to a FedRAMP Certification by whichever of the follow dates is later: the expiration of their annual assessment or November 17, 2026 (the legacy FedRAMP Ready status will be entirely removed on December 31, 2027)." Notes: "The simplest conversion in most cases would be to a FedRAMP 20x Class A Certification." Services that do not convert or do not meet conversion criteria "will be renamed Legacy FedRAMP Ready and otherwise retired from FedRAMP Ready." (`providers/rev5/rules/fedramp-certification.md:1471`)
 
 **Existing Rev5 Certifications.**
 
@@ -399,14 +399,14 @@ Related package obligations:
 ## 11. Gaps and internal inconsistencies
 
 1. **20x Class D.** The rule text and JSON applicability include it. The narrative says it is not available until 2027, and no `reference/20x/d/` exists (§5).
-2. **No class-change rule for 20x.** FRC-CCL applies only to Rev5 Agency, Classes B–D (`changelog.md:46`). Yet its notes describe moves from Class A, and FedRAMP recommends starting at A and upgrading (`providers/start/class.md:38-41`). The corpus has no rule for moving from 20x A to 20x B or C.
+2. **No class-change rule for 20x.** FRC-CCL applies only to Rev5 Agency, Classes B–D (`changelog.md:114`). Yet its notes describe moves from Class A, and FedRAMP recommends starting at A and upgrading (`providers/start/class.md:38-41`). The corpus has no rule for moving from 20x A to 20x B or C.
 3. **FRC-CLA-MFR vs FRC-CSO-POP.** The MFR note contemplates a later "Rev 5 Program Certification path", which sits uneasily with FRC-CSO-POP (one Program type per offering). It also conflicts with the Rev5 Program pipeline closing on 2027-06-11 (`providers/start/path.md:58-59`), and `providers/start/path.md:35` names the Agency path for that move.
-4. **Rev5 rule in the Class A recommendations.** FRC-CLA-RFR recommends CPO-CSF-CPM (Rev5 maintenance), although the Class A variant of that rule was removed and "All class a packages will use the 20x rules" (`changelog.md:66`, `:102`).
+4. **Rev5 rule in the Class A recommendations.** FRC-CLA-RFR recommends CPO-CSF-CPM (Rev5 maintenance), although the Class A variant of that rule was removed and "All class a packages will use the 20x rules" (`changelog.md:134`, `:170`).
 5. **Class A reaches some rules only indirectly.** These rules have their own subset applicability set to Classes B–D, yet Class A must or may follow them through FRC-CSO-PKG, FRC-CLA-MFR or FRC-CLA-OFR (`rules.py rule <ID>`):
    - Required: CPO-CSO-OVR, SDR-CSO-FRR, and every non-FRC, non-KSI rule named in FRC-CLA-MFR (MAS-CSO-IIR, CDS-CSO-PUB, CDS-CSO-UTC, CDS-UTC-AAD, AFC-CSO-INB/RCV/CRA, IEC-CSO-EFR/FIR, VDR-CSO-DET, CCM-OCR-AVL, CCM-OCR-NRD, IVV-CSX-AIA).
    - Optional: FRC-CLA-OFR items such as CCM-QTR-MTG, CDS-CSO-PSM, CMU-CSO-UVM, IVV-CSO-FIA and SDR-CSX-KMT.
    - Some of these rules even carry Class A wording. Follow MFR and PKG.
-6. **Generated 20x pages show an Agency path.** They display "Path: Program, Agency" for the CSO and APP subsets (`reference/20x/b/fedramp-certification.md:38`, `:155`). This contradicts FRD-CPH and `providers/start/path.md:41-44`; it is a generator artifact.
+6. **Generated 20x pages show an Agency path.** They display "Path: Program, Agency" for the CSO and APP subsets (`reference/20x/b/fedramp-certification.md:40`, `:178`). This contradicts FRD-CPH and `providers/start/path.md:41-44`; it is a generator artifact.
 7. **FRC-CLA-EAM gaps.** It lists materials for SOC 2 Type II, FedRAMP Ready and GovRAMP, but none for a full FedRAMP Rev5 certification, which FRC-CLA-ASF accepts.
 8. **FRC-CSF-RDY placement and wording.**
    - It sits in the Rev5 subset (Rev5 obtain date 2027-01-01) but sets a 2026-11-17 deadline and recommends 20x Class A.
@@ -415,12 +415,12 @@ Related package obligations:
 9. **Stale or broken references.**
    - `providers/implement/get-certified.md:38` cites "IFP-APP-AFC", which does not exist (`rules.py rule IFP-APP-AFC` → not found). The actual rule is FRC-APP-AFC.
    - `providers/start/path.md:75` cites NTC-0008, which is not in the corpus. It is bundled as a secondary source at `corpus/secondary/notices/NTC-0008.md`.
-   - `providers/start/path.md:58` says "Two ... pipelines", but `:73` describes one combined pipeline (`changelog.md:77-78`).
+   - `providers/start/path.md:58` says "Two ... pipelines", but `:73` describes one combined pipeline (`changelog.md:145-146`).
 10. **No mapping of existing authorizations to classes.** The corpus does not state which Class existing Rev5 authorizations or re-designated JAB P-ATOs hold. It only mentions, for example, "self-managed Rev5 Class D repositories" (`agencies/use/packages/index.md:41`) and the M-24-15 re-designation (`authority/m-24-15/process.md:275-277`).
 11. **Class A lifetime is never stated.** The only signals are AGU-USE-CLA (Agencies, SHOULD NOT beyond 12 months), MKT-IIP-DLA and "permanent Certification Class" (`providers/implement/index.md:52`).
 12. **Class A adequacy is described two ways.** Compare `providers/start/class.md:101` ("some Low, Moderate, or High") with `agencies/use/classes.md:56` (pilots and negligible risk).
 13. **Self-hosted providers after June 11, 2027.** The corpus gives no new-certification path for providers that run their own infrastructure once Rev5 closes (`providers/start/type.md:29-30`, `:33-35`).
-14. **Typo in FRC-CCL-DCC.** The note says "DO NOT downgrade ... with providing advance notification", where "without" is intended (`providers/rev5/rules/fedramp-certification.md:371`).
+14. **Typo in FRC-CCL-DCC.** The note says "DO NOT downgrade ... with providing advance notification", where "without" is intended (`providers/rev5/rules/fedramp-certification.md:421`).
 15. **AGENTS.md points to files that do not exist.** It references `certification.md` and `shared-responsibilities.md` (`AGENTS.md:66`) and `assessors/20x/rules/` and `assessors/rev5/rules/` (`AGENTS.md:82-83`). None exist in this snapshot; only `assessors/rules/` does. Use the files below instead.
 
 ## Where to look
@@ -429,16 +429,16 @@ Related package obligations:
 |---|---|---|
 | Full FRC rule text (all subsets) | `reference/fedramp-certification.md`; provider views `providers/20x/rules/fedramp-certification.md`, `providers/rev5/rules/fedramp-certification.md` | `rules.py family FRC` |
 | One rule's exact wording, force, applicability, dates | rendered locations printed by the tool | `rules.py rule FRC-CSO-POP FRC-APP-FIA` |
-| Type, path or class definitions | `definitions.md:165-260`, `:361-390` | `rules.py define "Certification Profile"` |
+| Type, path or class definitions | `definitions.md:201-322`, `:453-485` | `rules.py define "Certification Profile"` |
 | Which type to choose | `providers/start/type.md` | `rules.py define "Certification Type"`; `rules.py family FRC` |
 | Which path; Rev5 Program pipelines | `providers/start/path.md`; `timeline.md` | `rules.py rule FRC-APS-ATO` |
 | Which class; class vs impact level | `providers/start/class.md`; `agencies/use/classes.md` | `rules.py search "Class D" --brief` |
 | Class-specific rule sets | `reference/20x/{a,b,c}/`, `reference/rev5/{b,c,d}/`, `reference/20x/a/related.md` | `rules.py rule FRC-CLA-MFR FRC-CLA-RFR FRC-CLA-OFR`. Caution: `search --class X` also keeps rules whose subset record has no class list, so it over-includes |
-| Class A entry requirements | `providers/20x/rules/fedramp-certification.md:150-328`; `reference/20x/a/key-security-indicators.md` | `rules.py rule FRC-CLA-ASF FRC-CLA-EAM FRC-CLA-MFR` |
+| Class A entry requirements | `providers/20x/rules/fedramp-certification.md:173-373`; `reference/20x/a/key-security-indicators.md` | `rules.py rule FRC-CLA-ASF FRC-CLA-EAM FRC-CLA-MFR` |
 | Package contents | `reference/certification-package-overview.md`; `reference/security-decision-record.md`; `agencies/use/packages/{20x,rev5}.md` | `rules.py rule FRC-CSO-PKG CPO-CSO-OVR SDR-CSO-FRR CCM-OCR-AVL` |
 | How to apply; review process | `providers/implement/index.md`; `providers/implement/get-certified.md`; `providers/implement/marketplace/index.md` | `rules.py rule FRC-APP-MLF FRC-APP-AFC FRC-APP-NTP` |
 | Sponsorship (agency side) | `agencies/sponsoring/index.md`, `initial.md`, `ongoing.md` | `rules.py party Agencies` |
-| Changing class | `providers/rev5/rules/fedramp-certification.md:317-393` | `rules.py rule FRC-CCL-UCC FRC-CCL-DCC FRC-CCL-DNP` |
+| Changing class | `providers/rev5/rules/fedramp-certification.md:354-445` | `rules.py rule FRC-CCL-UCC FRC-CCL-DCC FRC-CCL-DNP` |
 | FedRAMP Ready and legacy deadlines | `timeline.md`; `providers/updating/changes.md`; `providers/updating/deadlines/index.md` | `rules.py rule FRC-CSF-RDY` |
 | FRC effective dates | `providers/updating/deadlines/{20x,rev5}.md` | `rules.py dates --family FRC` |
 | Terminology history (JAB, Program/Agency authorization) | `providers/updating/changes.md:15-34`; `authority/m-24-15/process.md:91-153` | `rules.py define "FedRAMP Certified"` |

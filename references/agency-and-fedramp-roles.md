@@ -9,8 +9,8 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `scripts/ru
 - **Agencies authorize their own systems, not the cloud service.** FedRAMP certifies the cloud service offering. The agency authorizing official accepts risk for the agency's own use, and "should never create a standalone authorization to operate for a cloud service offering" (`agencies/use/index.md:15`, `agencies/use/index.md:21`, `AGU-USE-ABU`).
 - **Presumption of adequacy is law.** A FedRAMP package "**shall** be presumed adequate" for an agency ATO (`authority/law/agencies.md:47`). Agencies MUST NOT require extra information or materials beyond FedRAMP's requirements, or require a specific Certification Type or Path, UNLESS the head of the agency (or an authorized delegate) finds a demonstrable need and notifies FedRAMP (`AGU-AGC-NAR`, `AGU-AGC-TPP`). Clarifying questions are exempt (`AGU-AGC-NAR`).
 - **Three agency notifications are mandatory:** after authorizing use, send the ATO letter (`AGU-AGC-NAA`). After requesting anything beyond FedRAMP requirements, notify FedRAMP (`AGU-AGC-NAI`). If certification data would likely lead to rescinding the ATO, notify FedRAMP (`AGU-USE-NFC`). Notifying the provider in that last case is only a SHOULD (`AGU-USE-NPC`).
-- **Two rules on reviewing Ongoing Certification Reports (OCRs) carry different force.** `CCM-AGM-ROR` is a MUST, scoped to Classes B/C/D, with CCM dates (20x obtain 2026-07-04, maintain 2027-01-01; Rev5 obtain 2027-01-01, maintain 2027-04-02; `agencies/rules/collaborative-continuous-monitoring.md:15-27`). `AGU-USE-ROR` is a SHOULD for Classes A–D, effective 2026-07-04. Always cite both (see Gaps).
-- **Agency vulnerability review is SHOULD-level and scoped to Classes B/C/D.** Agencies SHOULD review vulnerability reports at intervals that match the ATO's risk (`VER-AGM-RVR`; obtain/maintain 2026-12-07, grace 2027-03-07). FedRAMP recommends reviewing only overdue and accepted vulnerabilities with PAIN > 2, unless the provider recommends mitigations or the service sits in a higher-risk federal information system (`agencies/rules/vulnerability-evaluation-and-reporting.md:55`). Agency POA&Ms (Plans of Action and Milestones) are only for actions the agency owns or risks it accepts (`VER-AGM-MAP`, `agencies/use/ongoing/poams.md:13`).
+- **Two rules on reviewing Ongoing Certification Reports (OCRs) carry different force.** `CCM-AGM-ROR` is a MUST, scoped to Classes B/C/D, with CCM dates (20x obtain 2026-07-04, maintain 2027-01-01; Rev5 obtain 2027-01-01, maintain 2027-04-02; `agencies/rules/collaborative-continuous-monitoring.md:17-29`). `AGU-USE-ROR` is a SHOULD for Classes A–D, effective 2026-07-04. Always cite both (see Gaps).
+- **Agency vulnerability review is SHOULD-level and scoped to Classes B/C/D.** Agencies SHOULD review vulnerability reports at intervals that match the ATO's risk (`VER-AGM-RVR`; obtain/maintain 2026-12-07, grace 2027-03-07). FedRAMP recommends reviewing only overdue and accepted vulnerabilities with PAIN > 2, unless the provider recommends mitigations or the service sits in a higher-risk federal information system (`agencies/rules/vulnerability-evaluation-and-reporting.md:59`). Agency POA&Ms (Plans of Action and Milestones) are only for actions the agency owns or risks it accepts (`VER-AGM-MAP`, `agencies/use/ongoing/poams.md:13`).
 - **Sponsorship is legacy, Rev5-only, and ends at certification.** Sponsorship exists only on the Rev5 Agency path. FedRAMP stops accepting sponsored Agency Certification applications, and all new Rev5 applications, on June 11, 2027 (`agencies/sponsoring/index.md:14`, `agencies/sponsoring/index.md:18`, `timeline.md:28`). The sponsor accepts risk only for its own use (`agencies/sponsoring/index.md:32`), and its duties end when FedRAMP grants certification (`agencies/sponsoring/ongoing.md:14`). 20x needs no agency sponsor and uses the Program path only (`providers/start/path.md:31`, `providers/start/type.md:30-31`); the provider start page puts it as "FedRAMP itself can be your sponsor" (`providers/start/index.md:34`).
 - **Class A has a 12-month soft limit.** Agencies SHOULD NOT authorize a Class A service for more than 12 months UNLESS it is actively seeking Class B, C, or D (`AGU-USE-CLA`). This is a SHOULD NOT, not a prohibition.
 - **FedRAMP issues no government-wide ATO and cannot enforce.** It does not decide whether a service is "secure enough." It has no contracts with providers and no legal enforcement authority. It can request corrective action and revoke certification, but "no other punitive action is available" (`responsibilities/fedramp.md:26`, `responsibilities/fedramp.md:30-32`).
@@ -35,7 +35,7 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `scripts/ru
 | :-- | :-- | :-- |
 | 2011 FedRAMP memo | Rescinded entirely on July 25, 2024; "No aspect of this memo is applicable" | `authority/rescinded-2011-fedramp-memo.md:15-18` |
 | JAB P-ATO | Multi-agency (joint) authorizations are "similar in concept," but any group of agencies can issue them. Existing JAB P-ATOs are re-designated "as determined by the FedRAMP PMO in collaboration with the CSP" | `authority/m-24-15/process.md:270-277` |
-| "FedRAMP authorization" | "FedRAMP Certification", to avoid confusion with an agency ATO. The corpus says many wrongly believed a FedRAMP authorization "was a blanket risk acceptance ... (it is not)" | `providers/updating/changes.md:22`, `providers/updating/changes.md:31`; `definitions.md:376` (FedRAMP Certified) |
+| "FedRAMP authorization" | "FedRAMP Certification", to avoid confusion with an agency ATO. The corpus says many wrongly believed a FedRAMP authorization "was a blanket risk acceptance ... (it is not)" | `providers/updating/changes.md:22`, `providers/updating/changes.md:31`; `definitions.md:470` (FedRAMP Certified) |
 | Low/Moderate/High baselines for the service | Certification Class A–D. Agencies still categorize their own system under FIPS 199/200 | `providers/updating/changes.md:32`, `agencies/use/classes.md:33-44` |
 | Continuous monitoring (provider side) | "Ongoing Certification". Agencies still perform A-130 continuous monitoring | `providers/updating/changes.md:34` |
 | Provider SSP copied into agency SSP | Provider supplies a Certification Package Overview and Security Decision Record. The agency SSP covers only what the agency does | `providers/updating/changes.md:33`, `agencies/use/initial/ssp.md:15-19` |
@@ -53,7 +53,7 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `scripts/ru
 - **If the package is deficient.** When an agency finds the reviewed package "wholly or substantially deficient," the agency head **shall** document the reasons in the resulting package (`authority/law/agencies.md:33`).
 - **M-24-15.** The presumption applies while the certification is actively maintained (`authority/m-24-15/process.md:45-47`). An agency that does extra work must document why the prior package was deficient and inform the PMO. The FedRAMP Director decides whether that work merits more FedRAMP effort (`authority/m-24-15/process.md:60-67`). A "demonstrable need" example is additional controls for specific legal requirements (`authority/m-24-15/process.md:262-265`).
 - **Agency policy.** Agency policy "should not assume that particular paths or sponsors of FedRAMP authorizations are unacceptable" (`authority/m-24-15/implementation.md:18`). `AGU-AGC-TPP` turns this into a rule.
-- **Operational rules.** `AGU-AGC-NAR` (MUST NOT) is noted as "related to the Presumption of Adequacy" (`agencies/rules/agency-use.md:141`). The package is "presumptively adequate evidence for the provider's work" (`agencies/use/initial/index.md:46`).
+- **Operational rules.** `AGU-AGC-NAR` (MUST NOT) is noted as "related to the Presumption of Adequacy" (`agencies/rules/agency-use.md:153`). The package is "presumptively adequate evidence for the provider's work" (`agencies/use/initial/index.md:46`).
 - **Contracting.** Agencies may require FedRAMP authorization as a condition of contract award only if enough vendors exist for competition, or a competition exception applies (`authority/m-24-15/process.md:202-205`).
 
 ### 2.2 Initial agency authorization (five steps)
@@ -82,7 +82,7 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `scripts/ru
 
 ### 2.4 Certification Class vs impact level
 
-A class states how much assurance information the provider commits to supply, not how secure the service is (`agencies/use/classes.md:22-28`, `definitions.md:165`). Classes are not one-for-one replacements for Low/Moderate/High (`agencies/use/classes.md:44`). The corpus gives a guidance table titled "Presumption of Adequacy" (`agencies/use/classes.md:54-59`):
+A class states how much assurance information the provider commits to supply, not how secure the service is (`agencies/use/classes.md:22-28`, `definitions.md:201`). Classes are not one-for-one replacements for Low/Moderate/High (`agencies/use/classes.md:44`). The corpus gives a guidance table titled "Presumption of Adequacy" (`agencies/use/classes.md:54-59`):
 
 | Class | Presumed adequate for (guidance, not a rule) |
 | :-- | :-- |
@@ -110,43 +110,43 @@ A class states how much assurance information the provider commits to supply, no
 
 `rules.py party Agencies` returns 24 rules: 20 AGU, 2 CCM, 2 VER. No IEC, SCN, CDS or other family rule lists Agencies as the affected party.
 
-### 3.1 AGU — Agency Use (effective for all tracks: obtain/maintain/grace 2026-07-04; `agencies/rules/agency-use.md:21-26`)
+### 3.1 AGU — Agency Use (effective for all tracks: obtain/maintain/grace 2026-07-04; `agencies/rules/agency-use.md:23-28`)
 
-General subset: 20x and Rev5, Program and Agency paths, Classes A–D (`agencies/rules/agency-use.md:33-42`).
+General subset: 20x and Rev5, Program and Agency paths, Classes A–D (`agencies/rules/agency-use.md:35-44`).
 
 | Rule | Force | Requirement (verbatim where quoted) | Channel / timing | Line |
 | :-- | :-- | :-- | :-- | :-- |
-| `AGU-AGC-AIP` | MUST | "maintain agency-wide policy that aligns with the requirements in OMB Memorandum M-24-15" | M-24-15 set 180 days (Jan 21, 2025) | `agencies/rules/agency-use.md:46`; `authority/m-24-15/implementation.md:18` |
-| `AGU-AGC-NAA` | MUST | "notify FedRAMP upon authorizing the use of a cloud service within the scope of FedRAMP", with the ATO letter and any other information the form requests | "Submit an ATO Letter" form | `agencies/rules/agency-use.md:61` |
-| `AGU-AGC-GRC` | MUST | GRC, risk, compliance and inventory tools "can produce and ingest machine-readable artifacts" in at least OSCAL and JSON | M-24-15 set 24 months (July 25, 2026), naming OSCAL "or any succeeding protocol" | `agencies/rules/agency-use.md:81`; `authority/m-24-15/implementation.md:26`, `:32` |
-| `AGU-AGC-NAI` | MUST | "notify FedRAMP after requesting any additional information or materials ... beyond those required by FedRAMP" | "[For Agencies] Additional Information, Security Requirements, or Certification Change, or After Request Form" | `agencies/rules/agency-use.md:101` |
-| `AGU-AGC-NAR` | MUST NOT | Require information or materials beyond FedRAMP's UNLESS the agency head or delegate finds demonstrable need and notifies FedRAMP. Clarifications and general questions are exempt | info@fedramp.gov | `agencies/rules/agency-use.md:124` |
-| `AGU-AGC-TPP` | MUST NOT | "require cloud service offerings to obtain or maintain a specific FedRAMP Certification Type or FedRAMP Certification Path", with the same UNLESS clause | info@fedramp.gov | `agencies/rules/agency-use.md:147` |
-| `AGU-AGC-WKG` | SHOULD | Participate in FedRAMP working groups, communities of practice, and stakeholder engagements | — | `agencies/rules/agency-use.md:170` |
-| `AGU-AGC-LIA` | SHOULD | Assign at least 1 federal employee to the Agency Liaison program | — | `agencies/rules/agency-use.md:185` |
-| `AGU-AGC-SIN` | SHOULD | Keep a dedicated shared FedRAMP agency inbox (e.g. agency-fedramp@agency.gov) | — | `agencies/rules/agency-use.md:206` |
-| `AGU-USE-ABU` | MUST | "complete the Authorization to Operate process for federal information systems that use FedRAMP Certified cloud service offerings" | FedRAMP gives technical assistance | `agencies/rules/agency-use.md:236` |
-| `AGU-USE-RCF` | MUST | "collaborate with FedRAMP when discrepancies or conflicts arise between agency-specific security determinations and the FedRAMP Certification Package" | — | `agencies/rules/agency-use.md:260` |
-| `AGU-USE-RSG` | MUST | "review the Secure Configuration Guides supplied by Providers and configure relevant security settings" | — | `agencies/rules/agency-use.md:277` |
-| `AGU-USE-AFR` | MUST | "allow FedRAMP Certified cloud service offerings to follow FedRAMP rules" | — | `agencies/rules/agency-use.md:292` |
-| `AGU-USE-NFC` | MUST | Notify FedRAMP if an OCR, Quarterly Review, or other certification data causes significant AO concerns "that would likely result in rescission" of the ATO | "Report Concerns on Ongoing Certifications" form | `agencies/rules/agency-use.md:309` |
-| `AGU-USE-ROR` | SHOULD | Review each OCR for impact on the risk tolerance in the ATO | — | `agencies/rules/agency-use.md:332` |
-| `AGU-USE-DSO` | SHOULD | Designate a federal senior information security official to review OCRs and attend Quarterly Reviews | — | `agencies/rules/agency-use.md:353` |
-| `AGU-USE-NPC` | SHOULD | Formally notify the provider of the same significant concerns as `AGU-USE-NFC` | Provider's security contact | `agencies/rules/agency-use.md:370` |
-| `AGU-USE-RIR` | SHOULD | Consider third-party information resources during initial and ongoing authorization | — | `agencies/rules/agency-use.md:389` |
-| `AGU-USE-CLA` | SHOULD NOT | Authorize a Class A service for more than 12 months UNLESS it is actively seeking Class B, C, or D | — | `agencies/rules/agency-use.md:406` |
-| `AGU-SPN-MRC` | MUST | "follow the most recent FedRAMP Consolidated Rules when initiating agency-sponsored FedRAMP Certification". Rev5 only, Agency path only, Classes B/C/D | — | `agencies/rules/agency-use.md:421-444` |
+| `AGU-AGC-AIP` | MUST | "maintain agency-wide policy that aligns with the requirements in OMB Memorandum M-24-15" | M-24-15 set 180 days (Jan 21, 2025) | `agencies/rules/agency-use.md:48`; `authority/m-24-15/implementation.md:18` |
+| `AGU-AGC-NAA` | MUST | "notify FedRAMP upon authorizing the use of a cloud service within the scope of FedRAMP", with the ATO letter and any other information the form requests | "Submit an ATO Letter" form | `agencies/rules/agency-use.md:65` |
+| `AGU-AGC-GRC` | MUST | GRC, risk, compliance and inventory tools "can produce and ingest machine-readable artifacts" in at least OSCAL and JSON | M-24-15 set 24 months (July 25, 2026), naming OSCAL "or any succeeding protocol" | `agencies/rules/agency-use.md:87`; `authority/m-24-15/implementation.md:26`, `:32` |
+| `AGU-AGC-NAI` | MUST | "notify FedRAMP after requesting any additional information or materials ... beyond those required by FedRAMP" | "[For Agencies] Additional Information, Security Requirements, or Certification Change, or After Request Form" | `agencies/rules/agency-use.md:109` |
+| `AGU-AGC-NAR` | MUST NOT | Require information or materials beyond FedRAMP's UNLESS the agency head or delegate finds demonstrable need and notifies FedRAMP. Clarifications and general questions are exempt | info@fedramp.gov | `agencies/rules/agency-use.md:134` |
+| `AGU-AGC-TPP` | MUST NOT | "require cloud service offerings to obtain or maintain a specific FedRAMP Certification Type or FedRAMP Certification Path", with the same UNLESS clause | info@fedramp.gov | `agencies/rules/agency-use.md:159` |
+| `AGU-AGC-WKG` | SHOULD | Participate in FedRAMP working groups, communities of practice, and stakeholder engagements | — | `agencies/rules/agency-use.md:184` |
+| `AGU-AGC-LIA` | SHOULD | Assign at least 1 federal employee to the Agency Liaison program | — | `agencies/rules/agency-use.md:201` |
+| `AGU-AGC-SIN` | SHOULD | Keep a dedicated shared FedRAMP agency inbox (e.g. agency-fedramp@agency.gov) | — | `agencies/rules/agency-use.md:225` |
+| `AGU-USE-ABU` | MUST | "complete the Authorization to Operate process for federal information systems that use FedRAMP Certified cloud service offerings" | FedRAMP gives technical assistance | `agencies/rules/agency-use.md:257` |
+| `AGU-USE-RCF` | MUST | "collaborate with FedRAMP when discrepancies or conflicts arise between agency-specific security determinations and the FedRAMP Certification Package" | — | `agencies/rules/agency-use.md:283` |
+| `AGU-USE-RSG` | MUST | "review the Secure Configuration Guides supplied by Providers and configure relevant security settings" | — | `agencies/rules/agency-use.md:302` |
+| `AGU-USE-AFR` | MUST | "allow FedRAMP Certified cloud service offerings to follow FedRAMP rules" | — | `agencies/rules/agency-use.md:326` |
+| `AGU-USE-NFC` | MUST | Notify FedRAMP if an OCR, Quarterly Review, or other certification data causes significant AO concerns "that would likely result in rescission" of the ATO | "Report Concerns on Ongoing Certifications" form | `agencies/rules/agency-use.md:345` |
+| `AGU-USE-ROR` | SHOULD | Review each OCR for impact on the risk tolerance in the ATO | — | `agencies/rules/agency-use.md:370` |
+| `AGU-USE-DSO` | SHOULD | Designate a federal senior information security official to review OCRs and attend Quarterly Reviews | — | `agencies/rules/agency-use.md:393` |
+| `AGU-USE-NPC` | SHOULD | Formally notify the provider of the same significant concerns as `AGU-USE-NFC` | Provider's security contact | `agencies/rules/agency-use.md:412` |
+| `AGU-USE-RIR` | SHOULD | Consider third-party information resources during initial and ongoing authorization | — | `agencies/rules/agency-use.md:433` |
+| `AGU-USE-CLA` | SHOULD NOT | Authorize a Class A service for more than 12 months UNLESS it is actively seeking Class B, C, or D | — | `agencies/rules/agency-use.md:452` |
+| `AGU-SPN-MRC` | MUST | "follow the most recent FedRAMP Consolidated Rules when initiating agency-sponsored FedRAMP Certification". Rev5 only, Agency path only, Classes B/C/D | — | `agencies/rules/agency-use.md:469-494` |
 
 ### 3.2 CCM and VER agency rules (Classes B/C/D only)
 
 | Rule | Force | Requirement | Effective dates | Line |
 | :-- | :-- | :-- | :-- | :-- |
-| `CCM-AGM-ROR` | MUST | Review each OCR to understand how changes may affect "the previously agreed-upon risk tolerance" in the ATO. The rule's note says this is required by 44 USC § 35, A-130, FIPS-200 and M-24-15 | 20x: obtain 2026-07-04, maintain 2027-01-01. Rev5: obtain 2027-01-01, maintain 2027-04-02, grace 2027-10-01 | `agencies/rules/collaborative-continuous-monitoring.md:47`, dates `:15-27` |
-| `CCM-AGM-CSC` | SHOULD | Consider the ATO's Security Category and assign matching resources for OCRs, Quarterly Reviews, and other data | Same as above | `agencies/rules/collaborative-continuous-monitoring.md:68` |
-| `VER-AGM-RVR` | SHOULD (x2) | Review vulnerability reports at intervals that match the ATO, AND use automated processing and filtering of machine-readable data | obtain/maintain 2026-12-07, grace 2027-03-07. "Mandated by CISA BOD 26-04" | `agencies/rules/vulnerability-evaluation-and-reporting.md:40`, `:16-20` |
-| `VER-AGM-MAP` | SHOULD | Use provider vulnerability data to keep agency POA&Ms "when relevant", e.g. an agency mitigation or authorized continued use despite accepted vulnerabilities | Same as above | `agencies/rules/vulnerability-evaluation-and-reporting.md:61` |
+| `CCM-AGM-ROR` | MUST | Review each OCR to understand how changes may affect "the previously agreed-upon risk tolerance" in the ATO. The rule's note says this is required by 44 USC § 35, A-130, FIPS-200 and M-24-15 | 20x: obtain 2026-07-04, maintain 2027-01-01. Rev5: obtain 2027-01-01, maintain 2027-04-02, grace 2027-10-01 | `agencies/rules/collaborative-continuous-monitoring.md:49`, dates `:17-29` |
+| `CCM-AGM-CSC` | SHOULD | Consider the ATO's Security Category and assign matching resources for OCRs, Quarterly Reviews, and other data | Same as above | `agencies/rules/collaborative-continuous-monitoring.md:72` |
+| `VER-AGM-RVR` | SHOULD (x2) | Review vulnerability reports at intervals that match the ATO, AND use automated processing and filtering of machine-readable data | obtain/maintain 2026-12-07, grace 2027-03-07. "Mandated by CISA BOD 26-04" | `agencies/rules/vulnerability-evaluation-and-reporting.md:42`, `:18-22` |
+| `VER-AGM-MAP` | SHOULD | Use provider vulnerability data to keep agency POA&Ms "when relevant", e.g. an agency mitigation or authorized continued use despite accepted vulnerabilities | Same as above | `agencies/rules/vulnerability-evaluation-and-reporting.md:65` |
 
-The June 25, 2026 release removed four agency rules (`CCM-AGM-NAR`, `CCM-AGM-NFA`, `VER-AGM-DRE`, `VER-AGM-NFR`) as duplicates of `AGU-AGC-NAI` and `AGU-AGC-NAR` (`changelog.md:127`). Do not cite them.
+The June 25, 2026 release removed four agency rules (`CCM-AGM-NAR`, `CCM-AGM-NFA`, `VER-AGM-DRE`, `VER-AGM-NFR`) as duplicates of `AGU-AGC-NAI` and `AGU-AGC-NAR` (`changelog.md:195`). Do not cite them.
 
 ### 3.3 Statutory and M-24-15 agency duties with no matching AGU rule
 
@@ -186,7 +186,7 @@ Inference: these still bind agencies through law and policy even without a rule 
 
 **What the agency does:**
 
-1. **Filter.** Review at risk-appropriate intervals, preferably with automation (`VER-AGM-RVR`). FedRAMP recommends focusing on overdue and accepted vulnerabilities with PAIN > 2, unless the provider recommends mitigations or the system is higher risk. Review accepted vulnerabilities when they are added or when the agency's use changes (`agencies/rules/vulnerability-evaluation-and-reporting.md:55`).
+1. **Filter.** Review at risk-appropriate intervals, preferably with automation (`VER-AGM-RVR`). FedRAMP recommends focusing on overdue and accepted vulnerabilities with PAIN > 2, unless the provider recommends mitigations or the system is higher risk. Review accepted vulnerabilities when they are added or when the agency's use changes (`agencies/rules/vulnerability-evaluation-and-reporting.md:59`).
 2. **Decide on POA&Ms.** Create an agency POA&M only when the agency has an action or accepts a risk (`VER-AGM-MAP`, `agencies/use/ongoing/poams.md:51`). Provider vulnerabilities "should not be blindly copied" (`agencies/use/packages/rev5.md:57`).
 3. **Assess OCR impact** against the ATO's risk tolerance (`CCM-AGM-ROR` MUST for B/C/D; `AGU-USE-ROR` SHOULD).
 4. **Escalate when rescission is likely.** Formally notify the provider (`AGU-USE-NPC`, SHOULD) and notify FedRAMP (`AGU-USE-NFC`, MUST).
@@ -195,7 +195,7 @@ Inference: these still bind agencies through law and policy even without a rule 
 
 ## 5. Agency sponsorship (Rev5 Agency path)
 
-- **What it is.** The legacy path for a Rev5 Agency Certification. The agency authorizes its own system, and the provider then uses that ATO to request FedRAMP Certification (`agencies/sponsoring/index.md:14`). The Certification Path definition calls the agency path "a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP" (`definitions.md:232`).
+- **What it is.** The legacy path for a Rev5 Agency Certification. The agency authorizes its own system, and the provider then uses that ATO to request FedRAMP Certification (`agencies/sponsoring/index.md:14`). The Certification Path definition calls the agency path "a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP" (`definitions.md:288`).
 - **What the sponsor commits to.** Completing "the first agency authorization" (`agencies/sponsoring/index.md:30`), including a signed ATO letter sent "over official government channels to FedRAMP" (`FRC-APS-ATO`, a provider MUST on the Rev5 Agency path for Classes B/C/D). It must follow the most recent Consolidated Rules (`AGU-SPN-MRC`). Risk acceptance covers only its own use (`agencies/sponsoring/index.md:32`).
 - **What ends at certification.** "Federal agency sponsorship responsibilities end when the cloud service offering receives a FedRAMP Certification". The sponsor then has no special duties (`agencies/sponsoring/ongoing.md:14-18`) and monitors like any other customer (`agencies/sponsoring/index.md:38`).
 - **Deadline.** FedRAMP stops accepting sponsored Agency Certification applications on June 11, 2027 (`agencies/sponsoring/index.md:18`). The timeline states the cutoff for all new Rev5 certifications (`timeline.md:28`). Existing Rev5 certifications stay active until at least December 31, 2028 (`providers/updating/changes.md:40`).
@@ -216,7 +216,7 @@ Inference: these still bind agencies through law and policy even without a rule 
 | Program components | Mailing list, monthly briefings, support groups, quarterly FedRAMP Days | `agencies/support/index.md:39` |
 | Agency Support Groups | FedRAMP leadership, 20x and BIR reviewers, and agency teams. **Federal personnel only**. Registration on the Events page | `agencies/support/groups.md:13-19` |
 | Help desk | info@fedramp.gov is "the fastest way to get a response". Routing to leadership through the help desk beats emailing them directly | `agencies/support/index.md:18-29` |
-| Technical assistance | FedRAMP helps agencies with the ATO process | `AGU-USE-ABU` note, `agencies/rules/agency-use.md:251` |
+| Technical assistance | FedRAMP helps agencies with the ATO process | `AGU-USE-ABU` note, `agencies/rules/agency-use.md:274` |
 | Legal questions | Rules do not replace agency counsel. Consult lawyers, privacy, security, procurement and OMB | `agencies/rules/index.md:17-21` |
 | M-24-15 questions | OMB OFCIO, ofcio@omb.eop.gov | `authority/m-24-15/assistance.md:13` |
 | Oversight reality | FedRAMP is "not an oversight or enforcement body", but OMB, IGs and GAO audit agencies | `agencies/index.md:26-38` |
@@ -246,26 +246,26 @@ Additional operational roles for agencies:
 
 ### 7.2 Rules where the affected party is FedRAMP (16; `rules.py party FedRAMP`)
 
-All rules below are rendered in `responsibilities/rules.md` at the line shown. Class tags: the AFC, IEC, SCN and VER FedRAMP subsets are tagged Classes B/C/D (`responsibilities/rules.md:27`, `:197`, `:328`, `:362`); `MKT-FRP-SOF` is tagged A–D (`:234`); the REC rules carry no type, path or class tags (`rules.py rule REC-FRP-FOC`).
+All rules below are rendered in `responsibilities/rules.md` at the line shown. Class tags: the AFC, IEC, SCN and VER FedRAMP subsets are tagged Classes B/C/D (`responsibilities/rules.md:29`, `:215`, `:357`, `:393`); `MKT-FRP-SOF` is tagged A–D (`:255`); the REC rules carry no type, path or class tags (`rules.py rule REC-FRP-FOC`).
 
 | Family | Rule | Force | FedRAMP commits to | Effective | Line |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| AFC | `AFC-FRP-VRE` | MUST | Send to providers from @fedramp.gov or @gsa.gov with SPF, DKIM and DMARC. The note says anyone at GSA can send from those domains, and "FedRAMP"/"F20B" name markers are "not universal or enforceable" | obtain 2026-01-05, grace 2026-07-01 | `:33` |
-| AFC | `AFC-FRP-CDS` | MUST | Put a subject-line designator on elevated messages: Emergency, Emergency Test, Important. Messages without one are general | same | `:52` |
-| AFC | `AFC-FRP-UFS` | MUST | Send Emergency and Emergency Test messages from fedramp_security@gsa.gov or @fedramp.gov | same | `:77` |
-| AFC | `AFC-FRP-PNT` | MUST | Post public notice ≥10 business days before an Emergency Test, with expected actions and timeframes | same | `:92` |
-| AFC | `AFC-FRP-RQA` | MUST | State required actions in the message body | same | `:119` |
-| AFC | `AFC-FRP-ERT` | MUST | State timeframes. Emergency defaults: D within 12 hours; C by 3 p.m. ET on business day 2; B on day 3; A on day 5 | same | `:134`, `:145-148` |
-| AFC | `AFC-FRP-COR` | MUST | State the corrective action for non-completion, ranging from negative Marketplace ratings to suspension | same | `:160` |
-| AFC | `AFC-FRP-RPM` | MAY | Track and publish provider reaction times | same | `:175` |
-| IEC | `IEC-FRP-ORV` | MUST | Periodically review providers' IEC implementation. Corrective actions: request a CAP, with a 3-month grace period pending remediation and possible revocation | 20x obtain 2026-07-04; Rev5 obtain 2027-01-01, grace 2027-06-01 | `:203` |
-| MKT | `MKT-FRP-SOF` | MUST NOT | List or certify a service "unless it determines" the service is in scope | 2026-07-04 | `:240` |
-| REC | `REC-FRP-FOC` | MUST | Keep a process to collect assessors' foreign ownership, control or influence declarations | 2026-07-04 | `:270` |
-| REC | `REC-FRP-RAO` | MUST NOT | Accept attestations from assessors that are not FedRAMP Recognized | 2026-07-04 | `:287` |
-| REC | `REC-FRP-DRD` | MUST NOT | Restore Recognition after 2 revocations | 2026-07-04 | `:304` |
-| SCN | `SCN-FRP-CAP` | MAY | Require delayed or pre-approved significant changes as a condition of a CAP or other agreement | 20x obtain 2026-07-04; Rev5 obtain 2027-01-01 | `:334` |
-| VER | `VER-FRP-ARP` | MAY | Require extra vulnerability data, other reports, or other frequencies under a CAP "or other agreements with federal agencies" | obtain 2026-12-07, grace 2027-03-07 | `:368` |
-| VER | `VER-FRP-ADV` | MAY | Require sensitive vulnerability details for review, response or investigation | same | `:385` |
+| AFC | `AFC-FRP-VRE` | MUST | Send to providers from @fedramp.gov or @gsa.gov with SPF, DKIM and DMARC. The note says anyone at GSA can send from those domains, and "FedRAMP"/"F20B" name markers are "not universal or enforceable" | obtain 2026-01-05, grace 2026-07-01 | `:35` |
+| AFC | `AFC-FRP-CDS` | MUST | Put a subject-line designator on elevated messages: Emergency, Emergency Test, Important. Messages without one are general | same | `:56` |
+| AFC | `AFC-FRP-UFS` | MUST | Send Emergency and Emergency Test messages from fedramp_security@gsa.gov or @fedramp.gov | same | `:83` |
+| AFC | `AFC-FRP-PNT` | MUST | Post public notice ≥10 business days before an Emergency Test, with expected actions and timeframes | same | `:100` |
+| AFC | `AFC-FRP-RQA` | MUST | State required actions in the message body | same | `:129` |
+| AFC | `AFC-FRP-ERT` | MUST | State timeframes. Emergency defaults: D within 12 hours; C by 3 p.m. ET on business day 2; B on day 3; A on day 5 | same | `:146`, `:160-162` |
+| AFC | `AFC-FRP-COR` | MUST | State the corrective action for non-completion, ranging from negative Marketplace ratings to suspension | same | `:174` |
+| AFC | `AFC-FRP-RPM` | MAY | Track and publish provider reaction times | same | `:191` |
+| IEC | `IEC-FRP-ORV` | MUST | Periodically review providers' IEC implementation. Corrective actions: request a CAP, with a 3-month grace period pending remediation and possible revocation | 20x obtain 2026-07-04; Rev5 obtain 2027-01-01, grace 2027-06-01 | `:221` |
+| MKT | `MKT-FRP-SOF` | MUST NOT | List or certify a service "unless it determines" the service is in scope | 2026-07-04 | `:261` |
+| REC | `REC-FRP-FOC` | MUST | Keep a process to collect assessors' foreign ownership, control or influence declarations | 2026-07-04 | `:293` |
+| REC | `REC-FRP-RAO` | MUST NOT | Accept attestations from assessors that are not FedRAMP Recognized | 2026-07-04 | `:312` |
+| REC | `REC-FRP-DRD` | MUST NOT | Restore Recognition after 2 revocations | 2026-07-04 | `:331` |
+| SCN | `SCN-FRP-CAP` | MAY | Require delayed or pre-approved significant changes as a condition of a CAP or other agreement | 20x obtain 2026-07-04; Rev5 obtain 2027-01-01 | `:363` |
+| VER | `VER-FRP-ARP` | MAY | Require extra vulnerability data, other reports, or other frequencies under a CAP "or other agreements with federal agencies" | obtain 2026-12-07, grace 2027-03-07 | `:399` |
+| VER | `VER-FRP-ADV` | MAY | Require sensitive vulnerability details for review, response or investigation | same | `:418` |
 
 ### 7.3 Limits and "Things FedRAMP Won't Do"
 
@@ -324,7 +324,7 @@ Only corpus-supported moves are listed. Each item cites its source.
    - Package access: a provider may refuse an agency but must notify FedRAMP within 5 business days (`CDS-UTC-AAD`, Classes B/C/D).
    - OCRs must list directly-using agencies (`CCM-OCR-AVL`, Classes B/C/D).
    - A 120-day notice before a downgrade or cancellation is a SHOULD, for Rev5 Agency path only (`FRC-CCL-DNP`).
-10. **Mind Quarterly Review attendance.** Providers SHOULD NOT invite third parties to agency Quarterly Reviews without specific relevance (`CCM-QTR-RTP`). "All Necessary Parties" may include consultants by provider agreement (`definitions.md:123`).
+10. **Mind Quarterly Review attendance.** Providers SHOULD NOT invite third parties to agency Quarterly Reviews without specific relevance (`CCM-QTR-RTP`). "All Necessary Parties" may include consultants by provider agreement (`definitions.md:147`).
 11. **Point agency-side contacts to their liaison.** Inference: an advisor can suggest that the provider's agency contact ask the agency's FedRAMP liaison, who can clarify vendor status inside that agency (`agencies/support/liaisons.md:26`). The corpus does not describe liaisons as a sponsor-matching channel, and Support Groups are federal-only (`agencies/support/groups.md:15`).
 
 ## 9. Gaps and inconsistencies
@@ -333,7 +333,7 @@ Only corpus-supported moves are listed. Each item cites its source.
 - **Class A reports.** `AGU-USE-NFC`/`NPC` refer to OCRs and Quarterly Reviews for all classes. The OCR rules (`CCM-OCR-AVL`) are scoped to B/C/D, and `CCM-QTR-MTG` has a Class A MAY statement (and `IEC-CSO-IIR` a Class A SHOULD statement) despite B/C/D applicability. The 2026-09-13 release added "(if applicable)" to `CCM-OCR-AVL` because some items depend on Type or Class (`rules.py changed --since 2026-09-13`). What Class A customers receive is unclear.
 - **AGU family status.** It shows `status: placeholder` in the JSON (`rules.py family AGU`) while its effective block says "Required".
 - **How force words bind agencies.** MUST and SHOULD are defined in terms of "security documentation" and loss of certification (`definitions.md` FRD-MST/FRD-SHD). The corpus does not say how that binds agencies, which hold no certification. The consequence named is audit by OMB, IGs and GAO (`agencies/index.md:29-34`).
-- **Effective-date framing.** CCM and VER agency rules carry provider-style obtain/maintain/grace dates, including "first ... independent assessment started after 2027-01-01" (`agencies/rules/collaborative-continuous-monitoring.md:20`). Their meaning for agencies is not explained.
+- **Effective-date framing.** CCM and VER agency rules carry provider-style obtain/maintain/grace dates, including "first ... independent assessment started after 2027-01-01" (`agencies/rules/collaborative-continuous-monitoring.md:22`). Their meaning for agencies is not explained.
 - **Notification channels overlap.**
   - `AGU-AGC-NAR` and `AGU-AGC-TPP` use info@fedramp.gov. `AGU-AGC-NAI` uses a form whose title also covers "Security Requirements".
   - `agencies/support/concerns.md:21` says email info@fedramp.gov. `AGU-USE-NFC` uses the "Report Concerns on Ongoing Certifications" form.
@@ -343,12 +343,12 @@ Only corpus-supported moves are listed. Each item cites its source.
 - **No deficiency-documentation rule.** The law's "wholly or substantially deficient" documentation duty (`authority/law/agencies.md:33`) and M-24-15's inform-the-PMO step (`authority/m-24-15/process.md:62-64`) have no AGU rule. Several §VII.d duties (costs, metrics, contract clauses) also have none (`authority/m-24-15/roles.md:121-125`).
 - **`AGU-USE-CLA` terms undefined.** It does not define when the 12 months start or what "actively seeking" means. The corpus never explicitly links Class A to M-24-15's 12-month temporary authorization (`authority/m-24-15/process.md:218-230`).
 - **Date typo.** `authority/law/agencies.md:59` says M-24-15 was released "July 25, 2025". `authority/m-24-15/index.md:15` says July 25, 2024.
-- **Legacy report name.** `responsibilities/agencies.md:33` and `:39` use "Ongoing Authorization Reports", which is not a defined term. The defined term is Ongoing Certification Report (`definitions.md:746`).
+- **Legacy report name.** `responsibilities/agencies.md:33` and `:39` use "Ongoing Authorization Reports", which is not a defined term. The defined term is Ongoing Certification Report (`definitions.md:968`).
 - **Sponsor guidance missing.** The corpus has no guidance on how a provider finds or approaches an agency sponsor. "Agency sponsor" has no glossary entry in `definitions.md`; the only description is narrative (`agencies/sponsoring/index.md:30`). New sponsorships are sent to an external legacy reference (`agencies/sponsoring/initial.md:26`).
 - **Who determines scope.** `scope.md:29-33` says only an agency can determine whether its use case is in scope, while `MKT-FRP-SOF` has FedRAMP list or certify only if "it determines" the offering is in scope. Inference: these are different decisions (agency use vs Marketplace listing), but the corpus does not reconcile them.
 - **Rev5 transition for agencies.** Rev5 certifications stay active until at least December 31, 2028 (`providers/updating/changes.md:40`). The corpus gives agencies no guidance on the Rev5→20x transition for services they already use.
 - **Use-case wording.** `providers/index.md:21` requires use by "multiple federal agency customers". `MKT-IIP-AGU` says "agency customers" without "multiple".
-- **Class-tag quirk.** The AFC FedRAMP subset is tagged Classes B/C/D (`responsibilities/rules.md:27`), yet `AFC-FRP-ERT` sets a Class A default timeframe (`responsibilities/rules.md:148`).
+- **Class-tag quirk.** The AFC FedRAMP subset is tagged Classes B/C/D (`responsibilities/rules.md:29`), yet `AFC-FRP-ERT` sets a Class A default timeframe (`responsibilities/rules.md:162`).
 
 ## Where to look
 

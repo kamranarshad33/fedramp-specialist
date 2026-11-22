@@ -12,14 +12,14 @@ Treat it as provenance only, not as rule content.
 
 - **The two tracks have separate clocks.** New **20x** applications MUST follow all applicable Consolidated Rules for 2026 (CR26) from **2026-07-04**. New **Rev5** applications must follow them from **2027-01-01**. Active **20x** certifications must follow them by **2027-01-01**, or FedRAMP requests corrective action (`providers/updating/deadlines/index.md:28-31`).
 - **Every ruleset has four dates: optional adoption, obtain, maintain and grace ends.** The only place the corpus defines them is `providers/updating/deadlines/index.md:43-46`. FedRAMP Definitions has no entry for them (`rules.py define grace|obtain|maintain` returns no match).
-- **Grace ends is a hard stop.** FedRAMP grants no extensions past the default grace period. A non-compliant offering has its certification revoked with public notice, and it can regain certification by demonstrating that it follows the rules (`providers/updating/deadlines/index.md:48-57`). An "until next assessment" grace ends at the **first FedRAMP independent assessment _started_ after** the default date (`providers/updating/deadlines/20x.md:20`). Release 2026.06.25.01 changed this from "completed" to "started" (`changelog.md:118`).
-- **Already fully enforceable on both tracks:** AFC (obtain/maintain 2026-01-05) and SCG (2026-03-01), whose grace periods both ended 2026-07-01; and MKT, REC and AGU, where every date is 2026-07-04, so there is **zero grace** (`providers/updating/deadlines/20x.md:15-17`, `rules.py dates`). **Class scope matters:** every AFC and SCG subset applies to Class B/C/D only (`providers/20x/rules/addressing-fedramp-communication.md:32`; `rules.py family AFC`). A 20x Class A applicant picks up only the three AFC rules that `FRC-CLA-MFR` lists.
-- **The next hard date is 2026-12-07.** Vulnerability Detection and Response (VDR) and Vulnerability Evaluation and Reporting (VER) reach obtain and maintain for **both** tracks on that date. Their subsets apply to Class B/C/D; Class A reaches only `VDR-CSO-DET`, through `FRC-CLA-MFR`. Their grace ends 2027-03-07, and both are labelled "Mandated by CISA BOD 26-04" (`reference/vulnerability-detection-and-response.md:21`, `providers/updating/deadlines/rev5.md:18-19`).
-- **How Rev5 ends:** no new Rev5 applications after **2027-06-11** (`timeline.md:28`). Existing Rev5 certifications stay active "until at least" **2028-12-31** (`providers/updating/changes.md:40`), and all CR26 practices expire "no later than" that same date (`providers/updating/deadlines/index.md:62`). The last fixed Rev5 grace date is **2028-02-01** (CDS) (`providers/updating/deadlines/rev5.md:28`).
+- **Grace ends is a hard stop.** FedRAMP grants no extensions past the default grace period. A non-compliant offering has its certification revoked with public notice, and it can regain certification by demonstrating that it follows the rules (`providers/updating/deadlines/index.md:48-57`). An "until next assessment" grace ends at the **first FedRAMP independent assessment _started_ after** the default date (`providers/updating/deadlines/20x.md:30`). Release 2026.06.25.01 changed this from "completed" to "started" (`changelog.md:186`).
+- **Already fully enforceable on both tracks:** AFC (obtain/maintain 2026-01-05) and SCG (2026-03-01), whose grace periods both ended 2026-07-01; and MKT, REC and AGU, where every date is 2026-07-04, so there is **zero grace** (`providers/updating/deadlines/20x.md:25-27`, `rules.py dates`). **Class scope matters:** every AFC and SCG subset applies to Class B/C/D only (`providers/20x/rules/addressing-fedramp-communication.md:34`; `rules.py family AFC`). A 20x Class A applicant picks up only the three AFC rules that `FRC-CLA-MFR` lists.
+- **The next hard date is 2026-12-07.** Vulnerability Detection and Response (VDR) and Vulnerability Evaluation and Reporting (VER) reach obtain and maintain for **both** tracks on that date. Their subsets apply to Class B/C/D; Class A reaches only `VDR-CSO-DET`, through `FRC-CLA-MFR`. Their grace ends 2027-03-07, and both are labelled "Mandated by CISA BOD 26-04" (`reference/vulnerability-detection-and-response.md:21`, `providers/updating/deadlines/rev5.md:28-29`).
+- **How Rev5 ends:** no new Rev5 applications after **2027-06-11** (`timeline.md:28`). Existing Rev5 certifications stay active "until at least" **2028-12-31** (`providers/updating/changes.md:40`), and all CR26 practices expire "no later than" that same date (`providers/updating/deadlines/index.md:62`). The last fixed Rev5 grace date is **2028-02-01** (CDS) (`providers/updating/deadlines/rev5.md:38`).
 - **FedRAMP Ready is being retired.** No Ready submissions after **2026-07-28** (`timeline.md:23`). Ready holders MUST convert by the later of their annual-assessment expiration or **2026-11-17**, and the legacy Ready status is removed entirely on **2027-12-31** (`FRC-CSF-RDY`).
 - **Intake pipelines:** 20x Class A opened 2026-08-03 (`timeline.md:24`). The Rev5 Lost Sponsor/Ready Conversion pipeline (Class B/C Program) opened 2026-08-10, and its CR26 grace ends 2027-02-19 (`providers/start/path.md:77-79`). 20x Class B and C opened 2026-08-31 (`timeline.md:26`). 20x Class D is "Coming In 2027" (`providers/start/path.md:44`).
-- **The rules change often.** There have been six changelog releases since launch (2026.06.25.01 through 2026.09.13.02), numbered `YYYY.MM.DD.NN` (`changelog.md:19-111`). The per-rule `updated` history **misses** several of these changes, so detecting a change reliably means diffing the JSON (see section 7).
-- **Advisors have been bound since 2026-07-04, with no grace.** MKT-CAS-WEB, MKT-CAS-LRQ and MKT-CAS-RFR are all in force (`advisors/rules/marketplace-listing.md:15-20`). Advisors MUST reply to @fedramp.gov or @gsa.gov requests within 5 business days (`MKT-CAS-RFR`).
+- **The rules change often.** There have been six changelog releases since launch (2026.06.25.01 through 2026.09.13.02), numbered `YYYY.MM.DD.NN` (`changelog.md:87-179`). The per-rule `updated` history **misses** several of these changes, so detecting a change reliably means diffing the JSON (see section 7).
+- **Advisors have been bound since 2026-07-04, with no grace.** MKT-CAS-WEB, MKT-CAS-LRQ and MKT-CAS-RFR are all in force (`advisors/rules/marketplace-listing.md:17-22`). Advisors MUST reply to @fedramp.gov or @gsa.gov requests within 5 business days (`MKT-CAS-RFR`).
 
 ## Contents
 
@@ -43,7 +43,7 @@ Treat it as provenance only, not as rule content.
 | `date.obtain` | Obtain | Offerings "must be following the rules … in order to obtain a new FedRAMP Certification after this date". | `providers/updating/deadlines/index.md:44` |
 | `date.maintain` | Maintain | Active certifications must follow the rules by this date. FedRAMP requests corrective action during the grace period after this date. | `providers/updating/deadlines/index.md:45` |
 | `date.grace.default` | Grace Ends | Offerings not following the rules by this date "will lose their FedRAMP Certification until they follow the rules". | `providers/updating/deadlines/index.md:46` |
-| `date.grace.until_next_assessment: true` | "On the first FedRAMP independent assessment started after <default>" | Grace runs until the first independent assessment started after the default date. Release 2026.06.25.01 made the trigger the assessment's **start**, "this change ensures the rules do not change during an assessment". | `providers/updating/deadlines/20x.md:20`; `changelog.md:118` |
+| `date.grace.until_next_assessment: true` | "On the first FedRAMP independent assessment started after <default>" | Grace runs until the first independent assessment started after the default date. Release 2026.06.25.01 made the trigger the assessment's **start**, "this change ensures the rules do not change during an assessment". | `providers/updating/deadlines/20x.md:30`; `changelog.md:186` |
 
 The timeline page uses two different milestone labels: "Optional Early Adoption" on 2026-07-04 and
 "Mandatory Adoption" on 2027-01-01 (`timeline.md:21`, `timeline.md:27`).
@@ -51,11 +51,11 @@ The timeline page uses two different milestone labels: "Optional Early Adoption"
 Notes:
 
 - **Where the dates live in the JSON.** A family's dates sit either in one common `info.effective` block or in paired `info.20x.effective` and `info.rev5.effective` blocks (`rules/AGENTS.md:75-79`).
-  - The schema also allows `effective_date` on individual entries and on class variants (`rules/schemas/fedramp-consolidated-rules.schema.json:580`, `:677`). A full scan of 2026.09.13.02 found **no** such overrides, so family dates apply to every rule.
+  - The schema also allows `effective_date` on individual entries and on class variants (`rules/schemas/fedramp-consolidated-rules.schema.json:580`, `:678`). A full scan of 2026.09.13.02 found **no** such overrides, so family dates apply to every rule.
   - `rules/AGENTS.md:80` warns: "Neither `stable` nor an update date alone establishes current applicability".
-- **AFC and SCG have no `optional_adoption` date** (`providers/updating/deadlines/20x.md:15-16`, empty cell).
+- **AFC and SCG have no `optional_adoption` date** (`providers/updating/deadlines/20x.md:25-26`, empty cell).
 - **In every `until_next_assessment` case, `grace.default` equals the maintain date.** This is an observation from the table in section 2.
-- **A different "grace period".** `IEC-FRP-ORV`'s corrective action says FedRAMP "will grant a 3 month grace period to implement proper procedures". That is an enforcement grace, not an effective-date grace (`reference/incident-evaluation-and-communication.md:102`).
+- **A different "grace period".** `IEC-FRP-ORV`'s corrective action says FedRAMP "will grant a 3 month grace period to implement proper procedures". That is an enforcement grace, not an effective-date grace (`reference/incident-evaluation-and-communication.md:105`).
 - **Consequences of missing grace ends:**
   - No extensions, "regardless of notification, corrective action, or progress".
   - Revocation with public notice.
@@ -66,7 +66,7 @@ Notes:
 ## 2. Every family by track and date
 
 This table was generated from `rules.py dates`. It is rendered for providers at
-`providers/updating/deadlines/20x.md:15-29` and `providers/updating/deadlines/rev5.md:15-29`.
+`providers/updating/deadlines/20x.md:25-39` and `providers/updating/deadlines/rev5.md:25-39`.
 
 "NA>date" means the grace ends at the first FedRAMP independent assessment **started** after that date.
 
@@ -105,7 +105,7 @@ Sources for the table:
 
 - The "Affects" column comes from `references/rule-families.md`.
 - FRD dates come from `FRD.info.effective`.
-- The AGU placeholder status comes from `FRR.AGU.info.status`, which the rendered page does not show (`agencies/rules/agency-use.md:21-26`).
+- The AGU placeholder status comes from `FRR.AGU.info.status`, which the rendered page does not show (`agencies/rules/agency-use.md:23-28`).
 - Rules in the CCM and VER agency subsets (for example `CCM-AGM-ROR`) carry their family's track dates.
 - **Dates do not widen class scope.** Every subset of AFC, CCM, CDS, CMU, IEC, IVV, MAS, SCG, SCN, SDR, VDR and VER is limited to Class B, C and D, and so are CPO's CSO and Rev5 CSF subsets (`FRR.<family>.info[.20x|.rev5].subsets.*.applicability.classes`; `rules.py rule <ID>` "applies to"). Only these subsets list Class A: FRC CSO/APP/CLA, CPO 20x CSX, MKT FRP/CSO and AGU AGC/USE. The MKT IIP/IAS/CAS and REC subsets list no class. The 20x Class A reference set has only CPO, FRC, KSI and MKT pages (`reference/20x/a/`). Class A takes its other obligations from the list in `FRC-CLA-MFR`.
 
@@ -117,34 +117,34 @@ Sources for the table:
 | 2024-07-25 | OMB M-24-15 rescinds and replaces the program. | `providers/updating/index.md:28-32` |
 | early 2025 | The FedRAMP 20x modernization begins. | `providers/updating/index.md:48-51` |
 | Jan 2025 – Mar 2026 | Qualifying window for Lost Sponsor/Ready Conversion eligibility. | `providers/start/path.md:81` |
-| 2026-01-05 / 2026-03-01 | AFC and SCG obtain and maintain dates. | `providers/updating/deadlines/20x.md:15-16` |
+| 2026-01-05 / 2026-03-01 | AFC and SCG obtain and maintain dates. | `providers/updating/deadlines/20x.md:25-26` |
 | 2026-06-16 | Public notice NTC-0014, "FedRAMP Response to CISA BOD 26-04". | `agencies/support/cisa-directives.md:27` |
 | 2026-06-24 | Official launch (version 2026.06.24.01). 366 "Official launch" history records start here. CPO-CSO-OSA (added 2026-06-25) and FRD-MST/MNT/SHD/SNT/MAY (added 2026-09-13) have no launch record. | `rules.py changed`; repo history |
-| 2026-07-01 | AFC and SCG grace ends. | `providers/updating/deadlines/rev5.md:15-16` |
+| 2026-07-01 | AFC and SCG grace ends. | `providers/updating/deadlines/rev5.md:25-26` |
 | **2026-07-04** | CR26 "in effect for widespread adoption". 20x new applicants MUST follow CR26. MKT, REC, AGU and FRD are fully in force. | `providers/updating/deadlines/index.md:28-29`; `timeline.md:21` |
 | 2026-07-06 | Initial Implementation Phase Marketplace listings open. | `timeline.md:22` |
 | 2026-07-28 | "FedRAMP Ready goes Legacy": no more Ready submissions. | `timeline.md:23` |
 | 2026-08-03 | The 20x Class A pipeline opens. | `timeline.md:24` |
 | 2026-08-10 | Temporary Rev5 Program pipelines (Lost Sponsor/Ready Conversion, Class B/C) open. | `timeline.md:25`; `providers/start/path.md:77` |
 | 2026-08-31 | The 20x Class B and C pipeline opens. | `timeline.md:26` |
-| 2026-09-13 | Current release 2026.09.13.02. | `changelog.md:19` |
+| 2026-09-13 | Current release 2026.09.13.02. | `changelog.md:87` |
 | _2026-09-16_ | _Today_ | |
-| 2026-11-17 | Ready conversion deadline: whichever is later, this date or the expiration of the provider's annual assessment. | `FRC-CSF-RDY` (`providers/rev5/rules/fedramp-certification.md:1423`) |
+| 2026-11-17 | Ready conversion deadline: whichever is later, this date or the expiration of the provider's annual assessment. | `FRC-CSF-RDY` (`providers/rev5/rules/fedramp-certification.md:1487`) |
 | late 2026 | FedRAMP "anticipates piloting 20x Class D". | `providers/start/type.md:39` |
-| **2026-12-07** | VDR and VER obtain and maintain, both tracks. | `providers/updating/deadlines/20x.md:18-19` |
+| **2026-12-07** | VDR and VER obtain and maintain, both tracks. | `providers/updating/deadlines/20x.md:28-29` |
 | **2027-01-01** | "Mandatory Adoption" (see the list below this table). | `timeline.md:27`; `providers/updating/deadlines/index.md:30-31`; `providers/start/path.md:68-71` |
 | early 2027 | 20x Class D expected as a "formal option". | `providers/start/type.md:39-40` |
 | 2027-02-19 | "CR26 Grace Period Ends" for Lost Sponsor/Ready Conversion applicants. | `providers/start/path.md:78`, `:91` |
-| 2027-03-07 | VDR and VER grace ends. | `providers/updating/deadlines/rev5.md:18-19` |
-| 2027-04-02 | Rev5 CCM maintain. | `providers/updating/deadlines/rev5.md:26` |
-| 2027-06-01 | Rev5 grace ends for CMU, IEC and SCN. | `providers/updating/deadlines/rev5.md:20,22,25` |
+| 2027-03-07 | VDR and VER grace ends. | `providers/updating/deadlines/rev5.md:28-29` |
+| 2027-04-02 | Rev5 CCM maintain. | `providers/updating/deadlines/rev5.md:36` |
+| 2027-06-01 | Rev5 grace ends for CMU, IEC and SCN. | `providers/updating/deadlines/rev5.md:30,32,35` |
 | **2027-06-11** | No new Rev5 applications. The temporary Rev5 Program pipelines close, and sponsored Agency Certification applications stop. | `timeline.md:28`; `providers/start/path.md:58-59`; `agencies/sponsoring/index.md:18` |
 | mid-2027 | Rev5 is retired "as a new Certification Type". | `providers/start/type.md:48` |
-| 2027-07-01 | Rev5 CPO maintain. The CPO grace then runs until the next assessment starts. | `providers/updating/deadlines/rev5.md:27` |
-| 2027-08-01 | See the list below this table. | `providers/updating/deadlines/rev5.md:28-29`; `agencies/use/packages/index.md:41` |
-| 2027-10-01 | Rev5 CCM grace ends. | `providers/updating/deadlines/rev5.md:26` |
+| 2027-07-01 | Rev5 CPO maintain. The CPO grace then runs until the next assessment starts. | `providers/updating/deadlines/rev5.md:37` |
+| 2027-08-01 | See the list below this table. | `providers/updating/deadlines/rev5.md:38-39`; `agencies/use/packages/index.md:41` |
+| 2027-10-01 | Rev5 CCM grace ends. | `providers/updating/deadlines/rev5.md:36` |
 | 2027-12-31 | Legacy FedRAMP Ready status is "entirely removed". | `FRC-CSF-RDY` |
-| **2028-02-01** | Rev5 CDS grace ends. The corpus also says "All grace periods … expire" on this date. | `providers/updating/deadlines/rev5.md:28`; `providers/updating/deadlines/index.md:33` |
+| **2028-02-01** | Rev5 CDS grace ends. The corpus also says "All grace periods … expire" on this date. | `providers/updating/deadlines/rev5.md:38`; `providers/updating/deadlines/index.md:33` |
 | **2028-12-31** | CR26 practices expire "no later than" this date. Rev5 certifications stay active "until at least" this date. | `providers/updating/deadlines/index.md:62`; `providers/updating/changes.md:40` |
 
 **What happens on 2027-01-01:**
@@ -164,17 +164,17 @@ Sources for the table:
 **New 20x provider (Program path only).** Program Certification "is required" for 20x Class A, B and C
 (`providers/start/path.md:41-43`).
 
-- **Listing first.** "All cloud service providers must obtain a Initial Implementation Phase Marketplace Listing before they can apply for FedRAMP Certification" (`providers/implement/marketplace/marketplace-listing.md:85`).
+- **Listing first.** "All cloud service providers must obtain a Initial Implementation Phase Marketplace Listing before they can apply for FedRAMP Certification" (`providers/implement/marketplace/marketplace-listing.md:95`).
   - MKT-IIP rules apply from 2026-07-04.
   - Providers MUST update their progress at least quarterly (`MKT-IIP-DCP`).
   - Providers MUST show a Class B, C or D assessment scheduled within 2 years of listing (`MKT-IIP-DLA`).
-- **CR26 applies now.** The 10 split families reached their 20x obtain date on 2026-07-04 (`providers/updating/deadlines/20x.md:20-29`). Among them, only FRC and CPO (20x CSX) have Class A subsets, so the full set binds **Class B and C** applicants. VDR and VER become obtain-mandatory on 2026-12-07, also for Class B/C/D.
+- **CR26 applies now.** The 10 split families reached their 20x obtain date on 2026-07-04 (`providers/updating/deadlines/20x.md:30-39`). Among them, only FRC and CPO (20x CSX) have Class A subsets, so the full set binds **Class B and C** applicants. VDR and VER become obtain-mandatory on 2026-12-07, also for Class B/C/D.
 - **Class A applicants** MUST address the FRC-CLA subset plus the extra rules and KSIs listed in `FRC-CLA-MFR`. That list includes AFC-CSO-INB/RCV/CRA, IEC-CSO-EFR/FIR, VDR-CSO-DET, CCM-OCR-AVL/NRD, IVV-CSX-AIA, MAS-CSO-IIR, CDS-CSO-PUB/UTC and CDS-UTC-AAD. They MUST hold an alternative-framework result from the past 12 months: Rev5 (including Ready), SOC 2 Type II, or GovRAMP (`FRC-CLA-ASF`).
 - **Pick one Program type.** A provider MUST NOT seek both a Rev5 and a 20x Program Certification for the same offering (`FRC-CSO-POP`).
 
 **Active 20x certified provider.**
 
-- All split families must be followed by 2027-01-01. After that, grace lasts until the first independent assessment started after that date (`providers/updating/deadlines/20x.md:20-29`).
+- All split families must be followed by 2027-01-01. After that, grace lasts until the first independent assessment started after that date (`providers/updating/deadlines/20x.md:30-39`).
 - Class B, C and D certifications MUST include all KSIs in an independent assessment at least yearly (`IVV-CSX-AIA`).
 
 **New Rev5 applicant, Agency path.** Agency Certification "is only available for the Rev5 Certification Type" (`providers/start/path.md:24`).
@@ -217,7 +217,7 @@ Sources for the table:
   - FedRAMP warns assessors 6 months before recognition would lapse.
   - The corpus tells assessors: "If you haven't done any assessments, you have 2 years to actually do them!" (`assessors/updating/changes.md:90`).
 - **IVV-IAS-* rules** follow the IVV track dates (20x obtain 2026-07-04; Rev5 obtain 2027-01-01).
-- **Rules are fixed at assessment start.** Because a grace period now ends when an assessment starts, the rules do not change during an assessment (`changelog.md:118`).
+- **Rules are fixed at assessment start.** Because a grace period now ends when an assessment starts, the rules do not change during an assessment (`changelog.md:186`).
 - **Every applicable rule is in scope.** "Every single rule must be verified and validated during each FedRAMP independent assessment" (`assessors/updating/changes.md:71-73`).
 - **Sponsored Rev5 work is a hybrid.** Assessors on sponsored Rev5 work follow "a hybrid of the legacy process for agencies combined with a more modern process for FedRAMP". The same notice says sponsored applications stop on 2027-06-11 (`assessors/fedramp-assessments/rev5.md:17-22`).
 
@@ -257,12 +257,12 @@ The corpus is explicit about the stakes:
 | POA&Ms (provider) | Accepted vulnerabilities. changes.md calls them "Accepted Weaknesses"; the defined term is "Accepted Vulnerability". | `providers/updating/changes.md:67-69`; `definitions.md:40` |
 | 3PAO | Independent assessment service | `assessors/updating/index.md:20-37` |
 | SAP/SAR, and assessor recommendations for certification (Program path) | Removed | `assessors/updating/changes.md:49-50` |
-| FedRAMP Security Inbox rules | AFC ("formerly FedRAMP Security Inbox") | `providers/20x/rules/addressing-fedramp-communication.md:12` |
-| Incident "Response" wording | "Communication" | `changelog.md:87` |
+| FedRAMP Security Inbox rules | AFC ("formerly FedRAMP Security Inbox") | `providers/20x/rules/addressing-fedramp-communication.md:14` |
+| Incident "Response" wording | "Communication" | `changelog.md:155` |
 | FedRAMP Ready | Legacy FedRAMP Ready, then removed. 20x Class A is the suggested successor. | `FRC-CSF-RDY`; `timeline.md:23` |
 | FedRAMP templates | "FedRAMP no longer provides templates" | `assessors/updating/changes.md:66-69`; `providers/rev5/index.md:55-58` |
 
-**Rev5 sequenced plan.** Every date below is from `providers/updating/deadlines/rev5.md:15-29`.
+**Rev5 sequenced plan.** Every date below is from `providers/updating/deadlines/rev5.md:25-39`.
 
 - **Now:** AFC and SCG. Both grace periods are already over.
 - **By 2026-12-07:** VDR and VER. Grace ends 2027-03-07.
@@ -274,7 +274,7 @@ The corpus is explicit about the stakes:
   - `IVV-CSF-MCA` requires all applicable Rev5 controls to be covered every 3 years.
 - **By 2027-04-02:** CCM (Ongoing Certification Reports, Quarterly Reviews). Grace ends 2027-10-01.
 - **By 2027-07-01:** CPO.
-  - Grace runs until the next assessment starts; release 2026.09.13.02 moved this from 2027-01-01 (`changelog.md:44`).
+  - Grace runs until the next assessment starts; release 2026.09.13.02 moved this from 2027-01-01 (`changelog.md:112`).
   - `CPO-CSF-CPM` then requires the package to be kept complete at least yearly (Class B/C) or every six months (Class D).
 - **By 2027-08-01:** CDS (grace ends 2028-02-01) and SDR (grace until the next assessment starts).
   - Self-managed Rev5 Class D repositories must move to a FedRAMP-compatible trust center by this date (`agencies/use/packages/index.md:41`).
@@ -296,7 +296,7 @@ history of `corpus/rules`.
 - Not in the changelog.
 - 366 per-rule "Official launch" records.
 
-**2026.06.25.01 (2026-06-25)** (`changelog.md:111-133`). Materially changed:
+**2026.06.25.01 (2026-06-25)** (`changelog.md:179-201`). Materially changed:
 
 - The until-next-assessment grace now ends when an assessment **starts**, not when it completes.
 - `CPO-CSO-OSA` was added: MUST for Class B/C/D, optional for Class A.
@@ -305,24 +305,24 @@ history of `corpus/rules`.
 - The IEC contact was renamed to `fedramp_security@fedramp.gov`.
 - Four agency rules were removed: CCM-AGM-NAR, CCM-AGM-NFA, VER-AGM-DRE and VER-AGM-NFR. AGU-AGC-NAI and AGU-AGC-NAR now cover them.
 
-**2026.07.01.01 (2026-07-01)** (`changelog.md:90-109`).
+**2026.07.01.01 (2026-07-01)** (`changelog.md:158-177`).
 
 - The mandatory list in `FRC-CLA-MFR` dropped:
   - `IVV-CSF-AIA`, because Class A uses the 20x rules;
   - `CDS-CSO-AVR`, a SHOULD that stays in FRC-CLA-RFR.
 - Schema files were renamed and typos fixed. The changelog says "No significant changes to requirements".
 
-**2026.07.02.01 (2026-07-02)** (`changelog.md:80-88`).
+**2026.07.02.01 (2026-07-02)** (`changelog.md:148-156`).
 
 - IEC terms changed from "Response" to "Communication" (FRD-IIR, FRD-OIR, FRD-FIR, IEC-CSO-EFR, IEC-FRP-ORV).
 - Schema keys were renamed.
 - "No significant changes to requirements."
 
-**2026.07.06.01 (2026-07-06)** (`changelog.md:71-78`).
+**2026.07.06.01 (2026-07-06)** (`changelog.md:139-146`).
 
 - Content only: the Lost Sponsor and Ready Conversion pipelines were merged into one description, and eligibility was clarified.
 
-**2026.07.14.01 (2026-07-14)** (`changelog.md:58-69`).
+**2026.07.14.01 (2026-07-14)** (`changelog.md:126-137`).
 
 - `CPO-CSF-CPM`: Class A variant removed.
 - `FRC-CLA-MFR` note: KSIs are required for Class A even if a Rev5 Program path comes later.
@@ -331,7 +331,7 @@ history of `corpus/rules`.
 - IA-05 guidance now cites the latest NIST Digital Identity Guidelines.
 - Display name renamed to "FedRAMP Certification Package Overview".
 
-**2026.09.13.02 (2026-09-13)** (`changelog.md:19-56`).
+**2026.09.13.02 (2026-09-13)** (`changelog.md:87-124`).
 
 - **CPO Rev5 grace** moved from 2027-01-01 to **2027-07-01**, keeping until-next-assessment (confirmed by a JSON diff against 2026.07.14.01).
 - **Subset applicability narrowed from A–D to B–D:**
@@ -367,7 +367,7 @@ The last item was confirmed by a JSON diff: FRD-ADV, FRD-AGY, FRD-ASR and FRD-PR
 
 **Cadence.**
 
-- Five releases shipped in the first three weeks after launch (06-25, 07-01, 07-02, 07-06, 07-14). None followed for two months, then 09-13 (`changelog.md:19-111`).
+- Five releases shipped in the first three weeks after launch (06-25, 07-01, 07-02, 07-06, 07-14). None followed for two months, then 09-13 (`changelog.md:87-179`).
 - FedRAMP says it "will minimize changes … but may occasionally need to update things due to typos, confusion, or urgent critical updates", and practitioners should read the changelog "occasionally" (`changelog.md:14-17`).
 - The CR26 are "intended to be quite fixed in time" (`support.md:93`).
 - **Yearly rule sets.** Rules are updated "on a yearly basis"; CR26 "is the first major milestone … but it will continue every year" (`providers/updating/index.md:53-57`). Providers must move to the "Consolidated Rules for 2027 or 2028" before CR26 expires on 2028-12-31 (`providers/updating/deadlines/index.md:62-66`).
@@ -409,12 +409,12 @@ Where a family is optional today, its rules still carry their MUST/SHOULD force.
 
 ## 9. Gaps and inconsistencies
 
-1. **"Completed" vs "started".** The deadlines narrative still says some graces "coincide with the next **completed** FedRAMP independent assessment" (`providers/updating/deadlines/index.md:46`). The 2026.06.25.01 change and the generated tables say "started" (`changelog.md:118`; `providers/updating/deadlines/20x.md:20`).
+1. **"Completed" vs "started".** The deadlines narrative still says some graces "coincide with the next **completed** FedRAMP independent assessment" (`providers/updating/deadlines/index.md:46`). The 2026.06.25.01 change and the generated tables say "started" (`changelog.md:186`; `providers/updating/deadlines/20x.md:30`).
 2. **"All grace periods" on 2028-02-01.** `providers/updating/deadlines/index.md:33` says all grace periods expire on 2028-02-01. Rev5 SDR's grace, however, runs to the first assessment started after 2027-08-01, and Rev5 CPO's to the first started after 2027-07-01. Those assessments could start after 2028-02-01. The corpus gives no outer bound for until-next-assessment graces, and does not say whether the rules must be met at the start or verified by the end of that assessment.
 3. **FRC-CSF-RDY's own date precedes its family dates.** The rule sets 2026-11-17, but Rev5 FRC's obtain and maintain dates are 2027-01-01.
 4. **Class A rules pull in VDR early.** `FRC-CLA-MFR` requires `VDR-CSO-DET` for 20x Class A, and that obligation takes effect 2026-07-04. The VDR family obtain date is 2026-12-07.
 5. **FRD grace default precedes obtain.** `FRD.info.effective.date.grace.default` is 2026-05-04, earlier than obtain (2026-07-04).
-6. **AGU placeholder status is hidden.** `FRR.AGU.info.status` is `placeholder`, but the rendered pages show AGU as Required with no caveat (`agencies/rules/agency-use.md:21-26`).
+6. **AGU placeholder status is hidden.** `FRR.AGU.info.status` is `placeholder`, but the rendered pages show AGU as Required with no caveat (`agencies/rules/agency-use.md:23-28`).
 7. **AFC and SCG predate launch.** Their obtain dates (2026-01-05, 2026-03-01) predate the 2026-06-24 launch, and the corpus never explains why. Inference: they carry over earlier FedRAMP releases (AFC is "formerly FedRAMP Security Inbox").
 8. **timeline.md is incomplete.** It omits 2026-11-17, 2026-12-07, 2027-12-31, 2028-02-01 and 2028-12-31. The 2027-01-01 row says "Over the next year", but fixed Rev5 graces run to 2028-02-01.
 9. **Change records are incomplete.** Per-rule `updated` history misses several changelog items (section 6). The changelog lists 2026.07.02.01 while the JSON carried 2026.07.02.02, and 2026.09.13.01 is unlisted (repo history).
@@ -436,9 +436,9 @@ Where a family is optional today, its rules still carry their MUST/SHOULD force.
 | What does obtain, maintain or grace mean? | `providers/updating/deadlines/index.md:41-57` | `rules.py define grace` (confirms it is undefined) |
 | Program-wide milestones (pipelines, Ready, Rev5 cutoff) | `timeline.md`, `providers/start/path.md`, `providers/start/type.md` | — |
 | What must an existing Rev5 provider change? | `providers/updating/index.md`, `providers/updating/changes.md`, `providers/rev5/index.md` | `rules.py search . --track rev5 --brief` |
-| FedRAMP Ready conversion | `providers/rev5/rules/fedramp-certification.md:1411-1431`, `timeline.md:23` | `rules.py rule FRC-CSF-RDY` |
+| FedRAMP Ready conversion | `providers/rev5/rules/fedramp-certification.md:1469-1495`, `timeline.md:23` | `rules.py rule FRC-CSF-RDY` |
 | Lost Sponsor/Ready Conversion eligibility and deadline | `providers/start/path.md:56-97` | — |
-| Class A entry requirements and timing | `providers/20x/rules/fedramp-certification.md:150-329`, `reference/20x/a/` | `rules.py rule FRC-CLA-MFR FRC-CLA-ASF` |
+| Class A entry requirements and timing | `providers/20x/rules/fedramp-certification.md:173-374`, `reference/20x/a/` | `rules.py rule FRC-CLA-MFR FRC-CLA-ASF` |
 | Dates binding agencies, assessors or advisors | `agencies/rules/*.md`, `assessors/rules/fedramp-recognition.md`, `advisors/rules/marketplace-listing.md` headers | `rules.py party Agencies` (or Assessors, Advisors) |
 | What changed in release X? | `changelog.md` | `rules.py changed --since 2026-09-01` |
 | Is my copy current, and which commit is it? | `_sources.json`, `sources.md` | `rules.py info`; `bash scripts/sync.sh --status` |

@@ -43,7 +43,7 @@ Do not present these as gaps:
 - **Official JSON schemas.** They are bundled, including the advisor and assessor information schemas (`schemas/MANIFEST.json`).
 - **Board-designated scope exclusions.** The sixth M-24-15 out-of-scope category is restated at `scope.md:67-68`. What the corpus lacks is any list of designated categories (S19).
 - **Class A Ongoing Certification Reports.** CCM-OCR-AVL is mandatory for Class A through FRC-CLA-MFR, even though its own subset lists Classes B–D.
-- **Removed agency rules.** CCM-AGM-NAR, CCM-AGM-NFA, VER-AGM-DRE and VER-AGM-NFR were removed on 2026-06-25 as duplicates of AGU-AGC-NAI and AGU-AGC-NAR (`changelog.md:127`). Cite the AGU rules.
+- **Removed agency rules.** CCM-AGM-NAR, CCM-AGM-NFA, VER-AGM-DRE and VER-AGM-NFR were removed on 2026-06-25 as duplicates of AGU-AGC-NAI and AGU-AGC-NAR (`changelog.md:195`). Cite the AGU rules.
 - **Reported JSON quirks.** The quirks reported for FRC-APS-ATO (20x dates) and VER-FRP-ARP/ADV (affected party) are not present in the JSON.
 - **Force words in Class A lists.** For every rule named in FRC-CLA-MFR, FRC-CLA-RFR and FRC-CLA-OFR that has a Class A statement, that statement's force matches the list's force. CPO-CSF-CPM is the exception because it has no Class A statement (A6).
 - **Tool defects.** The rules.py problems (search coverage, the `party --full` subset label, control-ID matching) are fixed, and they were never corpus gaps.
@@ -138,7 +138,7 @@ Do not present these as gaps:
 - **Evidence.**
   - `providers/start/advisor.md:85` calls an advisor who talks about impact levels (Low, Moderate, High) "an immediate warning", "because FedRAMP no longer uses that terminology".
   - The rest of the corpus still uses the terms:
-    - FRD-SCT defines Security Category and lists "impact level" and "impact levels" as alternate forms (`definitions.md:955`, `:960`).
+    - FRD-SCT defines Security Category and lists "impact level" and "impact levels" as alternate forms (`definitions.md:1243`, `:1248`).
     - CDS-CSO-PUB requires a service list with security categories.
     - FRC-CLA-ASF accepts FedRAMP Rev5 "at any historical Impact Level" and GovRAMP "at any Impact Level".
     - Both class tables are written in Low/Moderate/High terms (`providers/start/class.md:95-104`; `agencies/use/classes.md:54-59`).
@@ -153,7 +153,7 @@ Do not present these as gaps:
 
 ### C3. Class A now, Rev5 Program Certification later?
 - **Evidence.**
-  - FRC-CLA-MFR's note says the Key Security Indicators are required for Class A "even if the provider intends to pursue a Rev 5 Program Certification path in the future" (added 2026-07-14, `changelog.md:67`).
+  - FRC-CLA-MFR's note says the Key Security Indicators are required for Class A "even if the provider intends to pursue a Rev 5 Program Certification path in the future" (added 2026-07-14, `changelog.md:135`).
   - FRC-CSO-POP says Providers MUST NOT seek both a Rev5 Program Certification and a 20x Program Certification for the same offering. Its note permits a Rev5 Agency Certification alongside a 20x Program Certification, though it is "strongly discouraged".
   - `providers/start/path.md:35` names the Agency path as the route from 20x Class A to Rev5 Class B, C, or D.
   - Rev5 Program pipelines are limited to Lost Sponsor/Ready Conversion cases and close on June 11, 2027 (`providers/start/path.md:58-59`, `:73-91`).
@@ -200,13 +200,13 @@ Do not present these as gaps:
   - CCM-AGM-ROR: Agencies MUST review each Ongoing Certification Report, in nearly identical words. It covers Classes B–D only, with these dates:
     - 20x: obtain 2026-07-04, maintain 2027-01-01
     - Rev5: obtain 2027-01-01, maintain 2027-04-02, grace 2027-10-01
-  - The 2026-06-25 release removed other duplicate CCM and VER agency rules but kept this pair (`changelog.md:127`).
+  - The 2026-06-25 release removed other duplicate CCM and VER agency rules but kept this pair (`changelog.md:195`).
 - **Consequence.** Agencies, and providers planning Quarterly Reviews, cannot tell whether OCR review is mandatory.
 - **How to answer meanwhile.** For Class B–D offerings, the stricter reading is CCM-AGM-ROR (MUST) from its track's dates. For Class A, only AGU-USE-ROR (SHOULD) applies. Quote both rules and say FedRAMP has not reconciled them.
 
 ### C8. The changelog and the per-rule history disagree
 - **Evidence.**
-  - **Release 2026.09.13.02** (`changelog.md:38-56`) lists these changes:
+  - **Release 2026.09.13.02** (`changelog.md:106-124`) lists these changes:
     - AGU-USE-ABU
     - CCM-QTR-SAR timeframe metadata
     - the Rev5 grace move to 2027-07-01 for CPO-CSO-OVR, CPO-CSO-MTD, CPO-CSO-OSA and CPO-CSF-CPM
@@ -214,7 +214,7 @@ Do not present these as gaps:
     - timeframe metadata for IVV-CSF-MCA, MKT-CAS-RFR, MKT-IIP-DLA and VDR-TFR-NMV
 
     None of these appears in the rules' `updated` history. `R changed --since 2026-09-01` returns only IEC-CSO-OIR, CCM-OCR-AVL, AGU-AGC-LIA and five FRD force definitions.
-  - **Release 2026.07.14.01** lists edits to FRD-PAI and FRC-CSO-PKG (`changelog.md:64-65`) that their histories lack.
+  - **Release 2026.07.14.01** lists edits to FRD-PAI and FRC-CSO-PKG (`changelog.md:132-133`) that their histories lack.
   - **Launch.** The changelog says it covers releases "after June 23, 2026" (`changelog.md:12`), but it has no entry for the 2026-06-24 launch.
 - **Consequence.** Relying on `R changed` alone understates what moved. A date or class change can be missed.
 - **How to answer meanwhile.** For "what changed" questions, read both sources and treat a change listed in either one as real. For the current state, read the dates and applicability directly (`R dates`, `R rule`) instead of relying on the histories.
@@ -283,7 +283,7 @@ Do not present these as gaps:
 
 ### A4. Moving between classes, especially on 20x
 - **Evidence.**
-  - **The class-change rules are narrowly scoped.** FRC-CCL-UCC (MUST apply for a new Certification to upgrade), FRC-CCL-DCC (MUST apply to downgrade) and FRC-CCL-DNP (SHOULD give 120 days' notice) apply only to Rev5, Agency path, Classes B–D (`changelog.md:46`).
+  - **The class-change rules are narrowly scoped.** FRC-CCL-UCC (MUST apply for a new Certification to upgrade), FRC-CCL-DCC (MUST apply to downgrade) and FRC-CCL-DNP (SHOULD give 120 days' notice) apply only to Rev5, Agency path, Classes B–D (`changelog.md:114`).
   - **Their notes still describe Class A moves**, such as "from A to B, C, or D" and moves down to A. Class A exists only on the 20x Program path (FRC-CLA subset).
   - **The narrative recommends upgrading.** It suggests starting at Class A and upgrading later (`providers/start/class.md:38-41`; `providers/start/index.md:35`), and moving from 20x Class C to 20x Class D (`providers/start/type.md:39-42`).
   - **SCN-CSO-EVA** (Classes B–D) says a class change "requires a new assessment and cannot be done under the Significant Change Notification rules".
@@ -309,9 +309,9 @@ Do not present these as gaps:
 - **Evidence.**
   - FRC-CLA-RFR lists CPO-CSF-CPM ("Certification Package Maintenance for Rev5"), and `reference/20x/a/related.md:404` still renders it.
   - The corpus has since moved that rule away from Class A:
-    - 2026-07-01: "All class a packages will use the 20x rules" (`changelog.md:102`).
-    - 2026-07-14: the rule's Class A variant was removed because "Class A certifications are now handled under 20x" (`changelog.md:66`).
-    - 2026-09-13: its subset was narrowed to Classes B–D (`changelog.md:45`).
+    - 2026-07-01: "All class a packages will use the 20x rules" (`changelog.md:170`).
+    - 2026-07-14: the rule's Class A variant was removed because "Class A certifications are now handled under 20x" (`changelog.md:134`).
+    - 2026-09-13: its subset was narrowed to Classes B–D (`changelog.md:113`).
 - **Consequence.** A Class A provider reading FRC-CLA-RFR finds a Rev5 rule with no Class A statement.
 - **How to answer meanwhile.** For Class A package maintenance, use CPO-CSX-CPM (Class A: SHOULD), which is also on the FRC-CLA-RFR list. Treat CPO-CSF-CPM as not applicable to Class A, per the changelog, and note the leftover entry.
 
@@ -324,13 +324,13 @@ Do not present these as gaps:
 - **How to answer meanwhile.** Stricter reading (inference): include every schema key. Where a topic does not apply, give an empty value and a one-line explanation in the human-readable report.
 
 ### A8. The AGU (agency) family is marked "placeholder"
-- **Evidence.** In the JSON, `FRR.AGU.info.status` is `placeholder`, while `effective.is` is `required` with every date set to 2026-07-04 (`R family AGU`). Every other family is `stable`. The rendered page shows AGU as Required, with no caveat (`agencies/rules/agency-use.md:21-26`).
+- **Evidence.** In the JSON, `FRR.AGU.info.status` is `placeholder`, while `effective.is` is `required` with every date set to 2026-07-04 (`R family AGU`). Every other family is `stable`. The rendered page shows AGU as Required, with no caveat (`agencies/rules/agency-use.md:23-28`).
 - **Consequence.** The agency rules may change more than the other families.
 - **How to answer meanwhile.** Treat the AGU rules as in force, since their effective status is required. Mention the placeholder flag when an agency or provider will build a process on them, and re-check after each sync.
 
 ### A9. Generated 20x pages show an Agency path
 - **Evidence.**
-  - Some FRC subset headers on the generated 20x pages read "Path: Program, Agency": `reference/20x/a/fedramp-certification.md:38`, `:335` and `reference/20x/b/fedramp-certification.md:38`, `:155`. These subsets carry shared metadata for both tracks.
+  - Some FRC subset headers on the generated 20x pages read "Path: Program, Agency": `reference/20x/a/fedramp-certification.md:40`, `:380` and `reference/20x/b/fedramp-certification.md:40`, `:178`. These subsets carry shared metadata for both tracks.
   - FRD-CPH says the Agency path "is only available for FedRAMP Rev5", and `providers/start/path.md:41-44` marks the 20x Agency path "Unavailable".
 - **Consequence.** Readers of the class-filtered 20x pages may think a 20x Agency path exists.
 - **How to answer meanwhile.** 20x is Program path only. Cite FRD-CPH and `providers/start/path.md:41-44`.
@@ -342,10 +342,10 @@ Do not present these as gaps:
   - **Hard cap versus assessment-based graces.**
     - `providers/updating/deadlines/index.md:33` says all grace periods expire on February 1, 2028.
     - Many graces instead end "On the first FedRAMP independent assessment started after" a date:
-      - 20x: CCM, CDS, CMU, CPO, FRC, IEC, IVV, MAS, SCN and SDR, after 2027-01-01 (`providers/updating/deadlines/20x.md:20-29`)
-      - Rev5: FRC, IVV and MAS after 2027-01-01, CPO after 2027-07-01, and SDR after 2027-08-01 (`providers/updating/deadlines/rev5.md:21-29`)
+      - 20x: CCM, CDS, CMU, CPO, FRC, IEC, IVV, MAS, SCN and SDR, after 2027-01-01 (`providers/updating/deadlines/20x.md:30-39`)
+      - Rev5: FRC, IVV and MAS after 2027-01-01, CPO after 2027-07-01, and SDR after 2027-08-01 (`providers/updating/deadlines/rev5.md:31-39`)
     - An annual cycle can put that first assessment after 2028-02-01.
-  - **"Completed" versus "started".** The same page says these graces "coincide with the next completed FedRAMP independent assessment" (`providers/updating/deadlines/index.md:46`). Release 2026.06.25.01 changed "completed" to "started" (`changelog.md:118`), and the generated tables say "started".
+  - **"Completed" versus "started".** The same page says these graces "coincide with the next completed FedRAMP independent assessment" (`providers/updating/deadlines/index.md:46`). Release 2026.06.25.01 changed "completed" to "started" (`changelog.md:186`), and the generated tables say "started".
   - **Timing within the assessment.** Nothing says whether the rules must be followed when that assessment starts or only verified by its end.
   - **No extensions.** The page says there are no extensions past the default grace period (`providers/updating/deadlines/index.md:48-57`).
 - **Consequence.** A provider whose next assessment starts in late 2027 or later cannot tell whether its grace runs past February 1, 2028.
@@ -358,7 +358,7 @@ Do not present these as gaps:
 ### D2. FRC-CLA-MFR requires VDR-CSO-DET before the VDR rules take effect
 - **Evidence.**
   - FRC-CLA-MFR (20x obtain date 2026-07-04) makes VDR-CSO-DET mandatory for Class A applicants.
-  - The VDR family's obtain and maintain dates are 2026-12-07, with grace to 2027-03-07, on both tracks (`R dates --family VDR`; `providers/updating/deadlines/20x.md:18`).
+  - The VDR family's obtain and maintain dates are 2026-12-07, with grace to 2027-03-07, on both tracks (`R dates --family VDR`; `providers/updating/deadlines/20x.md:28`).
   - The Class A pipeline opened on August 3, 2026 (`timeline.md:24`).
 - **Consequence.** Class A applicants between August 3 and December 7, 2026 cannot tell whether vulnerability detection is already required.
 - **How to answer meanwhile.** Stricter reading: FRC-CLA-MFR's MUST applies now, because it is an FRC rule in force and it names VDR-CSO-DET explicitly. Quote both dates.
@@ -391,9 +391,9 @@ Do not present these as gaps:
     - eligibility window January 2025 to March 2026
     - applicants agree "to follow all updated rules for FedRAMP Rev5 by February 19, 2027" (`:91`)
   - **A second date on the same page.** `providers/start/path.md:66-70` says all rules become mandatory on January 1, 2027 for any pipeline applicant "that did not apply prior to that date".
-  - **Mismatch with the rulesets.** Neither date matches any Rev5 ruleset grace date, which are fixed dates from 2026-07-01 to 2028-02-01 or the next assessment (`providers/updating/deadlines/rev5.md:15-29`).
+  - **Mismatch with the rulesets.** Neither date matches any Rev5 ruleset grace date, which are fixed dates from 2026-07-01 to 2028-02-01 or the next assessment (`providers/updating/deadlines/rev5.md:25-39`).
   - **Missing source.** No rule codifies the pipeline. It rests on public notice NTC-0008 (`providers/start/path.md:75`). The corpus does not contain that notice; it is now bundled as a secondary source at `corpus/secondary/notices/NTC-0008.md`.
-  - **Stale wording.** The page still opens with "Two extremely limited ... pipelines" (`:58`), although release 2026.07.06.01 merged them into one (`changelog.md:77-78`).
+  - **Stale wording.** The page still opens with "Two extremely limited ... pipelines" (`:58`), although release 2026.07.06.01 merged them into one (`changelog.md:145-146`).
 - **Consequence.** Pipeline applicants cannot reconcile February 19, 2027 with the ruleset grace dates.
 - **How to answer meanwhile.**
   - For pipeline applicants, the more specific and stricter date is February 19, 2027 for full Rev5 rule compliance. Those applying on or after January 1, 2027 must comply at application.
@@ -403,7 +403,7 @@ Do not present these as gaps:
 ### D6. The Important Dates page conflicts with the ruleset dates
 - **Evidence.**
   - **July 4, 2026.** `timeline.md:21` calls this date "Optional Early Adoption". Yet most 20x families have an obtain date of 2026-07-04, and new 20x applications "MUST follow all applicable" rules from then (`providers/updating/deadlines/index.md:29`). MKT, REC and AGU are fully in force from 2026-07-04 with no grace.
-  - **January 1, 2027.** `timeline.md:27` says providers must follow the rules "Over the next year", but Rev5 graces run to 2028-02-01 (`providers/updating/deadlines/rev5.md:28`).
+  - **January 1, 2027.** `timeline.md:27` says providers must follow the rules "Over the next year", but Rev5 graces run to 2028-02-01 (`providers/updating/deadlines/rev5.md:38`).
   - **Missing dates.** The page omits:
     - 2026-11-17 (FRC-CSF-RDY)
     - 2026-12-07 and 2027-03-07 (VDR/VER)
@@ -415,7 +415,7 @@ Do not present these as gaps:
 
 ### D7. AFC and SCG dates predate the rules
 - **Evidence.**
-  - AFC (obtain and maintain 2026-01-05) and SCG (2026-03-01) both have grace ending 2026-07-01 and no optional-adoption date (`providers/updating/deadlines/20x.md:15-16`).
+  - AFC (obtain and maintain 2026-01-05) and SCG (2026-03-01) both have grace ending 2026-07-01 and no optional-adoption date (`providers/updating/deadlines/20x.md:25-26`).
   - These dates precede the 2026-06-24 launch recorded in every rule history.
   - The corpus does not explain how they applied before publication, or whether any 20x certifications existed before launch.
 - **Consequence.** Minor: both families are past grace today.
@@ -579,7 +579,7 @@ Do not present these as gaps:
 ### S5. Mapping scanner severity to PAIN
 - **Evidence.**
   - Remediation and evaluation timeframes key on the Potential Agency Impact N-rating (PAIN), likely exploitability and internet reachability (VDR-TFR-PVR; VER-EVA-EPA).
-  - FRD-PAI's note says the PAIN levels are defined in VER-EVA-EPA (`changelog.md:64`).
+  - FRD-PAI's note says the PAIN levels are defined in VER-EVA-EPA (`changelog.md:132`).
   - The corpus has no "critical/high/medium" scale and no mapping from CVSS or scanner severities.
 - **Consequence.** Clients try to reuse scanner severity as PAIN.
 - **How to answer meanwhile.** Inference: evaluate each finding under the VER-EVA rules before any VDR-TFR-PVR timeframe applies. Do not map CVSS scores mechanically.
@@ -596,7 +596,7 @@ Do not present these as gaps:
 
 ### S7. Incident report clocks
 - **Evidence.**
-  - The IEC flow says the "Reporting clock starts" once reportability is evaluated (`providers/20x/rules/incident-evaluation-and-communication.md:41-42`).
+  - The IEC flow says the "Reporting clock starts" once reportability is evaluated (`providers/20x/rules/incident-evaluation-and-communication.md:43-44`).
   - IEC-CSO-OIR requires updates "as new information becomes available" and gives per-PAIN timeframes (for example, Class D PAIN-5: 3 hours). It does not say whether that is the maximum interval between updates.
   - IEC-CSO-FIR requires the final report "once the incident has been resolved and recovery is complete" (Class A and B: 3 business days) without naming the start event.
 - **Consequence.** Incident runbooks cannot be built from rule text alone.
@@ -606,7 +606,7 @@ Do not present these as gaps:
 
 ### S8. Who decides that a trust center is "FedRAMP-compatible"
 - **Evidence.**
-  - Trust centers "must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible" (FRD-TRC, `definitions.md:1060`).
+  - Trust centers "must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible" (FRD-TRC, `definitions.md:1379`).
   - Existing self-managed Rev5 Class D repositories must move to a FedRAMP-compatible trust center by August 1, 2027 (`agencies/use/packages/index.md:41`).
   - The corpus has no approval, listing or attestation process for trust centers.
 - **Consequence.** Clients ask whether a vendor's trust center is "approved".
@@ -713,7 +713,7 @@ Do not present these as gaps:
 ### S18. How force words and provider-style dates bind agencies
 - **Evidence.**
   - **Force words.** FRD-MST and FRD-SHD are framed around "security documentation", FRD-MST also names the denial of certification, and agencies hold no certification. The consequence the corpus names for agencies is audit by OMB, Inspectors General and GAO (`agencies/index.md:29-32`).
-  - **Dates.** The CCM and VER agency rules carry obtain, maintain and grace dates, including "the first FedRAMP independent assessment started after 2027-01-01" (`agencies/rules/collaborative-continuous-monitoring.md:15-27`). The corpus does not say what those dates mean for an agency.
+  - **Dates.** The CCM and VER agency rules carry obtain, maintain and grace dates, including "the first FedRAMP independent assessment started after 2027-01-01" (`agencies/rules/collaborative-continuous-monitoring.md:17-29`). The corpus does not say what those dates mean for an agency.
 - **Consequence.** Agencies cannot tell when the agency-facing CCM and VER rules start to bind them.
 - **How to answer meanwhile.** Inference:
   - For agencies, read MUST as binding and SHOULD as a decision that must be documented.
@@ -766,7 +766,7 @@ Do not present these as gaps:
 
 ### S23. Schema versioning
 - **Evidence.**
-  - Release 2026.07.02.01 made "Many updates to key names in schema files" (`changelog.md:88`), and release 2026.07.01.01 renamed schema files (`changelog.md:96-97`). Yet every schema URL still ends in `2026-06-24`.
+  - Release 2026.07.02.01 made "Many updates to key names in schema files" (`changelog.md:156`), and release 2026.07.01.01 renamed schema files (`changelog.md:164-165`). Yet every schema URL still ends in `2026-06-24`.
   - Each schema carries its own `$schemaVersion`, for example 1.0.1 for the advisor schema and 0.1.4 for the Certification Package Overview. The rules cite only the URL.
   - The corpus has no schema version policy. The bundled copies were fetched on 2026-09-16 (`schemas/MANIFEST.json`), after the markdown snapshot.
 - **Consequence.** A document that validated against an earlier copy of the same URL can fail today.
@@ -774,7 +774,7 @@ Do not present these as gaps:
 
 ### S24. KEV due dates versus BOD 26-04 Table 1
 - **Evidence.**
-  - VDR-TFR-KEV (SHOULD, Classes B–D) tells providers to remediate KEVs "according to the due dates in the CISA Known Exploited Vulnerabilities Catalog ... as required by CISA Binding Operational Directive (BOD) 26-04" (`reference/vulnerability-detection-and-response.md:409`).
+  - VDR-TFR-KEV (SHOULD, Classes B–D) tells providers to remediate KEVs "according to the due dates in the CISA Known Exploited Vulnerabilities Catalog ... as required by CISA Binding Operational Directive (BOD) 26-04" (`reference/vulnerability-detection-and-response.md:508`).
   - BOD 26-04 itself (secondary, `corpus/secondary/directives/bod-26-04-prioritizing-security-updates-based-risk.md`) sets agency timelines in Table 1 (`-fig1.png`), using public exposure, KEV status, automatability and technical impact. For example, a publicly exposed KEV gets 3 days, plus forensic triage where the exploit gives total control. The directive does not describe a per-entry catalog due date.
   - NTC-0014 (secondary) says VDR-TFR-KEV "requires the remediation of KEVs according to the timelines in BOD 26-04". The rule text says SHOULD and refers to catalog due dates.
   - BOD 26-04 binds agencies. It reaches contractors only through their contracts, and it tells agencies to work through FedRAMP for FedRAMP-certified offerings.
@@ -819,20 +819,20 @@ Do not present these as gaps:
 - **How to answer meanwhile.** Use "accepted vulnerability". Mention the narrative's term only to connect the two.
 
 ### E6. FRC-CCL-DCC note says "with" where "without" is meant
-- **Evidence.** The note reads "please DO NOT downgrade Certification Class with providing advance notification to all necessary parties!" (`providers/rev5/rules/fedramp-certification.md:371`; `reference/fedramp-certification.md:561`). The rule it cites, FRC-CCL-DNP, asks for 120 days' notice.
+- **Evidence.** The note reads "please DO NOT downgrade Certification Class with providing advance notification to all necessary parties!" (`providers/rev5/rules/fedramp-certification.md:421`; `reference/fedramp-certification.md:631`). The rule it cites, FRC-CCL-DNP, asks for 120 days' notice.
 - **Consequence.** Read literally, the note says the opposite of what is meant.
 - **How to answer meanwhile.** Read the note as "without providing advance notification", and cite FRC-CCL-DNP (SHOULD, 120 days).
 
 ### E7. Listing form names do not match
 - **Evidence.**
-  - MKT-CAS-LRQ names an "Advisor Listing Request Form" and MKT-IAS-LRQ an "Assessor Listing Request Form". Both link to one form, "[For Assessors/Advisors] Marketplace Listing Form" (`reference/marketplace-listing.md:177`, `:226`).
-  - MKT-CSO-PML's text says "Providing Listing Request Form" (`reference/marketplace-listing.md:113`), while its link says "Provider" (`:109`).
+  - MKT-CAS-LRQ names an "Advisor Listing Request Form" and MKT-IAS-LRQ an "Assessor Listing Request Form". Both link to one form, "[For Assessors/Advisors] Marketplace Listing Form" (`reference/marketplace-listing.md:197`, `:254`).
+  - MKT-CSO-PML's text says "Providing Listing Request Form" (`reference/marketplace-listing.md:123`), while its link says "Provider" (`:119`).
 - **Consequence.** Clients look for forms that do not exist under those names.
 - **How to answer meanwhile.** Name the form exactly as the rule's notification link names it.
 
 ### E8. Legacy or wrong names in narrative and guidance
 - **Evidence.**
-  - "Ongoing Authorization Reports reports" (`responsibilities/agencies.md:33`) and "Ongoing Authorization Reports" (`:39`) should be Ongoing Certification Report (`definitions.md:746`).
+  - "Ongoing Authorization Reports reports" (`responsibilities/agencies.md:33`) and "Ongoing Authorization Reports" (`:39`) should be Ongoing Certification Report (`definitions.md:968`).
   - "Continuous Collaborative Monitoring" in the Rev5 control guidance, for example CA-07 at `reference/rev5-control-guidance.md:308`, should be Collaborative Continuous Monitoring (CCM).
   - `assessors/fedramp-assessments/rev5.md:31` says a sponsor-less Program assessment supports "an initial ATO". FRC-APS-ATO, the ATO rule, applies only to the Agency path.
 - **Consequence.** Legacy terms leak into client documents.
@@ -840,8 +840,8 @@ Do not present these as gaps:
 
 ### E9. Typos in rule and definition text
 - **Evidence.**
-  - "must be understand" appears in FRD-SNT (`definitions.md:993`) and `rules.md:141`. FRD-SHD has the correct "understood".
-  - FRC-CSF-RDY says "whichever of the follow dates" (`reference/fedramp-certification.md:1730`).
+  - "must be understand" appears in FRD-SNT (`definitions.md:1296`) and `rules.md:141`. FRD-SHD has the correct "understood".
+  - FRC-CSF-RDY says "whichever of the follow dates" (`reference/fedramp-certification.md:1803`).
 - **Consequence.** None beyond quotation.
 - **How to answer meanwhile.** When quoting verbatim, keep the text and add [sic].
 
