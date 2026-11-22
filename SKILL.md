@@ -11,7 +11,7 @@ say which page answers which question. A labelled secondary tier holds the few o
 points to: FedRAMP's public notices, the CISA and OMB documents it links, and the legacy Rev5 playbook.
 
 **Why this matters.** FedRAMP was rebuilt in 2026: the Consolidated Rules replaced much of the older program,
-and they keep moving — six releases between 2026-06-25 and 2026-09-13 (`corpus/2026-markdown/changelog.md`). Most FedRAMP knowledge in circulation — including a model's own
+and they keep moving — eleven releases between 2026-06-25 and 2026-11-02, with one a month planned from then on (`corpus/2026-markdown/changelog.md`). Most FedRAMP knowledge in circulation — including a model's own
 training data — describes the pre-2026 program. An answer that sounds right from memory is the most likely
 kind to be wrong. So every factual claim in a FedRAMP answer should come from the corpus and carry a
 citation someone can check.
@@ -22,7 +22,7 @@ All paths below are relative to this skill's directory (`~/.claude/skills/fedram
 
 | What | Path | Authoritative for |
 |---|---|---|
-| Narrative + generated rule pages (285) | `corpus/2026-markdown/` | explanations, context, audience guidance, how rules are presented |
+| Narrative + generated rule pages (286) | `corpus/2026-markdown/` | explanations, context, audience guidance, how rules are presented |
 | Machine-readable rules | `corpus/rules/fedramp-consolidated-rules.json` | exact rule text, force words, affected parties, class variation, effective dates, change history |
 | Page map (generated) | `references/file-index.md` | finding the right page fast |
 | All rules, verbatim (generated) | `references/rules-digest.md` | seeing every rule at once |
@@ -43,8 +43,11 @@ All paths below are relative to this skill's directory (`~/.claude/skills/fedram
 | Legacy Rev5 playbook (historical) | `corpus/legacy/content/playbook/` | the pre-2026 process the corpus still routes agency-sponsored Rev5 work to |
 
 The generated files are rebuilt from the corpus on every sync. The hand-researched guides were verified
-line by line against the 2026-09-13 rules and 2026-09-14 markdown; when a guide and the corpus disagree,
-**the corpus wins** — say so and use the corpus.
+line by line against the 2026-09-13 rules, then brought up to date and verified against rules 2026.11.02.01
+and the 2026-11-03 markdown snapshot: every `path:line` citation was checked with
+`scripts/check_citations.py`, and every passage about a rule, definition or page that had changed was
+revised. `references/guides-verified.json` records the corpus commits they match. When a guide and the
+corpus disagree, **the corpus wins** — say so and use the corpus.
 
 ## Step 1 — Make sure the corpus is current
 
@@ -186,7 +189,14 @@ Frame each answer for that party.
   `file-index.md`, `rule-families.md`, `secondary-index.md`, `rules-digest.md`, and reinstalls the
   `fedramp-specialist` agent so its rule knowledge moves too. When the secondary fetch reports a **NEW**
   notice, read it: notices are how FedRAMP announces changes between rule releases.
-- The researched guides are not regenerated. After a sync that reports changes, run
-  `python3 scripts/rules.py changed --since <last sync date>` and check whether any changed rule is quoted in
-  a guide; fix the guide if so.
+- The researched guides are not regenerated. After a sync that reports changes:
+  1. Run `python3 scripts/check_citations.py`. It reads every `path:line` citation in the guides and reports
+     the ones whose cited text moved or changed since the guides were last verified. `--fix` renumbers them
+     and lists the changed ones under "review" in `references/guides-verified.json`. Read each of those
+     against what the guide says, correct the guide, then run `--accept`.
+  2. Run `python3 scripts/rules.py changed --since <last sync date>` and check whether any changed rule is
+     quoted or summarised in a guide; fix the guide if so. The change records are incomplete (a removed rule
+     leaves none), so read the new entries in `corpus/2026-markdown/changelog.md` too.
+  3. Update the "Verified against rules …" line at the top of each guide, and the sentence above under
+     "Where everything is". The checker points out any that still name an older version.
 - `bash scripts/sync.sh --status` shows the snapshot age, versions and commits without changing anything.

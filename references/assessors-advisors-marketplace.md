@@ -1,6 +1,6 @@
 # Independent Assessors, Advisors, and the FedRAMP Marketplace
 
-_Verified against rules 2026.09.13.02 and the 2026-09-14 markdown snapshot._
+_Verified against rules 2026.11.02.01 and the 2026-11-03 markdown snapshot._
 
 Citations: `path:line` is relative to `corpus/2026-markdown/`. For a rule, the path points to the
 rule statement or its `??? abstract` anchor. Rule IDs can be checked with `scripts/rules.py rule <ID>`.
@@ -247,7 +247,7 @@ The consequence for failing to comply is "a consultation meeting, corrective act
    - The schema's field list is **not** in the corpus. Validate against the live schema URL; do not guess field names.
 2. **MKT-CAS-LRQ (Listing Requests for Advisors)**
    - Rule text: "Advisors MUST complete the Advisor Listing Request Form to request listing in the FedRAMP Marketplace." (`reference/marketplace-listing.md:258`).
-   - Notification target: "[For Assessors/Advisors] Marketplace Listing Form", `https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=52060327520795` (`:254`).
+   - Notification target: "[For Advisors] Marketplace Listing Request Form", `https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=52060327520795` (`:254`). Until 2026-10-05 this link was named "[For Assessors/Advisors] Marketplace Listing Form" and assessors used it too (`changelog.md:65-66`).
 3. **MKT-CAS-RFR (Advisor Responses to FedRAMP)**
    - Rule text: "Advisors MUST reply to all requests from @fedramp.gov or @gsa.gov email addresses sent to the contact information provided in their advisor listing within 5 business days." (`reference/marketplace-listing.md:275`). Timeframe: 5 business days (`:277`).
    - Corrective actions, verbatim (`:280-282`):
@@ -330,7 +330,7 @@ The consequence for failing to comply is "a consultation meeting, corrective act
   - FedRAMP ID;
   - service and deployment model, business category, and UEI;
   - sales and security contacts;
-  - product website and logo links;
+  - product website link, and a logo link that since 2026-10-05 "must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred";
   - service description and service list;
   - secure configuration guidance link and documentation overview;
   - Trust Center landing page;
@@ -338,6 +338,7 @@ The consequence for failing to comply is "a consultation meeting, corrective act
   - current Recognized assessor.
 
   The schema is the FedRAMP Certification Package Overview schema (rules JSON). Rev5 dates are obtain 2027-01-01 and maintain 2027-08-01.
+- **Public JSON has to work for web applications.** Since 2026-10-05, FRC-CSO-JSN says "public JSON data MUST be supplied in a manner compatible with modern web frameworks" (`reference/fedramp-certification.md:125`). It names two things, each worded with a lowercase "should": CORS that lets web applications on another domain read the data, and headers that set at least `Content-Type` to `application/json` and `X-Content-Type-Options: nosniff` (`:127-128`). A CDS-CSO-PUB note adds that FedRAMP and agency GRC tools read this JSON with web-based automation (rules JSON). FRC-CSO-JSN binds Providers; no rule says the same of an assessor's or advisor's own JSON.
 - **FedRAMP ID.** FedRAMP assigns it "after a cloud service offering is registered to be listed". Providers use a placeholder until then (CDS-CSO-FID note, `reference/certification-data-sharing.md:142`).
 - **After listing** (Classes B-D):
   - Updated service documentation and other materials must be published within 30 business days after finishing Transformative changes; the note says this covers "information listed in the marketplace" (SCN-TRF-UPD, `reference/significant-change-notification.md:574`).
@@ -346,7 +347,7 @@ The consequence for failing to comply is "a consultation meeting, corrective act
 **Assessors.**
 - MKT-IAS-OFR requires Recognition "to be listed" (`reference/marketplace-listing.md:152`).
 - MKT-IAS-WEB requires a website in "human-readable and JSON formats". It lists the same 4 items as the advisor rule, with "independent assessment service" and "independent services" wording, under the FedRAMP Assessor Information Schema `fedramp-assessor-information-schema-2026-06-24.json` (`:169-178`).
-- MKT-IAS-LRQ requires the form (same ticket_form_id as advisors) (`:197-201`).
+- MKT-IAS-LRQ requires the "Assessor Listing Request Form". Its link is "[For Assessors] Marketplace Listing Request Form", ticket_form_id=54220455254427, which has been a separate form from the advisors' one since 2026-10-05 (`:197-201`).
 - The Marketplace "Assessors" tab can be filtered, and it shows "Remediation" status (`providers/implement/assessor.md:27-29,73`).
 - An assessor listing "does NOT represent an endorsement" (`providers/implement/assessor.md:33`). This wording was corrected in 2026.09.13.02 (`changelog.md:94`).
 
@@ -375,9 +376,7 @@ The consequence for failing to comply is "a consultation meeting, corrective act
 
 **Places the corpus is inconsistent**
 - **No Advisors link on the Marketplace page.** `marketplace.md:23-45` has Products, Agencies and Assessors browse cards, even though advisors are part of the catalog (`marketplace.md:19`).
-- **Form names don't match.**
-  - The rule texts name separate "Advisor" and "Assessor" Listing Request Forms, but both link to one "[For Assessors/Advisors]" form (`reference/marketplace-listing.md:197,254`).
-  - MKT-CSO-PML's text says "Providing Listing Request Form" while its link says "Provider" (`:119,123`).
+- **Form names differ between rule text and link.** MKT-IAS-LRQ and MKT-CAS-LRQ say "Assessor Listing Request Form" and "Advisor Listing Request Form"; their links are labelled "[For Assessors] Marketplace Listing Request Form" and "[For Advisors] Marketplace Listing Request Form" (`reference/marketplace-listing.md:197,201,254,258`). Two older mismatches are gone: each rule has linked to its own form since 2026-10-05, and MKT-CSO-PML's text, which said "Providing", has said "Provider" like its link since 2026-10-31 (`:119,123`; `changelog.md:33`).
 - **Assessment deadline wording differs.** MKT-IIP-DLA says an assessment must be "scheduled" for Class B/C/D. The narrative says "beginning an assessment … of some kind" (`providers/implement/marketplace/index.md:43-44`). FRC-APP-MLF lists AGU and DCP but not DLA.
 - **Direct-use wording differs.** MKT-IIP-AGU says "used directly by agency customers". `providers/index.md:19-21` says "multiple federal agency customers" and "government-wide".
 - **Is an assessor always needed?** `providers/start/advisor.md:21` says "All cloud service providers work with an independent assessor". FRC-CLA-IVV (a MAY) and `providers/implement/index.md:52` say Class A can skip one.

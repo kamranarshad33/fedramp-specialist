@@ -1,6 +1,6 @@
 # Agency and FedRAMP Program Roles
 
-_Verified against rules 2026.09.13.02 and the 2026-09-14 markdown snapshot._
+_Verified against rules 2026.11.02.01 and the 2026-11-03 markdown snapshot._
 
 Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `scripts/rules.py rule <ID>`. "Inference:" marks reasoning that goes beyond the corpus text.
 
@@ -179,7 +179,7 @@ Inference: these still bind agencies through law and policy even without a rule 
 | `CCM-OCR-FBM` / `CCM-OCR-AFS` (MUST) | An async channel for agency questions, plus an anonymized summary of the Q&A | Per OCR |
 | `CCM-QTR-MTG` | Quarterly Review: MUST for C/D, SHOULD for B, MAY for A | Every 3 months |
 | `VER-TFR-MHR` (MUST) | Human-readable vulnerability detection and response report | At least monthly |
-| `VER-RPT-VDT` / `VER-RPT-AVI` (MUST) | Per-vulnerability details or accepted-vulnerability details, including PAIN (Potential Agency Impact N-rating, N1–N5 per `VER-EVA-EPA`) | With each report |
+| `VER-RPT-VDT` / `VER-RPT-AVI` (MUST) | Per-vulnerability details or accepted-vulnerability details, including PAIN (Potential Agency Impact N-rating, N0–N5 per `VER-EVA-EPA`; N0 was added on 2026-10-05) | With each report |
 | `VER-TFR-MAV` (MUST) | Vulnerabilities not fully fixed within 192 days of evaluation, marked as accepted | 192 days |
 | `IEC-CSO-IIR` (MUST for B/C/D; a Class A SHOULD statement exists although the rule is tagged B/C/D) | Initial Incident Report to "all affected parties", including a list of likely affected agencies. Agency channel: "Follow agency-specific incident reporting procedures"; FedRAMP channel: fedramp_security@fedramp.gov | By PAIN: PAIN 3–5 within 6 h (A/B), 1 h (C), 0.25 h (D); PAIN 1–2 within 1 business day (A/B), 24 h or 1 business day (C), 1 h (D) |
 | `IEC-CSO-DPR` (MUST) | Reportable incidents treated as PAIN 5 unless promptly estimated | Per incident |
@@ -293,7 +293,7 @@ All rules below are rendered in `responsibilities/rules.md` at the line shown. C
 Only corpus-supported moves are listed. Each item cites its source.
 
 1. **Settle the path first.**
-   - 20x has no sponsor. Program Certification is automatic and "does not require an active agency contract or sponsor" (`providers/start/path.md:31`, `providers/start/type.md:30-31`).
+   - 20x has no sponsor. Program Certification is automatic and "do[es] not require an active agency contract or sponsor" (`providers/start/path.md:31`, `providers/start/type.md:30-31`).
    - A sponsor matters only for Rev5, which "typically require[s] an active agency contract or sponsor in advance" (`providers/start/type.md:35`).
    - The provider start page says "FedRAMP itself can be your sponsor for FedRAMP 20x" (`providers/start/index.md:34`).
 2. **Test a proposed Rev5 sponsorship against the agency's own criteria.** All four must hold, and submission must be credible before June 11, 2027 (`agencies/sponsoring/index.md:42-52`). If the provider is early, the corpus steers agencies to 20x (`agencies/sponsoring/index.md:52`).
