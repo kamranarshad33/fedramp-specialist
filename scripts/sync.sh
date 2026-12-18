@@ -108,7 +108,8 @@ report() {
     fi
   fi
   local rv
-  rv=$(python3 -c "import json,sys;d=json.load(open(sys.argv[1], encoding='utf-8'))['info'];print(d['version'],d['last_updated'])" "$CORPUS/rules/fedramp-consolidated-rules.json" 2>/dev/null | tr -d '\r' || echo "?")
+  # FedRAMP's release name is meta.baseline + ".v" + version (CR26.v33) since the version became two digits.
+  rv=$(python3 -c "import json,sys;d=json.load(open(sys.argv[1], encoding='utf-8'))['info'];b=(d.get('meta') or {}).get('baseline');print((b+'.v'+d['version']) if b else d['version'],d['last_updated'])" "$CORPUS/rules/fedramp-consolidated-rules.json" 2>/dev/null | tr -d '\r' || echo "?")
   echo "  rules version: $rv"
 }
 

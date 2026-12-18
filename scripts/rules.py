@@ -11,11 +11,12 @@ can cite both.
     python3 scripts/rules.py rule MKT-FRP-SOF FRC-CSX-VVK
     python3 scripts/rules.py search "significant change" --affects Providers --force MUST
     python3 scripts/rules.py search vulnerability --track 20x --class C
+    python3 scripts/rules.py profile 20x A
     python3 scripts/rules.py family VDR
     python3 scripts/rules.py families [--markdown]
     python3 scripts/rules.py dates [--family FRC]
     python3 scripts/rules.py party Advisors
-    python3 scripts/rules.py ksi [KSI-IAM | KSI-IAM-JIT]
+    python3 scripts/rules.py ksi [KSI-IAM | KSI-IAM-JIT] [--class A]
     python3 scripts/rules.py define "significant change"
     python3 scripts/rules.py control IR-04
     python3 scripts/rules.py changed --since 2026-08-01
@@ -57,7 +58,7 @@ def load() -> dict:
 # --------------------------------------------------------------------- walking
 
 def iter_rules(d: dict):
-    """Yield (family, variant, subset, rule_id, record) for all 246-ish rules.
+    """Yield (family, variant, subset, rule_id, record) for every rule.
 
     `variant` is 'all' for rules that apply on both tracks, or '20x' / 'rev5'
     for track-specific rules. A rule id is unique across the whole file.
@@ -71,9 +72,12 @@ def iter_rules(d: dict):
 
 def subset_meta(d: dict, fam: str, variant: str, subset: str) -> dict:
     info = d["FRR"][fam]["info"]
+    common = (info.get("subsets") or {}).get(subset, {})
     if variant == "all":
-        return (info.get("subsets") or {}).get(subset, {})
-    return ((info.get(variant) or {}).get("subsets") or {}).get(subset, {})
+        return common
+    # A track bucket may have no subset declaration of its own (VDR's 20x and rev5
+    # TFR buckets); the common declaration of the same name then governs.
+    return ((info.get(variant) or {}).get("subsets") or {}).get(subset) or common
 
 
 def effective_for(d: dict, fam: str) -> dict[str, dict]:
@@ -150,21 +154,111 @@ def fmt_pain(pt: dict, compact: bool = False) -> list[str]:
     return rows
 
 
+CLASS_KEYS = ("a", "b", "c", "d")
+
+
+def release_name(d: dict) -> str:
+    """FedRAMP's name for the release. Since CR26.v33 `info.version` is a
+    two-digit string and the name is `info.meta.baseline` + ".v" + version
+    (CR26.v33); earlier files had a date-based version (2026.11.02.01) and no
+    `meta`, so the version itself is the name."""
+    i = d["info"]
+    base = (i.get("meta") or {}).get("baseline")
+    return f"{base}.v{i['version']}" if base else str(i["version"])
+
+
+def resolve(rec: dict, klass: str) -> dict:
+    """The content one class reads, for a rule or a KSI. Each field that the
+    class entry in `varies_by_class` supplies replaces the common field whole (a
+    list or object included); fields it omits inherit the common value; and
+    `applicable` only selects the class, it is not content. This is FedRAMP's
+    own reading: the rules repo's AGENTS.md (step 4) and
+    tools/src/class-content.ts (resolveClassContent)."""
+    out = {k: v for k, v in rec.items() if k != "varies_by_class"}
+    out.update((rec.get("varies_by_class") or {}).get(klass.lower()) or {})
+    out.pop("applicable", None)
+    return out
+
+
+def rule_subsets(d: dict, fam: str, variant: str, subset: str) -> list[dict]:
+    """The subset declarations that govern a rule: the common one under
+    `info.subsets` and, for a rule in a track bucket, that track's one as well
+    (tools/src/class-content.ts, getRuleSubsets)."""
+    info = d["FRR"][fam]["info"]
+    found = [(info.get("subsets") or {}).get(subset)]
+    if variant in ("20x", "rev5"):
+        found.append(((info.get(variant) or {}).get("subsets") or {}).get(subset))
+    return [s for s in found if s]
+
+
+def applicable_classes(d: dict, fam: str, variant: str, subset: str, rec: dict) -> tuple[list[str], list[str], dict]:
+    """(classes the rule applies to, classes its subsets list, the rule's own flags).
+
+    The classes the subset declarations list, then the rule's
+    `varies_by_class.<class>.applicable`: true adds that class, false removes
+    it, and no flag leaves the subset's answer (AGENTS.md step 2;
+    tools/src/class-content.ts, getApplicableClasses). Before CR26.v33 no rule
+    carried the flag."""
+    listed = sorted({c.lower() for s in rule_subsets(d, fam, variant, subset)
+                     for c in (s.get("applicability") or {}).get("classes", [])})
+    vbc = rec.get("varies_by_class") or {}
+    if vbc and not d["info"].get("meta"):
+        # Files before CR26.v33 had no `applicable` flag: a rule that varied by
+        # class applied to exactly the classes it had entries for.
+        return sorted(vbc), listed, {}
+    flags = {k: v["applicable"] for k, v in vbc.items() if isinstance(v.get("applicable"), bool)}
+    classes = (set(listed) | {k for k, f in flags.items() if f}) - {k for k, f in flags.items() if not f}
+    return sorted(classes), listed, flags
+
+
 def class_extras(v: dict) -> dict:
-    """Everything in a class variant besides statement and force. These carry
+    """Everything a class entry sets besides statement and force. These carry
     the numbers that decide outcomes (timeframes, remediation clocks, artifact
     lists), so they must never be dropped on the way to the reader."""
-    return {k: x for k, x in v.items() if k not in ("statement", "force")}
+    return {k: x for k, x in v.items() if k not in ("statement", "force", "applicable")}
 
 
-def statements(rec: dict) -> list[tuple[str, str, str]]:
-    """(class_label, force, statement). Class-varying rules return one row per class."""
-    if rec.get("varies_by_class"):
-        return [
-            (f"Class {k.upper()}", v.get("force", ""), v.get("statement", ""))
-            for k, v in rec["varies_by_class"].items()
-        ]
-    return [("", rec.get("force", ""), rec.get("statement", ""))]
+def statements(rec: dict, classes: list[str] | None = None) -> list[tuple[str, str, str, dict]]:
+    """(class_label, force, statement, class_fields) rows.
+
+    A rule without class variation gives one unlabelled row. A rule that varies
+    by class gives one row per group of `classes` whose own entries read the
+    same. Force and statement are resolved, so a class that inherits them still
+    shows them; class_fields are the fields that class sets itself. Without
+    `classes`, every class that has an entry and is not switched off is shown."""
+    vbc = rec.get("varies_by_class") or {}
+    if not vbc:
+        return [("", rec.get("force", ""), rec.get("statement", ""), {})]
+    if not classes:
+        classes = [c for c in sorted(vbc) if vbc[c].get("applicable") is not False]
+    groups: list[tuple[list[str], dict]] = []
+    index: dict[str, int] = {}
+    for c in classes:
+        own = {k: v for k, v in (vbc.get(c) or {}).items() if k != "applicable"}
+        key = json.dumps(own, sort_keys=True, ensure_ascii=False)
+        if key in index:
+            groups[index[key]][0].append(c)
+        else:
+            index[key] = len(groups)
+            groups.append(([c], own))
+    rows = []
+    for cs, own in groups:
+        r = resolve(rec, cs[0])
+        label = ("Class " if len(cs) == 1 else "Classes ") + ", ".join(c.upper() for c in cs)
+        rows.append((label, r.get("force", ""), r.get("statement", ""), own))
+    return rows
+
+
+def ksi_forces(ind: dict) -> str:
+    """A KSI's force by class, grouped ('A MAY · B, C, D MUST'). CR26.v33 gave 43
+    of the 46 KSIs a force per class; the other three carry one force for all."""
+    vbc = ind.get("varies_by_class") or {}
+    if not vbc:
+        return ind.get("force", "")
+    groups: dict[str, list[str]] = {}
+    for c in sorted(vbc):
+        groups.setdefault(resolve(ind, c).get("force", ""), []).append(c.upper())
+    return " · ".join(f"{', '.join(cs)} {f}" for f, cs in groups.items())
 
 
 # ------------------------------------------------------------------ markdown
@@ -241,15 +335,19 @@ def print_rule(d: dict, fam: str, variant: str, subset: str, rid: str, rec: dict
     if app:
         print(f"  applies to: types={app.get('types')} paths={app.get('paths')} "
               f"classes={app.get('classes')} affects={app.get('affects')}")
+    classes, listed, flags = applicable_classes(d, fam, variant, subset, rec)
+    if flags:
+        print(f"  classes: {', '.join(c.upper() for c in classes) or 'none'} (the subset lists "
+              f"{''.join(c.upper() for c in listed) or 'none'}; this rule sets "
+              + ", ".join(f"Class {k.upper()} applicable={str(v).lower()}" for k, v in sorted(flags.items())) + ")")
     print(f"  affects: {', '.join(rec.get('affects', []))}")
-    variants = rec.get("varies_by_class") or {}
-    for label, force, stmt in statements(rec):
+    for label, force, stmt, own in statements(rec, classes):
         head = f"  [{force}]" + (f" {label}:" if label else "")
         print(head)
         print(wrap(stmt))
         if not label:
             continue
-        extras = class_extras(variants.get(label.split()[-1].lower(), {}))
+        extras = class_extras(own)
         if "timeframe_num" in extras:
             tn = extras.pop('timeframe_num')
             print(f"      timeframe: {tn} {unit(extras.pop('timeframe_type', ''), tn)}".rstrip())
@@ -346,20 +444,22 @@ def effective_applicability(d: dict, fam: str, variant: str, subset: str) -> dic
 
 
 def class_applies(d, fam, variant, subset, rec, klass: str) -> tuple[bool, str]:
-    """Does this rule speak to `klass`? Returns (applies, note).
+    """Does this rule apply to `klass`? Returns (applies, note).
 
-    A rule that varies by class is decisive: it applies to exactly the classes it
-    has statements for, even where its subset metadata disagrees (22 rules sit in
-    B–D subsets yet carry Class A statements — see references/known-gaps.md).
-    Otherwise the subset's class list decides; an empty list means unscoped."""
+    FedRAMP's reading since CR26.v33 (applicable_classes): the classes the
+    subset lists, changed by the rule's own `applicable` flags. The note says
+    when the rule itself added a class its subset does not list. A rule whose
+    subsets list no class at all (the assessor, advisor and FedRAMP subsets) is
+    not scoped by class: it matches every class, with a note saying so."""
     k = klass.lower()
-    variants = rec.get("varies_by_class") or {}
-    listed = [c.lower() for c in effective_applicability(d, fam, variant, subset).get("classes", [])]
-    if variants:
-        ok = k in variants
-        note = (f"subset lists {''.join(c.upper() for c in listed)}" if ok and listed and k not in listed else "")
-        return ok, note
-    return (not listed or k in listed), ""
+    classes, listed, flags = applicable_classes(d, fam, variant, subset, rec)
+    if not listed and not flags and not (rec.get("varies_by_class") and not d["info"].get("meta")):
+        return True, "subset lists no class"
+    if k not in classes:
+        return False, ""
+    if listed and k not in listed:
+        return True, f"Class {k.upper()} by this rule; subset lists {''.join(c.upper() for c in listed)}"
+    return True, ""
 
 
 def track_applies(d, fam, variant, subset, track: str) -> bool:
@@ -380,27 +480,62 @@ def cmd_search(d, a):
             continue
         if a.affects and a.affects.lower() not in [x.lower() for x in rec.get("affects", [])]:
             continue
-        rows = statements(rec)
-        if a.force and not any(f == a.force.upper() for _, f, _ in rows):
-            continue
         cnote = ""
         if a.klass:
             ok, cnote = class_applies(d, fam, var, sub, rec, a.klass)
             if not ok:
                 continue
+        rows = statements(rec, applicable_classes(d, fam, var, sub, rec)[0])
+        # With --class, the force that counts is the one that class reads.
+        forces_here = ({resolve(rec, a.klass).get("force", "")} if a.klass
+                       else {f for _, f, _, _ in rows})
+        if a.force and a.force.upper() not in forces_here:
+            continue
         if not matches(rec, rid, rx):
             continue
         n += 1
         if a.brief:
-            forces = "/".join(sorted({f for _, f, _ in rows}))
-            if a.klass and rec.get("varies_by_class"):
-                v = rec["varies_by_class"][a.klass.lower()]
-                forces = v.get("force", forces)
+            forces = "/".join(sorted(forces_here))
             flag = f"  [!] {cnote}" if cnote else ""
             print(f"{rid:<16} [{forces}] {rec.get('name')}  ({fam}, {var}){flag}")
         else:
             print_rule(d, fam, var, sub, rid, rec, full=False)
     print(f"-- {n} rule(s)")
+
+
+PROFILE_FORCE_ORDER = ["MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY", "unspecified"]
+
+
+def profile_rules(d: dict, ctype: str, klass: str) -> list[tuple[str, str, str]]:
+    """(rule_id, name, force) for one provider profile, FedRAMP's own selection
+    (rules repo tools/src/reports/profile.ts, `bun report profile <type> <class>`):
+    rules that affect Providers, sit in the shared or that type's bucket, whose
+    subset declarations list the type, and that apply to the class once the
+    rule's own `applicable` flags are read. Paths are not filtered."""
+    t = {"20x": "20x", "rev5": "Rev5"}[ctype.lower()]
+    k = klass.lower()
+    out = []
+    for fam, var, sub, rid, rec in iter_rules(d):
+        if "Providers" not in rec.get("affects", []) or var not in ("all", t.lower()):
+            continue
+        types = {x for s in rule_subsets(d, fam, var, sub) for x in (s.get("applicability") or {}).get("types", [])}
+        if t not in types or k not in applicable_classes(d, fam, var, sub, rec)[0]:
+            continue
+        out.append((rid, rec.get("name", ""), resolve(rec, k).get("force") or "unspecified"))
+    return out
+
+
+def cmd_profile(d, a):
+    rows = profile_rules(d, a.type, a.klass)
+    t = {"20x": "20x", "rev5": "Rev5"}[a.type.lower()]
+    print(f"{release_name(d)}: {t} Class {a.klass.upper()} provider profile, {len(rows)} rules")
+    forces = PROFILE_FORCE_ORDER + sorted({f for *_, f in rows} - set(PROFILE_FORCE_ORDER))
+    for f in forces:
+        group = [(rid, name) for rid, name, g in rows if g == f]
+        if group:
+            print(f"\n{f} ({len(group)}):")
+            for rid, name in group:
+                print(f"  {rid:<16} {name}")
 
 
 def cmd_family(d, a):
@@ -420,7 +555,8 @@ def cmd_family(d, a):
     for fam2, var, sub, rid, rec in iter_rules(d):
         if fam2 != fam:
             continue
-        forces = "/".join(sorted({f for _, f, _ in statements(rec)}))
+        classes = applicable_classes(d, fam, var, sub, rec)[0]
+        forces = "/".join(sorted({f for _, f, _, _ in statements(rec, classes)}))
         print(f"  {rid:<16} {var:<5} [{forces:<11}] {rec.get('name')}  -> {', '.join(rec.get('affects', []))}")
 
 
@@ -442,8 +578,8 @@ def cmd_families(d, a):
     if a.markdown:
         print("# FedRAMP rule families (FRR) — generated")
         print()
-        print(f"_Generated by `scripts/rules.py families --markdown` from rules version "
-              f"{d['info']['version']} ({d['info']['last_updated']}). Do not hand-edit; "
+        print(f"_Generated by `scripts/rules.py families --markdown` from rules "
+              f"{release_name(d)} ({d['info']['last_updated']}). Do not hand-edit; "
               f"`scripts/sync.sh` rebuilds it._")
         print()
         print("| Code | Family | Rules | Affects | Effective | Full page |")
@@ -462,9 +598,10 @@ def cmd_families(d, a):
               "A defined term inside a rule must be read with its definition. `rules.py define <term>`.")
         ks = sum(len(t['indicators']) for t in d['KSI'].values())
         print(f"- **KSI — Key Security Indicators** ({len(d['KSI'])} themes, {ks} indicators; 20x). "
-              "`rules.py ksi`.")
-        print(f"- **CTL — Rev5 control guidance** ({sum(len(v) for v in d['CTL'].values())} controls across "
-              f"{len(d['CTL'])} families). `rules.py control <ID>`.")
+              "`rules.py ksi`; force by class: `rules.py ksi --class A`.")
+        print(f"- **CTL — Rev5 controls** ({sum(len(v) for v in d['CTL'].values())} controls across "
+              f"{len(d['CTL'])} families: force by class for Classes B-D, the yearly assessment flag, and "
+              f"FedRAMP guidance or parameters where given). `rules.py control <ID>`.")
     else:
         for r in rows:
             print(f"{r[0]:<4} {r[1]:<48} {r[2]:>3} rules  affects: {r[3]}")
@@ -491,7 +628,8 @@ def cmd_party(d, a):
     for fam, items in by.items():
         print(f"\n{fam} — {d['FRR'][fam]['info']['name']}")
         for rid, var, sub, rec in items:
-            forces = "/".join(sorted({f for _, f, _ in statements(rec)}))
+            classes = applicable_classes(d, fam, var, sub, rec)[0]
+            forces = "/".join(sorted({f for _, f, _, _ in statements(rec, classes)}))
             if a.full:
                 # Full record: a statement ending "the following information:" is
                 # meaningless without its `following_information` list.
@@ -503,27 +641,40 @@ def cmd_party(d, a):
 
 def cmd_ksi(d, a):
     want = (a.id or "").upper()
+    k = (getattr(a, "klass", None) or "").lower()
+    tally: dict[str, int] = {}
     for tid, t in d["KSI"].items():
         if want and not (want == t["id"] or want.startswith(t["id"] + "-")):
             continue
         print(f"{t['id']} — {t['name']}  (status: {t.get('status')})")
-        if not want:
-            for iid, ind in t["indicators"].items():
-                print(f"  {iid:<14} {ind.get('name')}")
-            continue
         for iid, ind in t["indicators"].items():
-            if want != t["id"] and iid != want:
+            if want and want != t["id"] and iid != want:
+                continue
+            # With --class, the force that class reads; otherwise force by class.
+            force = resolve(ind, k).get("force", "") if k else ksi_forces(ind)
+            if k:
+                tally[force] = tally.get(force, 0) + 1
+            if not want:
+                print(f"  {iid:<14} [{force}] {ind.get('name')}")
                 continue
             print(f"  {iid} — {ind.get('name')}")
-            if ind.get("statement"):
-                print(wrap(ind["statement"], "      "))
-            for k, v in ind.items():
-                if k in ("name", "statement", "updated"):
+            print(f"      force: {force}" + (f" (Class {k.upper()})" if k else ""))
+            stmt = resolve(ind, k).get("statement") if k else ind.get("statement")
+            if stmt:
+                print(wrap(stmt, "      "))
+            for c, e in sorted((ind.get("varies_by_class") or {}).items()):
+                other = {x: y for x, y in e.items() if x not in ("force", "applicable")}
+                if other and not k:
+                    print(f"      Class {c.upper()} sets: {json.dumps(other, ensure_ascii=False)}")
+            for f, v in ind.items():
+                if f in ("name", "statement", "updated", "varies_by_class", "force"):
                     continue
-                print(f"      {k}: {json.dumps(v, ensure_ascii=False)}")
+                print(f"      {f}: {json.dumps(v, ensure_ascii=False)}")
             locs = md_locations(iid, 3)
             if locs:
                 print(f"      rendered at: {', '.join(locs)}")
+    if k and tally:
+        print(f"-- Class {k.upper()}: " + ", ".join(f"{n} {f or '(no force)'}" for f, n in sorted(tally.items())))
 
 
 def print_def(fid: str, rec: dict):
@@ -565,11 +716,23 @@ def cmd_control(d, a):
             if cu == want or (not m.group(3) and cu.startswith(want + "-")):
                 print(cid)
                 for k, v in rec.items():
-                    if isinstance(v, list):
+                    if k == "varies_by_class" and isinstance(v, dict):
+                        # MUST for a class = the control is in that class's
+                        # baseline list in FRC-CSF-BSL (checked for CR26.v33).
+                        print(wrap("force by class (MUST = in the FRC-CSF-BSL baseline): "
+                                   + " · ".join(f"{c.upper()} {e.get('force')}" for c, e in sorted(v.items()))))
+                        own = {c: {x: y for x, y in e.items() if x != "force"} for c, e in v.items()}
+                        if any(own.values()):
+                            print(wrap("class-specific: " + json.dumps({c: e for c, e in own.items() if e}, ensure_ascii=False)))
+                    elif k == "assess_yearly_by_class" and isinstance(v, dict):
+                        print(wrap("assessed every year (IVV-CSF-AIA list) by class: "
+                                   + " · ".join(f"{c.upper()} {'yes' if f else 'no'}" for c, f in sorted(v.items()))))
+                    elif isinstance(v, list):
+                        print(wrap(f"{k}:"))
                         for line in v:
-                            print(wrap(str(line)))
+                            print(wrap(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False), "        "))
                     else:
-                        print(wrap(f"{k}: {v}"))
+                        print(wrap(f"{k}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}"))
                 n += 1
     # Controls are also cited from KSIs, lower-case with dots (ac-2.2).
     # KSIs cite controls lower-case, unpadded, dotted: ac-2, ac-2.1
@@ -580,8 +743,9 @@ def cmd_control(d, a):
     if ksis:
         print(f"cited by KSIs: {', '.join(ksis)}")
     if not n and not ksis:
-        print(f"No FedRAMP-specific guidance for {a.id} in CTL (that dataset only carries controls "
-              f"FedRAMP adds guidance to). Check reference/controls/ and providers/rev5/controls/.")
+        print(f"{a.id} has no entry in CTL. Since CR26.v33 CTL lists every control in the Rev5 Class B-D "
+              f"baselines (FRC-CSF-BSL); earlier releases listed only the controls FedRAMP added guidance to. "
+              f"Check reference/controls/ and providers/rev5/controls/.")
 
 
 def cmd_changed(d, a):
@@ -606,17 +770,24 @@ def cmd_changed(d, a):
 
 def cmd_info(d, a):
     i = d["info"]
-    print(f"{i['title']} — version {i['version']}, last updated {i['last_updated']}")
+    print(f"{i['title']} — {release_name(d)} (info.version {i['version']}), last updated {i['last_updated']}")
     print(f"rules: {sum(1 for _ in iter_rules(d))}  definitions: {len(d['FRD']['data']['all'])}  "
           f"KSI indicators: {sum(len(t['indicators']) for t in d['KSI'].values())}  "
-          f"control guidance: {sum(len(v) for v in d['CTL'].values())}")
+          f"CTL controls: {sum(len(v) for v in d['CTL'].values())}")
+    profiles = (i.get("meta") or {}).get("profiles") or {}
+    if profiles:
+        print("provider profiles: " + "; ".join(f"{t} Classes {', '.join(c.upper() for c in cs)}"
+                                                for t, cs in profiles.items()))
     src = MD / "_sources.json"
     if src.exists():
         s = json.loads(src.read_text(encoding="utf-8"))
         print(f"markdown built {s.get('generated_at')} from rules@{s['rules']['sha'][:8]}, site@{s['site']['sha'][:8]}")
-    print("default artifacts expected for every rule:")
-    for x in i.get("default_artifacts", {}).get("FRR", []):
-        print(wrap("- " + x))
+    # CR26.v33 removed the shared default artifact list; rules carry their own.
+    arts = (i.get("default_artifacts") or {}).get("FRR", [])
+    if arts:
+        print("default artifacts expected for every rule:")
+        for x in arts:
+            print(wrap("- " + x))
 
 
 def main():
@@ -628,11 +799,14 @@ def main():
     s.add_argument("--family"); s.add_argument("--affects"); s.add_argument("--force")
     s.add_argument("--track", choices=["20x", "rev5", "all"]); s.add_argument("--class", dest="klass")
     s.add_argument("--brief", action="store_true"); s.set_defaults(fn=cmd_search)
+    s = sp.add_parser("profile"); s.add_argument("type", choices=["20x", "rev5", "Rev5"])
+    s.add_argument("klass", metavar="class", choices=list("ABCDabcd")); s.set_defaults(fn=cmd_profile)
     s = sp.add_parser("family"); s.add_argument("code"); s.set_defaults(fn=cmd_family)
     s = sp.add_parser("families"); s.add_argument("--markdown", action="store_true"); s.set_defaults(fn=cmd_families)
     s = sp.add_parser("dates"); s.add_argument("--family"); s.set_defaults(fn=cmd_dates)
     s = sp.add_parser("party"); s.add_argument("name"); s.add_argument("--full", action="store_true"); s.set_defaults(fn=cmd_party)
-    s = sp.add_parser("ksi"); s.add_argument("id", nargs="?"); s.set_defaults(fn=cmd_ksi)
+    s = sp.add_parser("ksi"); s.add_argument("id", nargs="?"); s.add_argument("--class", dest="klass")
+    s.set_defaults(fn=cmd_ksi)
     s = sp.add_parser("define"); s.add_argument("term"); s.add_argument("--anywhere", action="store_true"); s.set_defaults(fn=cmd_define)
     s = sp.add_parser("control"); s.add_argument("id"); s.set_defaults(fn=cmd_control)
     s = sp.add_parser("changed"); s.add_argument("--since", required=True); s.set_defaults(fn=cmd_changed)

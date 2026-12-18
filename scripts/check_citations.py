@@ -104,7 +104,9 @@ LOG_ENTRY = re.compile(r"- \*\*\d{4}-\d\d-\d\d:\*\*")
 QUOTED = re.compile(r'"([^"\n|`]{12,})"')
 # "quoted words" (RULE-ID, `path:70`): a quotation the guide pins to the citations in the brackets.
 CLAIM = re.compile(r'"([^"\n|`]{12,})"[.,;:]?\s*\(([^()\n]*)\)')
-VERIFIED = re.compile(r"(?:[Vv]erified|[Cc]hecked)(?:\s+on\s+[\d-]+)?\s+against\s+rules\s+(\d{4}\.\d\d\.\d\d\.\d\d)")
+# Rules releases were named by date (2026.11.02.01) until FedRAMP switched to CR26.v33.
+VERIFIED = re.compile(r"(?:[Vv]erified|[Cc]hecked)(?:\s+on\s+[\d-]+)?\s+against\s+rules\s+"
+                      r"(\d{4}\.\d\d\.\d\d\.\d\d|CR\d+\.v\d+)")
 
 
 # ------------------------------------------------------------------- sources
@@ -410,8 +412,14 @@ def save_stamp(stamp: dict) -> None:
 
 
 def rules_version() -> str:
+    """The release name: `info.meta.baseline` + ".v" + `info.version` (CR26.v33) since
+    FedRAMP made the version a two-digit string; before that the date-based version."""
     f = ROOT / "corpus" / "rules" / "fedramp-consolidated-rules.json"
-    return json.loads(f.read_text(encoding="utf-8"))["info"]["version"] if f.exists() else "?"
+    if not f.exists():
+        return "?"
+    info = json.loads(f.read_text(encoding="utf-8"))["info"]
+    base = (info.get("meta") or {}).get("baseline")
+    return f"{base}.v{info['version']}" if base else info["version"]
 
 
 def spec_for(parts) -> str:
