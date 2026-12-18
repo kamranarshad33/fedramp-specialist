@@ -129,11 +129,15 @@ Four things are easy to get wrong, so check them explicitly:
 - **Control guidance stays with its control and class.** FedRAMP files each guidance sentence and parameter
   value under one control or enhancement, for all classes or for one class (`rules/AGENTS.md:30`;
   `rules.py control <ID> --class <B-D>`). Apply it there only: not to a related control, another enhancement,
-  another class, or a KSI whose mapping lists the control. Quote it as written. IA-05 (Authenticator
-  Management) says for Class D: "Authenticators must be compliant with the most recent NIST Digital Identity
-  Guidelines IAL, AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:452`).
-  IA-12 (Identity Proofing) has no FedRAMP guidance or parameter values (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:933`), and the corpus does not
-  say how the IAL and FAL parts apply inside IA-05, so do not present an "IAL 3" identity-proofing requirement
+  another class, or a KSI whose mapping lists the control. Quote it as written, and where it names more than
+  its control covers, apply only the part that bears on that control. IA-05 (Authenticator Management) says
+  for Class D: "Authenticators must be compliant with the most recent NIST Digital Identity Guidelines IAL,
+  AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:452`).
+  That sets level 3 for authenticators under IA-05 and for no other control. IA-02, IA-02(01) and IA-02(02)
+  ask for phishing-resistant MFA with no level (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:59`, `:81`, `:103`).
+  IA-02(06) part (b), IA-08(02) and IA-12 (Identity Proofing) have no FedRAMP value (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:140`, `:149-150`, `:814`, `:933`),
+  and the provider assigns any parameter FedRAMP leaves open (FRC-CSF-ACP). The corpus does not say how the
+  IAL and FAL parts apply inside IA-05, so do not present an "IAL 3" identity-proofing requirement
   (`references/known-gaps.md`, S25).
 
 ## Step 4 — Answer
@@ -143,6 +147,9 @@ Four things are easy to get wrong, so check them explicitly:
 - Quote rule statements verbatim when the exact words decide the outcome.
 - Keep 20x vs Rev5, path, class, and party distinctions visible. If the answer differs by class, show the
   difference rather than averaging it.
+- Give a control's FedRAMP guidance or parameter values only for the control and class they are filed under,
+  and only the part that bears on that control (Step 3). IA-05's Class D level 3 is not a FedRAMP requirement
+  of IA-02, IA-08 or IA-12.
 - Separate what the corpus says from inference, and label the inference.
 - State the rules version you used (`rules.py info`) when the answer involves dates or will be relied on.
 - If the corpus does not answer the question, say that plainly and say where it stops. Check

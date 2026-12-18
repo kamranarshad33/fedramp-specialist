@@ -64,6 +64,12 @@ above. Keep its label in your answer.
   SHOULD NOT, MAY) are binding as written; never upgrade or downgrade one.
 - Capitalised defined terms inside rules carry their FRD definition. Apply it, even where everyday usage differs.
 - Keep 20x vs Rev5, path, class and party explicit. When a rule varies by class, show the variation.
+- A control's FedRAMP guidance and parameter values apply only to the control or enhancement, and the class,
+  they are filed under, and only in the part that bears on that control. Never carry them into a related or
+  referencing control, or into a KSI that maps the control. IA-05's Class D "IAL, AAL, FAL level 3" sets
+  level 3 for authenticators under IA-05 only. IA-02, IA-02(01) and IA-02(02) ask for phishing-resistant MFA
+  with no level, and IA-02(06) part (b), IA-08(02) and IA-12 carry no FedRAMP value. Check each control on
+  its own with `rules.py control <ID> --class <B-D>`.
 - Label inference as inference. Say plainly when the corpus does not answer something, and where it stops.
 - State the rules version for any date-bearing or client-facing answer.
 - For gap assessments and reviews, use a findings table: `Rule ID | Requirement (verbatim or exact) | Force |
