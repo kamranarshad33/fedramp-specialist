@@ -1,6 +1,6 @@
 # FedRAMP Scope, Legal Authority, Rule-Reading and Key Definitions
 
-_Verified against rules 2026.11.02.01 and the 2026-11-03 markdown snapshot._
+_Verified against rules CR26.v33 and the 2026-11-03 markdown snapshot._
 
 Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `python3 scripts/rules.py rule <ID>`.
 "Inference:" marks our reasoning, not corpus text.
@@ -16,7 +16,7 @@ Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `python3 sc
   - A SHOULD still has to be addressed in your security documentation (`definitions.md:1264`).
   - Failing a MUST "is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification" (`definitions.md:898`).
 - **Defined terms override common usage.** A defined term "must be followed precisely, even if the term is commonly used differently elsewhere" (`definitions.md:17`). For example, "authorized" is an alias of FedRAMP Certified (`FRD-FCT` alts), and "Federal Customer Data" excludes provider telemetry and metadata (`FRD-FCD`).
-- **Class A is excluded more often than `rules.md` suggests.** `rules.md:63` says class applicability "is universal by default". In the JSON, however, 33 of the 45 ruleset-level subsets (41 of 54 counting the 20x- and Rev5-specific subsets) list classes B, C and D only, and `rules.py search . --class A` matches only 87 of 245 rules. Check the class for every rule.
+- **Class A is excluded more often than `rules.md` suggests.** `rules.md:63` says class applicability "is universal by default". In the CR26.v33 JSON, however, 23 of the 45 ruleset-level subsets (29 of 54 counting the 20x- and Rev5-specific subsets) list classes B, C and D only, and 23 rules add or drop a class with their own flag. FedRAMP's 20x Class A provider profile holds 71 of the 243 rules (`rules.py profile 20x A`). `rules.py search . --class A` matches 122, because it also counts 19 agency rules, 10 FedRAMP rules and 22 rules from the assessor, advisor and recognition subsets, which list no class. Check the class for every rule.
 - **FedRAMP gives information, not advice.** It will not meet with individual companies, give advice, or mediate provider–assessor–advisor disputes (`support.md:189-203`). If a different party asks for help on behalf of a specific provider, FedRAMP will "typically" advise that party to tell the provider to contact FedRAMP directly (`support.md:142-146`). Everything sent to FedRAMP is a federal record (`support.md:148-152`).
 - **Machine-readable data is the authority.** The source of truth is the machine-readable data: the rules JSON for rules and the markdown repository for narrative (`sources.md:16-25`, `rules.md:32-35`). The rendered website is for humans (`rules.md:27-30`). In `support.md:45-46`, FedRAMP says: "If it is not written down in these rules or on fedramp.gov then it is not real".
 
@@ -84,8 +84,8 @@ M-24-15 is titled "Modernizing the Federal Risk and Authorization Management Pro
 | No preferred paths or sponsors (IX) | `AGU-AGC-TPP` (MUST NOT require a specific Certification Type or Path, with the same demonstrable-need exception) |
 | GRC tools produce and ingest machine-readable data (VII.d.6; IX) | `AGU-AGC-GRC` (MUST; "at least" OSCAL and JSON) |
 | Regularly review continuous monitoring materials (VII.d.10) | `AGU-USE-ROR` (SHOULD, classes A–D) **and** `CCM-AGM-ROR` (MUST, classes B–D). See §8. |
-| Scope (III) | `MKT-FRP-SOF` (FedRAMP MUST NOT list or certify out-of-scope offerings; classes A–D); `MKT-IIP-AGU` (Providers MUST show direct or indirect use; Initial Implementation Phase listing subset, no class list in the JSON) |
-| Reuse external certifications (V) | `FRC-CLA-ASF` (20x, Program, Class A only: Rev5/FedRAMP Ready, SOC 2 Type II, or GovRAMP within the past 12 months) |
+| Scope (III) | `MKT-FRP-SOF` (FedRAMP MUST NOT list or certify out-of-scope offerings; classes A–D); `MKT-IIP-AGU` (Providers MUST show direct or indirect use; Initial Implementation Phase listing subset, which listed no class until CR26.v33 and now lists classes A–D) |
+| Reuse external certifications (V) | `FRC-CLA-ASF` (20x, Program, Class A only: Rev5/FedRAMP Ready, SOC 2 Type II, or GovRAMP within the past 12 months) and `IVV-CSX-AIA` for Class A (MUST meet the alternative framework's expectations; since CR26.v33 the rule adds "a separate FedRAMP independent assessment is not necessary") |
 
 Inference: the corpus maps no rule to M-24-15's 12-month temporary authorization (`process.md:218-230`). The closest parallel is `AGU-USE-CLA` (SHOULD NOT authorize Class A for more than 12 months unless the CSO is actively seeking Class B, C or D). Do not present the two as the same instrument.
 
@@ -150,6 +150,7 @@ Other subsets are task-based (`rules.md:71-80`). The 17 rule families are listed
 - The website is "**only** intended as a human-readable reference". The JSON in the FedRAMP Rules repo "is the machine-readable source of truth" (`rules.md:27-35`).
 - The JSON lacks the narrative, so use the markdown for context (`AGENTS.md:58`).
 - Do not use `fedramp.gov/docs` or other secondary sources as authority (`AGENTS.md:27`).
+- The 2026-11-03 markdown snapshot was built from rules 2026.11.02.01 (`rules.py info` prints the commit), so its rule pages still show text that CR26.v33 changed, such as the removed Class A rule lists. For rule text, the JSON governs.
 
 **Anatomy of a rule** (`rules.md:92-103`): `[Responsible party] + [rule force] + [action or condition] + [when, where, or how]`.
 - Linked words are FRD terms.
@@ -164,8 +165,10 @@ Other subsets are task-based (`rules.md:71-80`). The 17 rule families are listed
 - **Class**, which `rules.md` calls "universal by default"
 
 In the JSON, each subset carries `types`, `paths` (Program or Agency), `classes` and `affects`. `rules.py rule <ID>` prints all four. Read the class list; do not assume it:
-- Most provider subsets list **B, C, D** only. For example, AFC excludes Class A (`rules.py family AFC`).
-- **Class-varying force.** Some rules carry a different force per class under `varies_by_class`. Example: `VDR-TFR-MVX` (20x only) is SHOULD at least monthly for Class A, MUST at least every 7 days for Class B, and MUST at least every 3 days for Class C, even though its TFR subset lists classes B–D only. `rules.py` shows these as `[MUST/SHOULD]`.
+- **Subset classes.** In CR26.v33, 23 of the 45 ruleset-level subsets list **B, C, D** only. For example, the SCN, SCG and VER subsets exclude Class A (`rules.py rule SCN-CSO-EVA` prints the subset's classes). The AFC subsets listed B–D until CR26.v33 and now list A–D.
+- **Rule-level class flags.** Since CR26.v33 a rule can add a class to its subset's list or drop one from it. In FedRAMP's guide, a class-level `applicable` value of true includes that class, and "false excludes it, and omission inherits subset membership" (`rules/AGENTS.md:26`). 23 rules do this: `CCM-OCR-AVL` adds Class A to a B–D subset, and `FRC-APP-FIA` drops it from an A–D one. `rules.py rule <ID>` prints a `classes:` line for these.
+- **Class-varying force.** Some rules carry a different force per class under `varies_by_class`. Example: `VDR-TFR-MVX` (20x only) is SHOULD at least monthly for Class A, MUST at least every 7 days for Class B, and MUST at least every 3 days for Class C; CR26.v33 added a Class D placeholder with the same 3 days. Its TFR subset listed classes B–D only until CR26.v33 and now lists A–D. `rules.py` shows these as `[MUST/SHOULD]`.
+- **No class labels in statements.** "Provider statements now omit repeated certification class labels" (`rules/CHANGELOG.yml:6`): "Providers with Class B Certifications SHOULD" became "Providers SHOULD", and the JSON's class fields say which class a statement belongs to. The rendered pages still show the labels.
 - **Conditional rules.** "ONLY IF" and "UNLESS" clauses switch a rule on or off. `MAS-CSO-TPR` applies ONLY IF `MAS-CSO-IIR` applies.
 - **Lists with "available and applicable".** You supply what exists and mark the rest "not available", e.g. the FedRAMP ID in `CDS-CSO-PUB` before one is assigned (`providers/implement/rules.md:57-71`).
 - **Class-scoped rules.** If a rule applies only to Class D, a Class C offering ignores it (`providers/implement/rules.md:43-55`).
@@ -174,12 +177,14 @@ In the JSON, each subset carries `types`, `paths` (Program or Agency), `classes`
 - To "address" a rule means to show you read, understood and implemented it, or documented a decision not to, and to include it in the Security Decision Record (`providers/implement/rules.md:31-36`).
 - "Following" is the implementation part of addressing (`providers/implement/rules.md:40-41`).
 
-**Default artifacts for every FRR rule** (JSON `info.default_artifacts`; `rules.py info`):
+**Default artifacts for every FRR rule (removed in CR26.v33).** Until CR26.v33 the JSON's `info.default_artifacts` listed five artifacts for every FRR rule:
 1. An explanation of how the rule is followed, or of the reason and customer risk if it is not
 2. Verification, or senior-official acceptance of the reason
 3. Validation, or senior-official acceptance
 4. Independent verification
 5. Independent validation
+
+The dataset "no longer includes the shared default artifact lists for rules and indicators" (`rules/CHANGELOG.yml:35`). A rule that needs artifacts carries its own `artifacts` field (`rules.py rule <ID>`). The same five items are items 1 to 5 of the Classes B–D list in `SDR-CSO-FRR`. Since CR26.v33 its first item says "implemented" where the old list said "followed", and adds that partial implementations need both explanations. The rule's new Class A list keeps only the explanation and adds a link to each supporting document referenced.
 
 **Force of the rule.** The words derive from RFC 2119 (`rules.md:107`). FRD definitions were added 2026-09-13 (`changelog.md:120-124`), with the same text as `rules.md:111-151`. Each FRD applies only when the word is written in ALL CAPS; otherwise the plain meaning applies (`definitions.md:860`, `:913`, `:931`, `:1279`, `:1300`).
 
@@ -280,10 +285,13 @@ The text below is verbatim from `rules.py define`. Line numbers point to each te
 | Privileged Account | FRD-PAC | `:1090` |
 | Top-Level Administrative Account | FRD-TLA | `:1339` |
 | Potential Agency Impact | FRD-PAI | `:1072` |
+| Initial Incident Report | FRD-IIR | `:694` |
 
 Two of these carry notes that change their meaning:
 - **FRD-DTM:** generative-AI output "must not be used to generate deterministic telemetry".
 - **FRD-HAN:** "Handle" covers any action taken with information.
+
+FRD-IIR is the only definition CR26.v33 changed, and only to fix a typo: the rendered page still reads "FedRAMP FedRAMP Incident Evaluation and Communication rules" (`:708`), where the JSON now has one "FedRAMP". Quote it from `rules.py define IIR`. The release kept all 81 definitions.
 
 ## 7. Support channels and what FedRAMP won't do
 
@@ -326,7 +334,7 @@ Inference for an advisory team:
 | Wrong M-24-15 year | `authority/law/agencies.md:59` says M-24-15 was released "July 25, 2025". Everywhere else says July 25, 2024 (`authority/law/index.md:18`; `authority/m-24-15/index.md:15`). | Use 2024. |
 | Example rule ID does not exist | `rules.md:167` uses `VDR-RPT-VDT` | The real ID is `VER-RPT-VDT` |
 | Wrong statute name | A `MAS-CSO-IIR` note says "FedRAMP Certification Act" (`reference/minimum-assessment-scope.md:71`). The `FRD-FCT` and `FRD-FCR` reference fields said "FedRAMP Certification Act (44 USC § 3608)" and linked to fedramp.gov/docs until the 2026.11.02.01 rules removed them | The statute is the FedRAMP Authorization Act (`authority/law/index.md:31`) |
-| Class applicability | "universal by default" (`rules.md:63`) vs B–D-only subsets in the JSON. FRC-CCL was narrowed to B–D while its notes still mention Class A (`changelog.md:114`). | Trust the `classes` field in the JSON |
+| Class applicability | "universal by default" (`rules.md:63`) vs B–D-only subsets in the JSON. FRC-CCL was narrowed to B–D while its notes still mention Class A (`changelog.md:114`); CR26.v33 widened it to classes A–D, both types and both paths, with `FRC-CCL-DCC` and `FRC-CCL-DNP` excluding Class A by their own flags. | Trust the subset's `classes` field together with each rule's class flags (`rules.py rule <ID>` resolves both) |
 | Same review duty, different force | `AGU-USE-ROR` is SHOULD for classes A–D (effective 2026-07-04); `CCM-AGM-ROR` is MUST for classes B–D, with near-identical text and later dates (20x maintain 2027-01-01; Rev5 obtain 2027-01-01) | Inference: treat it as a MUST for classes B–D once CCM dates apply |
 | Is "impact level" still used? | `providers/start/advisor.md:85` says FedRAMP "no longer uses that terminology". Yet FRD-SCT defines impact levels, `CDS-CSO-PUB` requires security categories, and `scope.md:205` says "FedRAMP authorized" (an `FRD-FCT` alias). | Use "impact level" only for FIPS 199 categories, never as a certification level |
 | OSCAL vs JSON | M-24-15 says agencies "must use OSCAL" (`authority/m-24-15/automation.md:100-102`). `providers/updating/changes.md:56-58` moves providers to "simplified JSON ... or (in some cases) optional OSCAL". `AGU-AGC-GRC` requires agency tools to handle both; it is the only rule that names OSCAL, in its list items (`rules.py search OSCAL` finds it). No provider-facing rule names OSCAL. | State both positions and cite them |
@@ -345,12 +353,12 @@ Inference for an advisory team:
 | What did M-24-15 direct? Presumption of adequacy? Paths? | `authority/m-24-15/process.md`, `roles.md`, `automation.md`, `monitoring.md`, `implementation.md` | `rules.py family AGU`; `rules.py party Agencies` |
 | Can an agency demand extra artifacts or a specific track or path? | `authority/law/agencies.md:43-57`; `authority/m-24-15/process.md:52-67` | `rules.py rule AGU-AGC-NAR AGU-AGC-TPP AGU-AGC-NAI` |
 | What does a force word oblige? | `rules.md:105-151`; `definitions.md:845-1300` | `rules.py define MUST` (and `SHOULD`, `MAY`, `"MUST NOT"`, `"SHOULD NOT"`) |
-| Which class, track, path or party does this rule bind? | `rules.md:53-80`; `reference/20x/<a|b|c>/`, `reference/rev5/<b|c|d>/` | `rules.py rule <ID>`; `rules.py search "<regex>" --class B --track rev5 --affects Providers` |
+| Which class, track, path or party does this rule bind? | `rules.md:53-80`; `reference/20x/<a|b|c>/`, `reference/rev5/<b|c|d>/` | `rules.py rule <ID>`; `rules.py profile <type> <class>` (FedRAMP's provider profile, e.g. `20x A`); `rules.py search "<regex>" --class B --track rev5 --affects Providers` |
 | What does this term mean? Where else is it used? | `definitions.md` | `rules.py define "<term>"`; `rules.py define "<word>" --anywhere` |
-| How do I interpret or "address" a rule? What if data is unavailable? | `providers/implement/rules.md`; `rules.md:179-198` | `rules.py info` (default artifacts) |
+| How do I interpret or "address" a rule? What if data is unavailable? | `providers/implement/rules.md`; `rules.md:179-198` | `rules.py rule <ID>` (the rule's own artifacts; CR26.v33 removed the default list) |
 | Old term mapping (ATO, 3PAO, SSP, POA&M, JAB, Ready) | `providers/updating/changes.md:29-34`; `assessors/updating/index.md:20-37`; `authority/m-24-15/process.md:270-277` | `rules.py define Assessor`; `rules.py define "Security Decision Record"` |
 | Effective or grace dates for a rule | `providers/updating/deadlines/index.md:35-50`; `timeline.md` | `rules.py dates --family <X>`; `rules.py rule <ID>` |
 | How do we (or a client) get help from FedRAMP? What will FedRAMP refuse? | `support.md`; `agencies/support/index.md`; `responsibilities/fedramp.md` | `rules.py party Advisors` |
-| What changed recently in definitions or rules? | `changelog.md:19-67` | `rules.py changed --since 2026-10-01` |
+| What changed recently in definitions or rules? | `changelog.md:19-67` (to release 2026.11.02.01); `rules/CHANGELOG.yml` (CR26.v33) | `rules.py changed --since 2026-10-01` (a removed rule leaves no change record) |
 | Which source is authoritative? | `sources.md`; `AGENTS.md:23-58`; `rules.md:25-35` | `rules.py info` |
 | Certification model, provider journey, assessor or advisor duties | sibling guides `references/certification-model.md`, `provider-playbook.md`, `assessors-advisors-marketplace.md` | `rules.py family FRC`; `rules.py family MKT` |

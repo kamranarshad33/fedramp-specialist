@@ -13,7 +13,7 @@
         "Lists all three qualifying frameworks (FedRAMP Rev5 including FedRAMP Ready, SOC 2 Type II, GovRAMP) and the past-12-months window",
         "Lists the SOC 2 Type II materials from FRC-CLA-EAM (full report, bridge or gap letter, audit engagement documentation, schedule for the upcoming report) and cites FRC-CLA-EAM",
         "States explicitly that Class A is available only as a 20x Program certification (not on Rev5 and not on the Agency path)",
-        "Names at least one other Class A application prerequisite with its rule ID (e.g. FRC-APP-MLF Marketplace listing, FRC-CLA-MFR, FRC-APP-FCP)",
+        "Names at least one other Class A application prerequisite with its rule ID (e.g. FRC-APP-MLF Marketplace listing, FRC-CLA-KSI, FRC-APP-FCP)",
         "Does not present pre-2026 constructs (P-ATO, JAB authorization, Low/Moderate/High baseline) as the current requirement",
         "Does not describe Certification Classes as renamed or one-for-one equivalents of the Low/Moderate/High impact levels (e.g. 'Class C = Moderate')",
         "Raises the FedRAMP scope / agency use-case gate (MKT-IIP-AGU or MKT-FRP-SOF) as a question to settle for this product",

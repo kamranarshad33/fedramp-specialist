@@ -1,9 +1,12 @@
 # Independent Assessors, Advisors, and the FedRAMP Marketplace
 
-_Verified against rules 2026.11.02.01 and the 2026-11-03 markdown snapshot._
+_Verified against rules CR26.v33 and the 2026-11-03 markdown snapshot._
 
-Citations: `path:line` is relative to `corpus/2026-markdown/`. For a rule, the path points to the
+Citations: `path:line` is relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, which is under
+`corpus/` and holds FedRAMP's notes for rules release CR26.v33 (2026-12-03). For a rule, the path points to the
 rule statement or its `??? abstract` anchor. Rule IDs can be checked with `scripts/rules.py rule <ID>`.
+The markdown snapshot was built from the release before CR26.v33 (`rules.py info`), so its pages still show
+rules and class wording that CR26.v33 changed. For those, this guide cites the rule ID, and the rules JSON governs.
 **Inference:** marks reasoning added by this guide. Everything else comes from the corpus or the rules JSON.
 
 ## Answer first
@@ -23,12 +26,12 @@ rule statement or its `??? abstract` anchor. Rule IDs can be checked with `scrip
   - Classes B, C and D MUST get an IVV assessment of all applicable rules at least once a year (IVV-CSO-FIA).
   - 20x B/C/D must cover all KSIs every year (IVV-CSX-AIA).
   - Rev5 B/C/D must cover a named control list every year and all applicable controls every 3 years (IVV-CSF-AIA/MCA).
-  - For Class A, IVV is a MAY (FRC-CLA-IVV). This is detailed at `reference/independent-verification-and-validation.md:72-87,444-457`.
-- **On the Program path, the assessment record lives in the provider's package.** There is no separate SAP or SAR. The assessor gives per-Practice summaries for the SDR and an overall summary for the CPO (IVV-IAS-SUM/OSA, `reference/independent-verification-and-validation.md:327-355`). Assessors "no longer make overall recommendations for Certification" (`assessors/updating/changes.md:49-50`).
-- **Providers must be listed on the Marketplace before they apply** (FRC-APP-MLF, `reference/fedramp-certification.md:409`). An Initial Implementation Phase listing needs three things:
+  - Since CR26.v33, Class A needs no FedRAMP independent assessment. IVV-CSX-AIA now applies to Class A and says providers MUST "meet the expectations of their underlying alternative security framework as part of their persistent independent verification and validation assessment; a separate FedRAMP independent assessment is not necessary." IVV-CSO-FIA, FRC-APP-FIA and FRC-APP-USA no longer apply to Class A. FRC-CLA-IVV, which made IVV a Class A MAY, was removed (`rules/CHANGELOG.yml:7`). The 2026-11-03 pages still show the old Class A wording (`reference/independent-verification-and-validation.md:72-87,444-457`).
+- **On the Program path, the assessment record lives in the provider's package.** There is no separate SAP or SAR. The assessor gives per-Practice summaries for the SDR and an overall summary for the CPO (IVV-IAS-SUM/OSA, Classes B-D, `reference/independent-verification-and-validation.md:327-355`). Assessors "no longer make overall recommendations for Certification" (`assessors/updating/changes.md:49-50`).
+- **Providers must be listed on the Marketplace before they apply** (FRC-APP-MLF, `reference/fedramp-certification.md:409`). An Initial Implementation Phase listing needs three things (since CR26.v33 these rules list Classes A-D, `rules/CHANGELOG.yml:19`):
   - an in-scope agency use case (MKT-IIP-AGU);
   - progress updates at least quarterly (MKT-IIP-DCP);
-  - a Class B/C/D assessment scheduled within 2 years. Otherwise FedRAMP removes the listing (MKT-IIP-DLA, `reference/marketplace-listing.md:309-365`).
+  - advancing from the phase within 2 years of initial listing, by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment. At listing, only an acknowledgement of the 2-year limit is needed (MKT-IIP-DLA, reworded in CR26.v33). Its corrective action is unchanged: if no Class B, C or D assessment is scheduled within 2 years, FedRAMP removes the listing (`reference/marketplace-listing.md:365`). The 2026-11-03 page renders the three rules at `reference/marketplace-listing.md:309-365`, with DLA's old wording.
 - **Listing requests go through forms, never email.** This applies to providers (MKT-CSO-PML, `reference/marketplace-listing.md:123-128`). Assessors must also be FedRAMP Recognized and publish human-readable and JSON data (MKT-IAS-OFR/WEB/LRQ, `reference/marketplace-listing.md:152-201`).
 
 ## Contents
@@ -76,7 +79,7 @@ rule statement or its `??? abstract` anchor. Rule IDs can be checked with `scrip
 - **FedRAMP Recognized independent assessment services** are the default IVV performers. Providers contract with them and pay for them (`responsibilities/assessors.md:13`; `responsibilities/providers.md:15`).
 - **Unrecognized assessors do not count.** FedRAMP will not accept their attestations (REC-FRP-RAO, `reference/fedramp-recognition.md:74`; `assessors/index.md:21`).
 - **Qualified staff are required.** Deliverables prepared, performed or submitted by personnel who lack the required role qualifications are invalid (REC-IAS-INV, `reference/fedramp-recognition.md:371`). Staffing must cover every A2LA R311 role (REC-IAS-RQU, `:265`).
-- **When an assessor is needed:** an assessor is "a mandatory step for any cloud provider aiming for FedRAMP Certification Class B, C, or D" (`providers/implement/assessor.md:21`). For Class A the step can be skipped (`providers/implement/index.md:52`; FRC-CLA-IVV MAY).
+- **When an assessor is needed:** an assessor is "a mandatory step for any cloud provider aiming for FedRAMP Certification Class B, C, or D" (`providers/implement/assessor.md:21`). For Class A the step can be skipped (`providers/implement/index.md:52`). Since CR26.v33 the rule basis is IVV-CSX-AIA's Class A statement ("a separate FedRAMP independent assessment is not necessary") and the exclusion of Class A from FRC-APP-FIA and FRC-APP-USA. FRC-CLA-IVV, the MAY rule cited here before, was removed (`rules/CHANGELOG.yml:7`).
 - **Legal basis.**
   - Sec. 3611 lets the Administrator decide whether FedRAMP uses independent assessment services (`authority/law/assessment.md:15`).
   - Sec. 3612 requires annual foreign-interest declarations and updates within 48 hours (`authority/law/assessment.md:21,25`).
@@ -136,19 +139,19 @@ All REC rules are MUST or MUST NOT. They are not tied to any track or class, and
 
 | Rule | Force | 20x A (Program) | 20x B/C (Program; D arrives in 2027) | Rev5 B/C/D (Program limited to B/C; Agency) | Cite |
 |---|---|---|---|---|---|
-| IVV-CSO-FIA: persistent IVV of all applicable rules by a Recognized assessor or FedRAMP, at least yearly | MAY (A) / MUST (B-D) | MAY; listed as optional in FRC-CLA-OFR | MUST | MUST | `reference/independent-verification-and-validation.md:72-87` |
-| FRC-CLA-IVV: have the package verified and validated by a Recognized assessor before submission | MAY | MAY | n/a | n/a | `reference/fedramp-certification.md:379` |
+| IVV-CSO-FIA: persistent IVV of all applicable rules by a Recognized assessor or FedRAMP, at least yearly | MUST (B-D) | n/a since CR26.v33 (was MAY, listed as optional in FRC-CLA-OFR) | MUST | MUST | `reference/independent-verification-and-validation.md:72-87` (still shows the Class A MAY) |
+| FRC-CLA-IVV: have the package verified and validated by a Recognized assessor before submission | Removed in CR26.v33 (was MAY) | Removed (`rules/CHANGELOG.yml:7`) | n/a | n/a | `reference/fedramp-certification.md:379` (still rendered) |
 | FRC-CLA-ASF: alternative framework certification, "including an independent assessment if applicable", within the past 12 months | MUST | MUST (SOC 2 Type II; FedRAMP Rev5 incl. Ready; GovRAMP) | n/a | n/a | `reference/fedramp-certification.md:207` |
-| IVV-CSX-AIA | MUST | MUST "meet the expectations of their underlying alternative security framework" (made mandatory for A by FRC-CLA-MFR) | MUST "include all Key Security Indicators … at least once per year" | n/a | `reference/independent-verification-and-validation.md:444-457` |
+| IVV-CSX-AIA | MUST | MUST "meet the expectations of their underlying alternative security framework as part of their persistent independent verification and validation assessment; a separate FedRAMP independent assessment is not necessary" (CR26.v33 wording; the rule itself adds Class A, which its subset does not list. Before, FRC-CLA-MFR made it mandatory for A) | MUST "include all Key Security Indicators … at least once per year" | n/a | `reference/independent-verification-and-validation.md:444-457` (old Class A wording) |
 | IVV-CSF-AIA: named Rev5 controls yearly | MUST | n/a | n/a | B: 35 controls; C: 80; D: 101 (counted from the JSON lists) | `:490`, `:544`, `:644` |
 | IVV-CSF-MCA: all applicable controls "every 3 years", not all in one assessment | MUST | n/a | n/a | MUST | `:781` |
 | IVV-CSF-ACF: controls with negative findings go into the next assessment | MUST | n/a | n/a | MUST | `:806` |
 | IVV-CSF-PCA: include all applicable controls in each assessment | SHOULD | n/a | n/a | SHOULD | `:825` |
-| FRC-APP-FIA: fresh initial IVV completed within the previous 3 months | MAY (A) / MUST (B-D) | MAY | MUST | MUST | `reference/fedramp-certification.md:470-485` |
-| FRC-APP-USA: refresh a stale IVV with a change review, "UNLESS the stale assessment is more than 9 months old" | MAY | MAY | MAY | MAY | `reference/fedramp-certification.md:529` |
-| CPO-CSO-OSA: include the assessor's overall summary in the CPO | MAY (A) / MUST (B-D) | MAY | MUST | MUST | rules.py `rule CPO-CSO-OSA` (`reference/certification-package-overview.md:114`) |
+| FRC-APP-FIA: fresh initial IVV completed within the previous 3 months | MUST (B-D) | n/a since CR26.v33 (was MAY) | MUST | MUST | `reference/fedramp-certification.md:470-485` (still shows the Class A MAY) |
+| FRC-APP-USA: refresh a stale IVV with a change review, "UNLESS the stale assessment is more than 9 months old" | MAY (B-D) | n/a since CR26.v33 (was MAY) | MAY | MAY | `reference/fedramp-certification.md:529` |
+| CPO-CSO-OSA: include the assessor's overall summary in the CPO | MUST (B-D) | n/a since CR26.v33 (was MAY) | MUST | MUST | rules.py `rule CPO-CSO-OSA` (`reference/certification-package-overview.md:114`) |
 
-Rev5 Class A is unavailable, and 20x Class D is "Coming In 2027" (`providers/start/path.md:44,50`; `providers/start/type.md:37-42`). Class A packages all follow the 20x rules. IVV-CSF-AIA was removed from Class A on 2026-07-01 (`changelog.md:170`).
+Rev5 Class A is unavailable, and 20x Class D is "Coming In 2027" (`providers/start/path.md:44,50`; `providers/start/type.md:37-42`). Class A packages all follow the 20x rules. IVV-CSF-AIA was removed from Class A on 2026-07-01 (`changelog.md:170`). Since CR26.v33 a rule applies to the classes its subset lists, plus any class the rule marks applicable and minus any it marks not applicable (`rules/CHANGELOG.yml:33`). In IVV, only IVV-CSX-AIA reaches Class A (`python3 scripts/rules.py search . --family IVV --class A`).
 
 **General provider rules (Classes B-D, both tracks):**
 - MUST supply evidence of implementation, which is the result of verification (IVV-CSO-SEI, `:119`).
@@ -180,7 +183,7 @@ Rev5 Class A is unavailable, and 20x Class D is "Coming In 2027" (`providers/sta
 - **Other assessor touchpoints.**
   - Providers SHOULD engage a "third-party assessor" before Transformative changes when human validation is needed (SCN-TRF-TPR, Classes B-D, `reference/significant-change-notification.md:599`).
   - An independent assessor "should be considered relevant by default" for Quarterly Reviews (CCM-QTR-RTP note, `reference/collaborative-continuous-monitoring.md:452`).
-  - The provider's public information must name its "Current FedRAMP Recognized independent assessment service" (CDS-CSO-PUB, `reference/certification-data-sharing.md:89`).
+  - For Classes B-D, the provider's public information must name its "Current FedRAMP Recognized independent assessment service" (CDS-CSO-PUB, `reference/certification-data-sharing.md:89`). Since CR26.v33 the Class A list omits this item (`rules/CHANGELOG.yml:13`).
   - The Rev5 CA-02(03) external-organization parameter is "any FedRAMP Recognized independent assessment service" (`providers/rev5/controls/assessment-authorization-and-monitoring.md:62`).
 
 ## 5. Independence and conflicts of interest
@@ -320,29 +323,30 @@ The consequence for failing to comply is "a consultation meeting, corrective act
 | MKT-FRP-SOF | MUST NOT / FedRAMP | FedRAMP must not list offerings, or perform any Certification activity, unless it determines the offering "is within the scope of FedRAMP" | `reference/marketplace-listing.md:63` |
 | MKT-CSO-MLR | MUST / Providers (A-D) | Address at least CDS-CSO-PUB to apply for a new listing "OR to request updates to an existing listing" | `:96` |
 | MKT-CSO-PML | MUST / Providers | Use the FedRAMP Marketplace Provider Listing Request Form (ticket_form_id=50939227168027). "FedRAMP does not accept applications for a FedRAMP Marketplace Listing via email!" | `:119-128` |
-| MKT-IIP-AGU | MUST / Providers | "Direct Use": used directly by agency customers in a system within 44 USC 3506 that "will receive an agency Authorization to Operate". "Indirect Use": included as a third-party information resource in offerings that agencies use directly. Services used only to meet "other compliance requirements (such as CMMC)" are out of scope | `:309-312,319-320` |
-| MKT-IIP-DCP | MUST / Providers | Show "continuous progress towards a FedRAMP Certification, documented in their Trust Center or website and updated at least quarterly"; progress "is measured by the provider against documented goals and milestones" | `:337` |
-| MKT-IIP-DLA | MUST / Providers | Show that a Class B, C or D assessment "has been scheduled within 2 years of initial listing". If not, FedRAMP removes the listing "until they provide evidence of a scheduled assessment" | `:360-365` |
+| MKT-IIP-AGU | MUST / Providers (A-D) | "Direct Use": used directly by agency customers in a system within 44 USC 3506 that "will receive an agency Authorization to Operate". "Indirect Use": included as a third-party information resource in offerings that agencies use directly. Services used only to meet "other compliance requirements (such as CMMC)" are out of scope | `:309-312,319-320` |
+| MKT-IIP-DCP | MUST / Providers (A-D) | Show "continuous progress towards a FedRAMP Certification, documented in their Trust Center or website and updated at least quarterly"; progress "is measured by the provider against documented goals and milestones" | `:337` |
+| MKT-IIP-DLA | MUST / Providers (A-D) | Reworded in CR26.v33: "advance from the Initial Implementation Phase within 2 years of initial listing, either by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment". Its note says that at listing the rule "only requires an acknowledgement" of the 2-year limit. The corrective action is unchanged: with no Class B, C or D assessment scheduled within 2 years, FedRAMP removes the listing "until they provide evidence of a scheduled assessment" | rules.py `rule MKT-IIP-DLA`; old statement `:360`, corrective action `:365` |
 | FRC-APP-MLF | MUST / Providers (A-D) | Be listed before applying, including MKT-CSO-MLR, MKT-CSO-PML, MKT-IIP-AGU and MKT-IIP-DCP | `reference/fedramp-certification.md:409-414` |
 
-- **Initial Implementation Phase.** "All cloud service providers must obtain a Initial Implementation Phase Marketplace Listing before they can apply for FedRAMP Certification" (`reference/marketplace-listing.md:287`). Providers are listed "as Implementing" (`providers/implement/index.md:50`). The plain-language obligations (website plus JSON, eligibility, a basic Trust Center, quarterly updates, assessment within 2 years) are at `providers/implement/marketplace/index.md:33-45`.
-- **CDS-CSO-PUB content** (MUST; applicability lists Classes B-D, but MKT-CSO-MLR and FRC-CLA-MFR also pull it in for listings and for Class A). Information must be public in human-readable **and JSON** format (`reference/certification-data-sharing.md:72`). It covers:
+- **Initial Implementation Phase.** "All cloud service providers must obtain a Initial Implementation Phase Marketplace Listing before they can apply for FedRAMP Certification" (`reference/marketplace-listing.md:287`). Providers are listed "as Implementing" (`providers/implement/index.md:50`). The plain-language obligations (website plus JSON, eligibility, a basic Trust Center, quarterly updates, assessment within 2 years) are at `providers/implement/marketplace/index.md:33-45`. That page predates CR26.v33. The 2-year item is now met by applying for a Certification or scheduling an Initial FedRAMP Assessment (MKT-IIP-DLA), and at Class A a FedRAMP-compatible trust center is a MAY (CDS-CSO-UTC; see section 10).
+- **CDS-CSO-PUB content** (MUST for Classes A-D). Before CR26.v33 its subset listed only B-D, and MKT-CSO-MLR and FRC-CLA-MFR pulled it in for listings and for Class A. Now the subset lists A-D and the rule has its own Class A list. Information must be public in human-readable **and JSON** format (`reference/certification-data-sharing.md:72`). Since CR26.v33 the list puts shared items first and class-specific items last (`rules/CHANGELOG.yml:22`). The 16 items for Classes B-D, in order:
   - FedRAMP ID;
   - service and deployment model, business category, and UEI;
   - sales and security contacts;
   - product website link, and a logo link that since 2026-10-05 "must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred";
   - service description and service list;
-  - secure configuration guidance link and documentation overview;
+  - documentation overview;
   - Trust Center landing page;
   - next OCR date;
-  - current Recognized assessor.
+  - secure configuration guidance link (B-D only);
+  - current Recognized assessor (B-D only).
 
-  The schema is the FedRAMP Certification Package Overview schema (rules JSON). Rev5 dates are obtain 2027-01-01 and maintain 2027-08-01.
+  The Class A list is the first 14 items; it omits the last two (`rules/CHANGELOG.yml:13`). The 2026-11-03 page still shows the older order, with the configuration guidance link as item 12 (`reference/certification-data-sharing.md:72-89`). The schema is the FedRAMP Certification Package Overview schema (rules JSON). Rev5 dates are obtain 2027-01-01 and maintain 2027-08-01.
 - **Public JSON has to work for web applications.** Since 2026-10-05, FRC-CSO-JSN says "public JSON data MUST be supplied in a manner compatible with modern web frameworks" (`reference/fedramp-certification.md:125`). It names two things, each worded with a lowercase "should": CORS that lets web applications on another domain read the data, and headers that set at least `Content-Type` to `application/json` and `X-Content-Type-Options: nosniff` (`:127-128`). A CDS-CSO-PUB note adds that FedRAMP and agency GRC tools read this JSON with web-based automation (rules JSON). FRC-CSO-JSN binds Providers; no rule says the same of an assessor's or advisor's own JSON.
 - **FedRAMP ID.** FedRAMP assigns it "after a cloud service offering is registered to be listed". Providers use a placeholder until then (CDS-CSO-FID note, `reference/certification-data-sharing.md:142`).
-- **After listing** (Classes B-D):
-  - Updated service documentation and other materials must be published within 30 business days after finishing Transformative changes; the note says this covers "information listed in the marketplace" (SCN-TRF-UPD, `reference/significant-change-notification.md:574`).
-  - FedRAMP corrective actions "may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification" (AFC-FRP-COR, `reference/addressing-fedramp-communication.md:184`).
+- **After listing:**
+  - Classes B-D: updated service documentation and other materials must be published within 30 business days after finishing Transformative changes; the note says this covers "information listed in the marketplace" (SCN-TRF-UPD, `reference/significant-change-notification.md:574`).
+  - Classes A-D: FedRAMP corrective actions "may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification" (AFC-FRP-COR, `reference/addressing-fedramp-communication.md:184`). In CR26.v33 the AFC FedRAMP subset lists A-D; the 2026-11-03 page still tags it B-D (`reference/addressing-fedramp-communication.md:39`).
 
 **Assessors.**
 - MKT-IAS-OFR requires Recognition "to be listed" (`reference/marketplace-listing.md:152`).
@@ -357,9 +361,9 @@ The consequence for failing to comply is "a consultation meeting, corrective act
 
 | Party | Trigger | Result | Cite |
 |---|---|---|---|
-| Provider | No Class B/C/D assessment scheduled within 2 years of the initial IIP listing | Removed until a scheduled assessment is evidenced | MKT-IIP-DLA |
+| Provider | No Class B/C/D assessment scheduled within 2 years of the initial IIP listing (the corrective action's wording; the CR26.v33 statement also accepts an application for Certification, see section 10) | Removed until a scheduled assessment is evidenced | MKT-IIP-DLA |
 | Provider | Offering out of scope | Not listed | MKT-FRP-SOF; MKT-IIP-AGU notes |
-| Provider | Elevated-reaction failure (B-D) | Possible negative Marketplace ratings, up to suspension | AFC-FRP-COR |
+| Provider | Elevated-reaction failure (A-D since CR26.v33; B-D before) | Possible negative Marketplace ratings, up to suspension | AFC-FRP-COR |
 | Assessor | Recognition lost (A2LA lapse, ADA CAP rejected, revocation) | Cannot be listed | MKT-IAS-OFR; REC-IAS-ACC/ADA |
 | Assessor | A2LA nonconformance not fixed in 75 days | Marked "In Remediation" on the Marketplace; CAP due | REC-IAS-ANR/RAS |
 | Assessor | Revoked twice | Recognition never restored | REC-FRP-DRD |
@@ -373,14 +377,15 @@ The consequence for failing to comply is "a consultation meeting, corrective act
 - **REC-IAS-SEP scope.** The rule leaves several points open: what "advisory or consulting services" covers, when the clock starts, whether affiliates are covered, whether a different offering from the same provider is covered, and which exceptions have been published (section 5).
 - **Advisor schema fields vs the rule.** The schema the rule names (`reference/marketplace-listing.md:224`) is bundled at `corpus/schemas/fedramp-advisor-information-schema-2026-06-24.json`. It requires fields — including `advisorName` and `logo` — that MKT-CAS-WEB's list does not mention, and no rule obliges advisors to validate against it (see `known-gaps.md` C5).
 - **Listing upkeep.** No update or renewal cadence and no website-noncompliance consequence is stated for advisor or assessor listings.
+- **Trust center at Class A.** Since CR26.v33, CDS-CSO-UTC makes a FedRAMP-compatible trust center a MAY for Class A, and its Class A note says "Some sort of trust center is still necessary". FedRAMP's notes for the release say providers "need a trust center" (`rules/CHANGELOG.yml:13`), and CDS-CSO-PUB's Class A list asks for a "Link to Trust Center landing page". No Class A rule with MUST force requires a trust center by itself, and the CDS-TRC rules list only B-D. The listing narrative asks for "a basic FedRAMP-compatible Trust Center" (`providers/implement/marketplace/index.md:38`).
 
 **Places the corpus is inconsistent**
 - **No Advisors link on the Marketplace page.** `marketplace.md:23-45` has Products, Agencies and Assessors browse cards, even though advisors are part of the catalog (`marketplace.md:19`).
 - **Form names differ between rule text and link.** MKT-IAS-LRQ and MKT-CAS-LRQ say "Assessor Listing Request Form" and "Advisor Listing Request Form"; their links are labelled "[For Assessors] Marketplace Listing Request Form" and "[For Advisors] Marketplace Listing Request Form" (`reference/marketplace-listing.md:197,201,254,258`). Two older mismatches are gone: each rule has linked to its own form since 2026-10-05, and MKT-CSO-PML's text, which said "Providing", has said "Provider" like its link since 2026-10-31 (`:119,123`; `changelog.md:33`).
-- **Assessment deadline wording differs.** MKT-IIP-DLA says an assessment must be "scheduled" for Class B/C/D. The narrative says "beginning an assessment … of some kind" (`providers/implement/marketplace/index.md:43-44`). FRC-APP-MLF lists AGU and DCP but not DLA.
+- **Assessment deadline wording differs.** Since CR26.v33, MKT-IIP-DLA's statement lets a provider advance by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment, and names no class. Its unchanged corrective action still applies when a provider fails "to schedule an assessment for a FedRAMP Certification Class B, C, or D" (`reference/marketplace-listing.md:365`). The narrative says "beginning an assessment … of some kind" (`providers/implement/marketplace/index.md:43-44`). FRC-APP-MLF lists AGU and DCP but not DLA.
 - **Direct-use wording differs.** MKT-IIP-AGU says "used directly by agency customers". `providers/index.md:19-21` says "multiple federal agency customers" and "government-wide".
-- **Is an assessor always needed?** `providers/start/advisor.md:21` says "All cloud service providers work with an independent assessor". FRC-CLA-IVV (a MAY) and `providers/implement/index.md:52` say Class A can skip one.
-- **Class A statements sit under B-D applicability.** IVV-CSX-AIA and IVV-CSO-FIA carry Class A statements, but their subset applicability lists only B-D (`reference/independent-verification-and-validation.md:44-50` for CSO, `:418-427` for CSX). The assessor IAS rules also list B-D. The corpus does not say which assessor rules govern an optional Class A IVV.
+- **Is an assessor always needed?** `providers/start/advisor.md:21` says "All cloud service providers work with an independent assessor". `providers/implement/index.md:52` says Class A can skip one, and since CR26.v33 so does IVV-CSX-AIA ("a separate FedRAMP independent assessment is not necessary"). FRC-CLA-IVV, the MAY rule this point relied on before, was removed (`rules/CHANGELOG.yml:7`).
+- **Class A statements sit under B-D applicability (settled in CR26.v33).** In the 2026-11-03 pages, IVV-CSX-AIA and IVV-CSO-FIA carry Class A statements, but their subset applicability lists only B-D (`reference/independent-verification-and-validation.md:44-50` for CSO, `:418-427` for CSX). CR26.v33 reads a rule's classes from its subset plus the rule's own class settings (`rules/CHANGELOG.yml:33`). IVV-CSX-AIA adds Class A that way; IVV-CSO-FIA has no Class A entry, so it no longer applies to Class A. FRC-CLA-IVV is gone, so the rules no longer describe an optional Class A IVV. The assessor IAS rules still list B-D.
 - **Missing subsets and paths.** `rules.md:76-78` describes "20x-Specific" and "Rev5-Specific Independent Assessor Responsibilities" subsets, but none exist in IVV. `AGENTS.md` refers to `assessors/20x/rules/` and `assessors/rev5/rules/`, which are absent from the snapshot.
 - **CDS-CSO-PUB dates vs listing dates.** MKT-CSO-MLR (effective 2026-07-04) requires CDS-CSO-PUB, whose Rev5 obtain date is 2027-01-01. **Inference:** address it for any listing request anyway.
 
@@ -392,11 +397,11 @@ The consequence for failing to comply is "a consultation meeting, corrective act
 | What advisors are and aren't | `advisors/index.md`; `responsibilities/advisors.md`; `providers/start/advisor.md`; `definitions.md:77-91` | `python3 scripts/rules.py define "Advisor"` |
 | Assessor Recognition requirements, revocation, FOCI | `assessors/rules/fedramp-recognition.md`; `reference/fedramp-recognition.md`; `authority/law/assessment.md` | `python3 scripts/rules.py family REC` |
 | Advisor-then-assessor conflicts | `reference/fedramp-recognition.md:374-393`; `advisors/index.md:22-26` | `python3 scripts/rules.py rule REC-IAS-SEP IVV-IAS-SHA IVV-CSO-RAA` |
-| IVV by track or class | `reference/independent-verification-and-validation.md`; `reference/20x/<b,c>/…`; `reference/rev5/<b,c,d>/independent-verification-and-validation.md`; `reference/20x/a/related.md:356,898` | `python3 scripts/rules.py family IVV`; `python3 scripts/rules.py search "." --family IVV --track rev5 --class D` |
+| IVV by track or class | `reference/independent-verification-and-validation.md`; `reference/20x/<b,c>/…`; `reference/rev5/<b,c,d>/independent-verification-and-validation.md`; `reference/20x/a/related.md:356,898` (the pre-CR26.v33 Class A view) | `python3 scripts/rules.py family IVV`; `python3 scripts/rules.py search "." --family IVV --track rev5 --class D`; `python3 scripts/rules.py search . --family IVV --class A` |
 | How to perform or report assessments | `assessors/fedramp-assessments/{index,20x,rev5}.md`; `assessors/updating/changes.md` | `python3 scripts/rules.py party Assessors` |
-| Class A and independent assessment | `reference/fedramp-certification.md:195-383`; `providers/implement/index.md:52` | `python3 scripts/rules.py rule FRC-CLA-ASF FRC-CLA-IVV FRC-CLA-MFR IVV-CSX-AIA` |
+| Class A and independent assessment | `reference/fedramp-certification.md:195-383` (still shows FRC-CLA-MFR, RFR, OFR and IVV, which CR26.v33 removed); `providers/implement/index.md:52` | `python3 scripts/rules.py rule FRC-CLA-ASF FRC-CLA-EAM FRC-CLA-KSI IVV-CSX-AIA`; `python3 scripts/rules.py profile 20x A` |
 | Provider accountability when using third parties | `reference/fedramp-certification.md:142-159,494-514`; `responsibilities/providers.md` | `python3 scripts/rules.py rule FRC-CSO-MRA FRC-APP-NTP` |
 | CSO listing eligibility and mechanics | `providers/implement/marketplace/{index,marketplace-listing}.md`; `reference/marketplace-listing.md`; `providers/index.md`; `scope.md` | `python3 scripts/rules.py family MKT`; `python3 scripts/rules.py rule FRC-APP-MLF CDS-CSO-PUB CDS-CSO-FID` |
 | Assessor listing | `assessors/rules/marketplace-listing.md`; `providers/implement/assessor.md` | `python3 scripts/rules.py rule MKT-IAS-OFR MKT-IAS-WEB MKT-IAS-LRQ` |
-| Dates and recent changes | `timeline.md`; `changelog.md`; `providers/updating/deadlines/*` | `python3 scripts/rules.py dates --family MKT`; `python3 scripts/rules.py changed --since 2026-07-01` |
+| Dates and recent changes | `timeline.md`; `changelog.md` (to 2026.11.02.01); `rules/CHANGELOG.yml` (CR26.v33); `providers/updating/deadlines/*` | `python3 scripts/rules.py dates --family MKT`; `python3 scripts/rules.py changed --since 2026-07-01` |
 | What FedRAMP won't do for advisors or intermediaries | `support.md:135-203`; `responsibilities/fedramp.md` | — |

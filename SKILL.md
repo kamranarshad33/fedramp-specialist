@@ -11,7 +11,7 @@ say which page answers which question. A labelled secondary tier holds the few o
 points to: FedRAMP's public notices, the CISA and OMB documents it links, and the legacy Rev5 playbook.
 
 **Why this matters.** FedRAMP was rebuilt in 2026: the Consolidated Rules replaced much of the older program,
-and they keep moving — eleven releases between 2026-06-25 and 2026-11-02, with one a month planned from then on (`corpus/2026-markdown/changelog.md`). Most FedRAMP knowledge in circulation — including a model's own
+and they keep moving — twelve releases between 2026-06-25 and 2026-12-03, with one a month planned (`corpus/2026-markdown/changelog.md` lists the first eleven; `corpus/rules/CHANGELOG.yml:2` records the twelfth, CR26.v33). Most FedRAMP knowledge in circulation — including a model's own
 training data — describes the pre-2026 program. An answer that sounds right from memory is the most likely
 kind to be wrong. So every factual claim in a FedRAMP answer should come from the corpus and carry a
 citation someone can check.
@@ -43,11 +43,15 @@ All paths below are relative to this skill's directory (`~/.claude/skills/fedram
 | Legacy Rev5 playbook (historical) | `corpus/legacy/content/playbook/` | the pre-2026 process the corpus still routes agency-sponsored Rev5 work to |
 
 The generated files are rebuilt from the corpus on every sync. The hand-researched guides were verified
-line by line against the 2026-09-13 rules, then brought up to date and verified against rules 2026.11.02.01
-and the 2026-11-03 markdown snapshot: every `path:line` citation was checked with
-`scripts/check_citations.py`, and every passage about a rule, definition or page that had changed was
-revised. `references/guides-verified.json` records the corpus commits they match. When a guide and the
-corpus disagree, **the corpus wins** — say so and use the corpus.
+line by line against the 2026-09-13 rules, brought up to date with rules 2026.11.02.01, and then verified
+against rules CR26.v33 (2026-12-03), the release that moved Class A into the rules themselves: every
+`path:line` citation was checked with `scripts/check_citations.py`, and every passage about a rule,
+definition or page that had changed was revised. `references/guides-verified.json` records the corpus commits
+they match. FedRAMP had not rebuilt the markdown snapshot for CR26.v33 by 2026-12-18: it is still the
+2026-11-03 build of release 2026.11.02.01 (`rules.py info` shows which rules commit the markdown was built
+from), although notice NTC-0021 says the live site was reorganized for CR26.v33, with a new 20x Class A
+page (`corpus/secondary/notices/NTC-0021.md:41`, `corpus/secondary/notices/NTC-0021.md:55-63`). For anything
+CR26.v33 changed, above all Class A, the JSON and `rules.py` govern, not the snapshot's pages. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
 
 ## Step 1 — Make sure the corpus is current
 
@@ -90,12 +94,14 @@ R=~/.claude/skills/fedramp-specialist/scripts/rules.py
 python3 $R rule FRC-CLA-ASF MKT-CAS-WEB          # full records
 python3 $R search "significant change" --affects Providers --force MUST --brief
 python3 $R search vulnerab --track 20x --class B  # class- and track-filtered
+python3 $R profile 20x A                          # every rule a 20x Class A provider must address, by force
 python3 $R family VDR                             # purpose, dates, pages, every rule
 python3 $R party Advisors --full                  # everything that binds a party
 python3 $R dates                                  # effective dates for every family and track
 python3 $R define "significant change"            # FRD definitions (binding inside rules)
 python3 $R ksi KSI-IAM                            # Key Security Indicators
-python3 $R control IR-4                           # FedRAMP guidance on a Rev5 control (AC-2, ac-2.1, IA-2(1) all work)
+python3 $R ksi --class A                          # each KSI's force for one class, with a tally
+python3 $R control IR-4                           # a Rev5 control: baseline force by class, yearly flag, guidance (AC-2, ac-2.1, IA-2(1) all work)
 python3 $R changed --since 2026-08-01             # what moved, with FedRAMP's comment
 python3 $R info                                   # version and provenance
 ```
@@ -114,9 +120,12 @@ Three things are easy to get wrong, so check them explicitly:
   definition. Never upgrade a SHOULD to a MUST or drop a MAY into "required".
 - **Defined terms change meaning.** When a capitalised term appears in a rule, its FRD definition is part of
   the rule even where everyday usage differs. Look it up before explaining the rule.
-- **Class applicability has two layers that sometimes disagree.** A subset's metadata can list Classes B–D
-  while the rule itself carries a Class A variant, and Class A applicants must also address the specific rules
-  listed in `FRC-CLA-MFR`. Read the rule-level statements, and check `references/known-gaps.md`.
+- **Class applicability is set rule by rule.** Since CR26.v33 a rule applies to the classes its subset
+  lists, plus or minus any class its own `varies_by_class.<class>.applicable` flag adds or removes, and a class
+  entry replaces only the fields it supplies (`rules/AGENTS.md:26`, `rules/AGENTS.md:28`). `rules.py` reads it
+  this way. For "which rules must a Class X provider meet", run `rules.py profile 20x A` (FedRAMP's provider
+  profile), not a search. The separate Class A lists (FRC-CLA-MFR, RFR, OFR) were removed in CR26.v33, but the
+  rendered pages still show them until FedRAMP rebuilds the markdown; check `references/known-gaps.md`.
 
 ## Step 4 — Answer
 
@@ -199,4 +208,7 @@ Frame each answer for that party.
      leaves none), so read the new entries in `corpus/2026-markdown/changelog.md` too.
   3. Update the "Verified against rules …" line at the top of each guide, and the sentence above under
      "Where everything is". The checker points out any that still name an older version.
+  4. Read the release's `schema` notes in `corpus/rules/CHANGELOG.yml` before trusting `rules.py` output. A
+     release can change how the data is stored: CR26.v33 changed how classes are stored and resolved, and the
+     tool had to change with it.
 - `bash scripts/sync.sh --status` shows the snapshot age, versions and commits without changing anything.
