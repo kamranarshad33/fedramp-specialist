@@ -91,7 +91,7 @@ Do not present these as gaps:
   - [N6. "Every rule, every assessment" versus 3-year control rotation](#n6-every-rule-every-assessment-versus-3-year-control-rotation)
   - [N7. A security assessment report in transformative-change notices](#n7-a-security-assessment-report-in-transformative-change-notices)
   - [N8. Class A trust center: MAY in the rule, necessary in its note](#n8-class-a-trust-center-may-in-the-rule-necessary-in-its-note)
-- [SILENT](#silent) — 24 items
+- [SILENT](#silent) — 25 items
   - [S1. How long a Class A certification lasts](#s1-how-long-a-class-a-certification-lasts)
   - [S2. New certification for providers that run their own infrastructure after June 11, 2027](#s2-new-certification-for-providers-that-run-their-own-infrastructure-after-june-11-2027)
   - [S3. How a provider finds an agency sponsor](#s3-how-a-provider-finds-an-agency-sponsor)
@@ -116,6 +116,7 @@ Do not present these as gaps:
   - [S22. Undated future milestones](#s22-undated-future-milestones)
   - [S23. Schema versioning](#s23-schema-versioning)
   - [S24. KEV due dates versus BOD 26-04 Table 1](#s24-kev-due-dates-versus-bod-26-04-table-1)
+  - [S25. How far a control's FedRAMP guidance reaches (IA-05 and assurance levels)](#s25-how-far-a-controls-fedramp-guidance-reaches-ia-05-and-assurance-levels)
 - [ERRATUM](#erratum) — 11 items
   - [E1. Nonexistent rule ID "IFP-APP-AFC"](#e1-nonexistent-rule-id-ifp-app-afc)
   - [E2. "FedRAMP Certification Act"](#e2-fedramp-certification-act)
@@ -833,6 +834,15 @@ Do not present these as gaps:
   - BOD 26-04 binds agencies. It reaches contractors only through their contracts, and it tells agencies to work through FedRAMP for FedRAMP-certified offerings.
 - **Consequence.** A provider cannot tell from the corpus which date VDR-TFR-KEV points to, and the notice overstates the force of the rule.
 - **How to answer meanwhile.** Quote the rule text and its force (SHOULD). Give the matching Table 1 timeline as a secondary reference, and plan to whichever date is shorter (label this as inference). Do not repeat the notice's "requires".
+
+### S25. How far a control's FedRAMP guidance reaches (IA-05 and assurance levels)
+- **Evidence.**
+  - FedRAMP files control guidance and parameter values under one control or enhancement, common to all classes or set per class, and its agent guide says to keep the common and class-specific values (`rules/AGENTS.md:30`; `R control <ID> --class <B-D>`).
+  - IA-05 (Authenticator Management, `reference/controls/identification-and-authentication.md:419`) carries one sentence per class. For Class D: "Authenticators must be compliant with the most recent NIST Digital Identity Guidelines IAL, AAL, FAL level 3." (`reference/controls/identification-and-authentication.md:452`). Class C has level 2 (`:447`) and Class B level 1 (`:442`). The sentence names identity, authenticator and federation assurance levels inside a control about authenticators.
+  - IA-12 (Identity Proofing) asks for identity proofing "based on appropriate identity assurance level requirements as specified in applicable standards and guidelines" (`reference/controls/identification-and-authentication.md:927`), and "does not have additional FedRAMP guidance or FedRAMP-assigned parameter values" (`reference/controls/identification-and-authentication.md:933`). IA-08 (non-organizational users) has none either (`:775`).
+  - The IA-05 entry changed on 2026-07-14 to "direct users to the latest NIST Digital Identity Guidelines and remove references to specific instances of SP 800-63" (`R control IA-5`). The Digital Identity Guidelines themselves are not in the corpus.
+- **Consequence.** Read across controls, the IA-05 sentence turns into an identity-proofing requirement ("IAL 3 for Class D") under IA-12, or into a requirement of the KSIs whose mapping lists IA-5, although FedRAMP filed it under IA-05 only. The corpus does not say how the IAL and FAL parts of the sentence apply inside IA-05.
+- **How to answer meanwhile.** Quote IA-05's sentence for the client's class and attribute it to IA-05. Say that FedRAMP sets no identity assurance level under IA-12 and adds nothing to IA-08, and that the corpus leaves open how the IAL and FAL parts apply within IA-05. Do not present "IAL 3 identity proofing" as a FedRAMP requirement. Apply every control's guidance and parameter values only to the control or enhancement, and the class, they are filed under.
 
 ## ERRATUM
 

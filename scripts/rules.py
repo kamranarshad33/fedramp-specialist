@@ -18,7 +18,7 @@ can cite both.
     python3 scripts/rules.py party Advisors
     python3 scripts/rules.py ksi [KSI-IAM | KSI-IAM-JIT] [--class A]
     python3 scripts/rules.py define "significant change"
-    python3 scripts/rules.py control IR-04
+    python3 scripts/rules.py control IR-04 [--class D]
     python3 scripts/rules.py changed --since 2026-08-01
     python3 scripts/rules.py info
 
@@ -700,6 +700,71 @@ def cmd_define(d, a):
               f"(FRD purpose). Try --anywhere to search definition text.")
 
 
+CTL_META = ("varies_by_class", "assess_yearly_by_class", "updated")
+
+
+def print_ctl_field(label: str, v) -> None:
+    if isinstance(v, list):
+        print(wrap(f"{label}:"))
+        for line in v:
+            print(wrap(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False), "        "))
+    else:
+        print(wrap(f"{label}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}"))
+
+
+def print_control(cid: str, rec: dict, klass: str | None = None) -> None:
+    """One CTL entry. FedRAMP files guidance and parameter values under one control
+    or enhancement, common to all classes or for one class (rules repo AGENTS.md
+    step 6), so every label says which control and which classes a value is for:
+    a value must not be carried to a related control, an enhancement or a KSI."""
+    vbc = rec.get("varies_by_class") or {}
+    yearly = rec.get("assess_yearly_by_class") or {}
+    print(f"{cid}  (the FedRAMP values below apply to {cid} only)")
+    if klass:
+        k = klass.lower()
+        if vbc and k not in vbc:
+            print(wrap(f"Class {k.upper()}: no entry; CTL covers the Rev5 baselines of Classes "
+                       f"{', '.join(c.upper() for c in sorted(vbc))}."))
+            return
+        force = (vbc.get(k) or {}).get("force")
+        line = f"Class {k.upper()}: force {force or 'not given'}"
+        if force == "MUST":
+            line += " (in the FRC-CSF-BSL baseline)"
+        if k in yearly:
+            line += f"; assessed every year (IVV-CSF-AIA list): {'yes' if yearly[k] else 'no'}"
+        print(wrap(line))
+        content = {fld: v for fld, v in resolve(rec, k).items() if fld not in CTL_META and fld != "force"}
+        for fld, v in content.items():
+            print_ctl_field(f"{fld} (Class {k.upper()})", v)
+        if not content:
+            print(wrap("No FedRAMP guidance or FedRAMP-assigned parameter values for this class."))
+    else:
+        if vbc:
+            # MUST for a class = the control is in that class's baseline list in
+            # FRC-CSF-BSL (checked for CR26.v33).
+            print(wrap("force by class (MUST = in the FRC-CSF-BSL baseline): "
+                       + " · ".join(f"{c.upper()} {e.get('force')}" for c, e in sorted(vbc.items()))))
+        if yearly:
+            print(wrap("assessed every year (IVV-CSF-AIA list) by class: "
+                       + " · ".join(f"{c.upper()} {'yes' if f else 'no'}" for c, f in sorted(yearly.items()))))
+        for fld, v in rec.items():
+            if fld not in CTL_META:
+                print_ctl_field(f"{fld} (all classes)" if vbc else fld, v)
+        # Class-specific values, one block per group of classes that read the same.
+        groups: dict[str, list[str]] = {}
+        for c in sorted(vbc):
+            own = {x: y for x, y in vbc[c].items() if x != "force"}
+            if own:
+                groups.setdefault(json.dumps(own, sort_keys=True, ensure_ascii=False), []).append(c.upper())
+        for key, cs in groups.items():
+            for fld, v in json.loads(key).items():
+                print_ctl_field(f"{fld} ({'Class' if len(cs) == 1 else 'Classes'} {', '.join(cs)} only)", v)
+        if not groups and not any(fld not in CTL_META for fld in rec):
+            print(wrap("No FedRAMP guidance or FedRAMP-assigned parameter values."))
+    if rec.get("updated"):
+        print_ctl_field("history", [f"{u.get('date')}: {u.get('comment')}" for u in rec["updated"]])
+
+
 def cmd_control(d, a):
     m = re.match(r"^\s*([A-Za-z]{2})[-\s]?(\d+)(?:[.(\-](\d+)\)?)?\s*$", a.id)
     if not m:
@@ -714,25 +779,7 @@ def cmd_control(d, a):
             cu = cid.upper()
             # exact control, or (when no enhancement was asked for) its enhancements
             if cu == want or (not m.group(3) and cu.startswith(want + "-")):
-                print(cid)
-                for k, v in rec.items():
-                    if k == "varies_by_class" and isinstance(v, dict):
-                        # MUST for a class = the control is in that class's
-                        # baseline list in FRC-CSF-BSL (checked for CR26.v33).
-                        print(wrap("force by class (MUST = in the FRC-CSF-BSL baseline): "
-                                   + " · ".join(f"{c.upper()} {e.get('force')}" for c, e in sorted(v.items()))))
-                        own = {c: {x: y for x, y in e.items() if x != "force"} for c, e in v.items()}
-                        if any(own.values()):
-                            print(wrap("class-specific: " + json.dumps({c: e for c, e in own.items() if e}, ensure_ascii=False)))
-                    elif k == "assess_yearly_by_class" and isinstance(v, dict):
-                        print(wrap("assessed every year (IVV-CSF-AIA list) by class: "
-                                   + " · ".join(f"{c.upper()} {'yes' if f else 'no'}" for c, f in sorted(v.items()))))
-                    elif isinstance(v, list):
-                        print(wrap(f"{k}:"))
-                        for line in v:
-                            print(wrap(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False), "        "))
-                    else:
-                        print(wrap(f"{k}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}"))
+                print_control(cid, rec, getattr(a, "klass", None))
                 n += 1
     # Controls are also cited from KSIs, lower-case with dots (ac-2.2).
     # KSIs cite controls lower-case, unpadded, dotted: ac-2, ac-2.1
@@ -741,7 +788,8 @@ def cmd_control(d, a):
             if any(c.lower() == dotted or (not m.group(3) and c.lower().startswith(dotted + "."))
                    for c in ind.get("controls", []))]
     if ksis:
-        print(f"cited by KSIs: {', '.join(ksis)}")
+        print(wrap(f"KSIs that list {a.id} in their control mapping: {', '.join(ksis)}. A mapping only: "
+                   f"the control's FedRAMP guidance and parameter values above are not part of those KSIs.", ""))
     if not n and not ksis:
         print(f"{a.id} has no entry in CTL. Since CR26.v33 CTL lists every control in the Rev5 Class B-D "
               f"baselines (FRC-CSF-BSL); earlier releases listed only the controls FedRAMP added guidance to. "
@@ -808,7 +856,8 @@ def main():
     s = sp.add_parser("ksi"); s.add_argument("id", nargs="?"); s.add_argument("--class", dest="klass")
     s.set_defaults(fn=cmd_ksi)
     s = sp.add_parser("define"); s.add_argument("term"); s.add_argument("--anywhere", action="store_true"); s.set_defaults(fn=cmd_define)
-    s = sp.add_parser("control"); s.add_argument("id"); s.set_defaults(fn=cmd_control)
+    s = sp.add_parser("control"); s.add_argument("id"); s.add_argument("--class", dest="klass", choices=list("ABCDabcd"))
+    s.set_defaults(fn=cmd_control)
     s = sp.add_parser("changed"); s.add_argument("--since", required=True); s.set_defaults(fn=cmd_changed)
     s = sp.add_parser("info"); s.set_defaults(fn=cmd_info)
 

@@ -101,7 +101,7 @@ python3 $R dates                                  # effective dates for every fa
 python3 $R define "significant change"            # FRD definitions (binding inside rules)
 python3 $R ksi KSI-IAM                            # Key Security Indicators
 python3 $R ksi --class A                          # each KSI's force for one class, with a tally
-python3 $R control IR-4                           # a Rev5 control: baseline force by class, yearly flag, guidance (AC-2, ac-2.1, IA-2(1) all work)
+python3 $R control IR-4 --class D                 # a Rev5 control for one class: baseline force, yearly flag, guidance (AC-2, ac-2.1, IA-2(1) all work)
 python3 $R changed --since 2026-08-01             # what moved, with FedRAMP's comment
 python3 $R info                                   # version and provenance
 ```
@@ -115,7 +115,7 @@ When a rule says a document must be valid against a FedRAMP schema, the schema i
 (`MANIFEST.json` maps each to the rules that cite it). Validate the actual document against it rather than
 eyeballing field names.
 
-Three things are easy to get wrong, so check them explicitly:
+Four things are easy to get wrong, so check them explicitly:
 - **Force words are binding as written.** MUST, MUST NOT, SHOULD, SHOULD NOT, MAY each have an FRD
   definition. Never upgrade a SHOULD to a MUST or drop a MAY into "required".
 - **Defined terms change meaning.** When a capitalised term appears in a rule, its FRD definition is part of
@@ -126,6 +126,15 @@ Three things are easy to get wrong, so check them explicitly:
   this way. For "which rules must a Class X provider meet", run `rules.py profile 20x A` (FedRAMP's provider
   profile), not a search. The separate Class A lists (FRC-CLA-MFR, RFR, OFR) were removed in CR26.v33, but the
   rendered pages still show them until FedRAMP rebuilds the markdown; check `references/known-gaps.md`.
+- **Control guidance stays with its control and class.** FedRAMP files each guidance sentence and parameter
+  value under one control or enhancement, for all classes or for one class (`rules/AGENTS.md:30`;
+  `rules.py control <ID> --class <B-D>`). Apply it there only: not to a related control, another enhancement,
+  another class, or a KSI whose mapping lists the control. Quote it as written. IA-05 (Authenticator
+  Management) says for Class D: "Authenticators must be compliant with the most recent NIST Digital Identity
+  Guidelines IAL, AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:452`).
+  IA-12 (Identity Proofing) has no FedRAMP guidance or parameter values (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:933`), and the corpus does not
+  say how the IAL and FAL parts apply inside IA-05, so do not present an "IAL 3" identity-proofing requirement
+  (`references/known-gaps.md`, S25).
 
 ## Step 4 — Answer
 
