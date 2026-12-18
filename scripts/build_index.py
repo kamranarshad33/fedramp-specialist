@@ -66,7 +66,7 @@ def summarize(path: Path) -> dict:
     rule_ids = sorted(set(re.findall(r'^\?\?\? \w+ "([A-Z]{2,4}-[A-Z]{2,4}-[A-Z]{2,4})"', body, re.M)))
     words = len(re.findall(r"\w+", body))
     return {
-        "path": str(path.relative_to(MD)),
+        "path": path.relative_to(MD).as_posix(),
         "title": (h1.group(1).strip() if h1 else meta.get("title", path.stem)),
         "tags": meta.get("tags", []),
         "generated": generated,
@@ -84,11 +84,13 @@ def section_of(rel: str) -> str:
 def main():
     if not MD.exists():
         sys.exit(f"corpus missing: {MD}. Run scripts/sync.sh --force")
-    pages = [summarize(p) for p in sorted(MD.rglob("*.md"))
+    # Sorted on path parts so the page order is the same on Windows, where paths compare
+    # without regard to case, as everywhere else.
+    pages = [summarize(p) for p in sorted(MD.rglob("*.md"), key=lambda q: q.relative_to(MD).parts)
              if ".git" not in p.parts and p.name not in ("AGENTS.md", "README.md")]
     src = {}
     if (MD / "_sources.json").exists():
-        src = json.loads((MD / "_sources.json").read_text())
+        src = json.loads((MD / "_sources.json").read_text(encoding="utf-8"))
 
     lines = [
         "# Corpus file index — generated",
@@ -137,10 +139,13 @@ def main():
 
     text = "\n".join(lines)
     if "--stdout" in sys.argv:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", newline="\n")
         print(text)
     else:
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(text)
+        # Bytes, not write_text: Windows would otherwise write a legacy code page and \r\n.
+        OUT.write_bytes(text.encode("utf-8"))
         print(f"wrote {OUT} ({len(pages)} pages, {len(text.splitlines())} lines)")
 
 
