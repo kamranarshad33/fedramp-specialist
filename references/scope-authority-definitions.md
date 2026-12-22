@@ -360,5 +360,5 @@ Inference for an advisory team:
 | Effective or grace dates for a rule | `providers/updating/deadlines/index.md:33-48`; `timeline.md` | `rules.py dates --family <X>`; `rules.py rule <ID>` |
 | How do we (or a client) get help from FedRAMP? What will FedRAMP refuse? | `support.md`; `agencies/support/index.md`; `responsibilities/fedramp.md` | `rules.py party Advisors` |
 | What changed recently in definitions or rules? | `changelog.md:19-87`; `rules/CHANGELOG.yml` (CR26.v33 in detail) | `rules.py changed --since 2026-10-01` (a removed rule leaves no change record) |
-| Which source is authoritative? | `sources.md`; `AGENTS.md:23-58`; `rules.md:25-35` | `rules.py info` |
+| Which source is authoritative? | `sources/index.md`; `AGENTS.md:23-58`; `rules.md:25-35` | `rules.py info` |
 | Certification model, provider journey, assessor or advisor duties | sibling guides `references/certification-model.md`, `provider-playbook.md`, `assessors-advisors-marketplace.md` | `rules.py family FRC`; `rules.py family MKT` |

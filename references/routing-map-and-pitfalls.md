@@ -360,6 +360,6 @@ The JSON "does not contain all of the narrative guidance".
 | Release changes | `changelog.md`; `rules/CHANGELOG.yml` (CR26.v33) | `R changed --since <date>` |
 | Definitions and force words | `definitions.md`; `rules.md:105-151` | `R define "<term>"` |
 | Legal and policy authority | `authority/law/`; `authority/m-24-15/` | none (narrative only) |
-| Provenance and freshness | `AGENTS.md`; `sources.md`; `_sources.json`; `rules/AGENTS.md` | `bash ~/.claude/skills/fedramp-specialist/scripts/sync.sh --status`; `R info` |
+| Provenance and freshness | `AGENTS.md`; `sources/index.md`; `_sources.json`; `rules/AGENTS.md` | `bash ~/.claude/skills/fedramp-specialist/scripts/sync.sh --status`; `R info` |
 | FedRAMP's own duties and limits | `responsibilities/fedramp.md`; `responsibilities/rules.md`; `support.md:175-203` | `R party FedRAMP` |
 | A provider's rules for one type and class | `rules/AGENTS.md:26-28`; `rules/CHANGELOG.yml:39-40` | `R profile <20x\|rev5> <A-D>`; `R rule <ID>` |

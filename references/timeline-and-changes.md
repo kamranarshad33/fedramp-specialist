@@ -553,7 +553,7 @@ Where a family is optional today, its rules still carry their MUST/SHOULD force.
 | Class A entry requirements and timing | `rules/CHANGELOG.yml:7-16`; NTC-0021 for the transition. `reference/fedramp-certification.md:186-260`; `providers/20x/a/index.md` | `rules.py profile 20x A`; `rules.py rule FRC-CLA-ASF FRC-CLA-KSI` |
 | Dates binding agencies, assessors or advisors | `agencies/rules/*.md`, `assessors/rules/fedramp-recognition.md`, `advisors/rules/marketplace-listing.md` headers | `rules.py party Agencies` (or Assessors, Advisors) |
 | What changed in release X? | `changelog.md` (to 2026.11.02.01); `rules/CHANGELOG.yml` (the latest release, so far one at a time) | `rules.py changed --since 2026-09-01` |
-| Is my copy current, and which commit is it? | `_sources.json`, `sources.md` | `rules.py info`; `bash scripts/sync.sh --status` |
+| Is my copy current, and which commit is it? | `_sources.json`, `sources/index.md` | `rules.py info`; `bash scripts/sync.sh --status` |
 | Did anything change that the changelog or history missed? | `corpus/rules` repo history | `git -C corpus/rules log --oneline`, then diff `git show <sha>:fedramp-consolidated-rules.json` |
 | When do the CR26 practices expire, and what comes next? | `providers/updating/deadlines/index.md:58-64`, `providers/updating/index.md:53-57` | — |
 | Class D repository and trust center deadline | `agencies/use/packages/index.md:37-41` | `rules.py family CDS` |
