@@ -2,23 +2,24 @@
 tier: directive
 title: "Implementing Phishing-Resistant MFA"
 source_url: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf
-fetched: 2026-11-20
+fetched: 2026-12-22
 sha256: 7dc62357dc7ddf457e1f925295d05397170a6e690c2a700678485ed1d81e1b90
 cited_by:
-  - providers/rev5/controls/identification-and-authentication.md:30
-  - providers/rev5/controls/identification-and-authentication.md:50
-  - providers/rev5/controls/identification-and-authentication.md:70
-  - reference/controls/identification-and-authentication.md:59
-  - reference/controls/identification-and-authentication.md:81
-  - reference/controls/identification-and-authentication.md:103
-  - reference/rev5-control-guidance.md:558
-  - reference/rev5-control-guidance.md:578
-  - reference/rev5-control-guidance.md:598
-  - rules JSON rules
-  - rules JSON IA-02-01
-  - rules JSON IA-02-02
+  - providers/rev5/b/controls/identification-and-authentication.md:39
+  - providers/rev5/b/controls/identification-and-authentication.md:65
+  - providers/rev5/b/controls/identification-and-authentication.md:91
+  - providers/rev5/c/controls/identification-and-authentication.md:39
+  - providers/rev5/c/controls/identification-and-authentication.md:65
+  - providers/rev5/c/controls/identification-and-authentication.md:91
+  - providers/rev5/d/controls/identification-and-authentication.md:39
+  - providers/rev5/d/controls/identification-and-authentication.md:65
+  - providers/rev5/d/controls/identification-and-authentication.md:91
+  - reference/controls/identification-and-authentication.md:63
+  - reference/controls/identification-and-authentication.md:89
+  - reference/controls/identification-and-authentication.md:115
+  - (+6 more)
 ---
-> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *Implementing Phishing-Resistant MFA* (https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf), fetched 2026-11-20, and label it secondary to the FedRAMP corpus.
+> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *Implementing Phishing-Resistant MFA* (https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf), fetched 2026-12-22, and label it secondary to the FedRAMP corpus.
 
 ```text
 Implementing Phishing-Resistant MFA

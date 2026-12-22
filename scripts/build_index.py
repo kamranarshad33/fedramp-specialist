@@ -104,7 +104,7 @@ def main():
         "page's front matter and say which audience the page is written for.",
         "",
         "Reading the reference tree: `reference/<family>.md` is the complete rule set for a family;",
-        "`reference/20x/<a|b|c>/` and `reference/rev5/<b|c|d>/` are the same rules filtered to one",
+        "`providers/20x/<a|b|c>/` and `providers/rev5/<b|c|d>/` are its provider rules filtered to one",
         "certification track and class. Use the class-scoped page when the question names a class.",
         "",
     ]
@@ -124,7 +124,7 @@ def main():
             lines.append(f"- `{p['path']}` — **{p['title']}**{flag} ({p['words']:,} words){tags}")
             # The class-scoped reference copies repeat their parent's headings;
             # listing them 17 times each would bury the pages that differ.
-            is_class_copy = re.match(r"reference/(20x|rev5)/[a-d]/", p["path"])
+            is_class_copy = re.match(r"providers/(20x|rev5)/[a-d]/", p["path"])
             if p["h2"] and not is_class_copy:
                 shown = p["h2"][:10]
                 more = f" … (+{len(p['h2']) - 10})" if len(p["h2"]) > 10 else ""

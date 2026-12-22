@@ -47,11 +47,8 @@ line by line against the 2026-09-13 rules, brought up to date with rules 2026.11
 against rules CR26.v33 (2026-12-03), the release that moved Class A into the rules themselves: every
 `path:line` citation was checked with `scripts/check_citations.py`, and every passage about a rule,
 definition or page that had changed was revised. `references/guides-verified.json` records the corpus commits
-they match. FedRAMP had not rebuilt the markdown snapshot for CR26.v33 by 2026-12-18: it is still the
-2026-11-03 build of release 2026.11.02.01 (`rules.py info` shows which rules commit the markdown was built
-from), although notice NTC-0021 says the live site was reorganized for CR26.v33, with a new 20x Class A
-page (`corpus/secondary/notices/NTC-0021.md:41`, `corpus/secondary/notices/NTC-0021.md:55-63`). For anything
-CR26.v33 changed, above all Class A, the JSON and `rules.py` govern, not the snapshot's pages. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
+they match. The page citations were re-checked on 2026-12-22, after FedRAMP rebuilt and reorganized the markdown
+for CR26.v33 on 2026-12-18. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
 
 ## Step 1 — Make sure the corpus is current
 
@@ -107,9 +104,9 @@ python3 $R info                                   # version and provenance
 ```
 
 Then read the narrative page the tool points to (or the routing map names) for context. Rule pages come in
-three granularities: `reference/<family>.md` (everything), `reference/<20x|rev5>/<class>/<family>.md`
-(filtered to one track and class — use these when a class is named), and audience pages under
-`providers/`, `agencies/`, `assessors/`, `advisors/`.
+three granularities: `reference/<family>.md` (everything), `providers/<20x|rev5>/<class>/<family>.md`
+(provider rules filtered to one track and class; use these when a class is named), and audience pages under
+`agencies/`, `assessors/`, `advisors/` and `responsibilities/`.
 
 When a rule says a document must be valid against a FedRAMP schema, the schema is in `corpus/schemas/`
 (`MANIFEST.json` maps each to the rules that cite it). Validate the actual document against it rather than
@@ -124,18 +121,17 @@ Four things are easy to get wrong, so check them explicitly:
   lists, plus or minus any class its own `varies_by_class.<class>.applicable` flag adds or removes, and a class
   entry replaces only the fields it supplies (`rules/AGENTS.md:26`, `rules/AGENTS.md:28`). `rules.py` reads it
   this way. For "which rules must a Class X provider meet", run `rules.py profile 20x A` (FedRAMP's provider
-  profile), not a search. The separate Class A lists (FRC-CLA-MFR, RFR, OFR) were removed in CR26.v33, but the
-  rendered pages still show them until FedRAMP rebuilds the markdown; check `references/known-gaps.md`.
+  profile), not a search. The separate Class A lists (FRC-CLA-MFR, RFR, OFR) were removed in CR26.v33.
 - **Control guidance stays with its control and class.** FedRAMP files each guidance sentence and parameter
   value under one control or enhancement, for all classes or for one class (`rules/AGENTS.md:30`;
   `rules.py control <ID> --class <B-D>`). Apply it there only: not to a related control, another enhancement,
   another class, or a KSI whose mapping lists the control. Quote it as written, and where it names more than
   its control covers, apply only the part that bears on that control. IA-05 (Authenticator Management) says
   for Class D: "Authenticators must be compliant with the most recent NIST Digital Identity Guidelines IAL,
-  AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:452`).
+  AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:491`).
   That sets level 3 for authenticators under IA-05 and for no other control. IA-02, IA-02(01) and IA-02(02)
-  ask for phishing-resistant MFA with no level (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:59`, `:81`, `:103`).
-  IA-02(06) part (b), IA-08(02) and IA-12 (Identity Proofing) have no FedRAMP value (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:140`, `:149-150`, `:814`, `:933`),
+  ask for phishing-resistant MFA with no level (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:63`, `:89`, `:115`).
+  IA-02(06) part (b), IA-08(02) and IA-12 (Identity Proofing) have no FedRAMP value (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:160`, `:169-170`, `:853`, `:972`),
   and the provider assigns any parameter FedRAMP leaves open (FRC-CSF-ACP). The corpus does not say how the
   IAL and FAL parts apply inside IA-05, so do not present an "IAL 3" identity-proofing requirement
   (`references/known-gaps.md`, S25).

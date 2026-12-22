@@ -1,8 +1,8 @@
 # Agency and FedRAMP Program Roles
 
-_Verified against rules CR26.v33 and the 2026-11-03 markdown snapshot._
+_Verified against rules CR26.v33 and the 2026-12-18 markdown snapshot._
 
-Paths are relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, which is under `corpus/` and holds FedRAMP's notes for rules release CR26.v33 (2026-12-03). Rule IDs resolve with `scripts/rules.py rule <ID>`. The markdown snapshot was built from the release before CR26.v33 (`rules.py info`), so where CR26.v33 changed a rule or its classes, this guide cites the rule ID and the rules JSON governs. "Inference:" marks reasoning that goes beyond the corpus text.
+Paths are relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, which is under `corpus/` and holds FedRAMP's notes for rules release CR26.v33 (2026-12-03). Rule IDs resolve with `scripts/rules.py rule <ID>`. The markdown snapshot was built from the same release (`rules.py info`); if a page and the rules JSON ever differ, the JSON governs. "Inference:" marks reasoning that goes beyond the corpus text.
 
 ## Answer first
 
@@ -12,7 +12,7 @@ Paths are relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, whi
 - **Two rules on reviewing Ongoing Certification Reports (OCRs) carry different force.** `CCM-AGM-ROR` is a MUST, scoped to Classes B/C/D, with CCM dates (20x obtain 2026-07-04, maintain 2027-01-01; Rev5 obtain 2027-01-01, maintain 2027-04-02; `agencies/rules/collaborative-continuous-monitoring.md:17-29`). `AGU-USE-ROR` is a SHOULD for Classes A–D, effective 2026-07-04. Always cite both (see Gaps).
 - **Agency vulnerability review is SHOULD-level and scoped to Classes B/C/D.** Agencies SHOULD review vulnerability reports at intervals that match the ATO's risk (`VER-AGM-RVR`; obtain/maintain 2026-12-07, grace 2027-03-07). FedRAMP recommends reviewing only overdue and accepted vulnerabilities with PAIN > 2, unless the provider recommends mitigations or the service sits in a higher-risk federal information system (`agencies/rules/vulnerability-evaluation-and-reporting.md:59`). Agency POA&Ms (Plans of Action and Milestones) are only for actions the agency owns or risks it accepts (`VER-AGM-MAP`, `agencies/use/ongoing/poams.md:13`).
 - **Package access is the provider's decision, with new limits on trust-center agreements.** A provider may refuse an agency access to its package (`agencies/use/packages/index.md:27`). Since CR26.v33 it no longer notifies FedRAMP when it does, because `CDS-UTC-AAD` was removed (`rules/CHANGELOG.yml:23`). The same release added two trust-center rules for Classes B/C/D. A trust center SHOULD NOT require agency representatives to accept an agreement, such as an NDA or terms of service, on behalf of their agency (`CDS-TRC-NAA`). It MUST NOT require FedRAMP to accept one on behalf of GSA (`CDS-TRC-NDA`). See 2.3.
-- **Sponsorship is legacy, Rev5-only, and ends at certification.** Sponsorship exists only on the Rev5 Agency path. FedRAMP stops accepting sponsored Agency Certification applications, and all new Rev5 applications, on June 11, 2027 (`agencies/sponsoring/index.md:14`, `agencies/sponsoring/index.md:18`, `timeline.md:28`). The sponsor accepts risk only for its own use (`agencies/sponsoring/index.md:32`), and its duties end when FedRAMP grants certification (`agencies/sponsoring/ongoing.md:14`). 20x needs no agency sponsor and uses the Program path only (`providers/start/path.md:31`, `providers/start/type.md:30-31`); the provider start page puts it as "FedRAMP itself can be your sponsor" (`providers/start/index.md:34`).
+- **Sponsorship is legacy, Rev5-only, and ends at certification.** Sponsorship exists only on the Rev5 Agency path. FedRAMP stops accepting sponsored Agency Certification applications, and all new Rev5 applications, on June 11, 2027 (`agencies/sponsoring/index.md:14`, `agencies/sponsoring/index.md:18`, `timeline.md:25`). The sponsor accepts risk only for its own use (`agencies/sponsoring/index.md:32`), and its duties end when FedRAMP grants certification (`agencies/sponsoring/ongoing.md:14`). 20x needs no agency sponsor and uses the Program path only (`providers/start/path.md:31`, `providers/start/type.md:30-31`); the provider start page puts it as "FedRAMP itself can be your sponsor" (`providers/start/index.md:34`).
 - **Class A has a 12-month soft limit.** Agencies SHOULD NOT authorize a Class A service for more than 12 months UNLESS it is actively seeking Class B, C, or D (`AGU-USE-CLA`). This is a SHOULD NOT, not a prohibition.
 - **FedRAMP issues no government-wide ATO and cannot enforce.** It does not decide whether a service is "secure enough." It has no contracts with providers and no legal enforcement authority. It can request corrective action and revoke certification, but "no other punitive action is available" (`responsibilities/fedramp.md:26`, `responsibilities/fedramp.md:30-32`).
 - **FedRAMP gives no private advice or meetings.** It will not meet individual companies or their representatives (except in "strictly limited mission-critical scenarios" under GSA counsel-vetted procedures), give advice, or mediate provider–assessor or provider–advisor disputes (`support.md:189-192`, `support.md:194`, `support.md:200-203`). It will tell a third party to have the provider contact FedRAMP directly (`support.md:144`).
@@ -42,7 +42,7 @@ Paths are relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, whi
 | Provider SSP copied into agency SSP | Provider supplies a Certification Package Overview and Security Decision Record. The agency SSP covers only what the agency does | `providers/updating/changes.md:33`, `agencies/use/initial/ssp.md:15-19` |
 | Provider POA&Ms tracked by agencies | Provider POA&Ms "eliminated entirely" (replaced by accepted weaknesses). Agency POA&Ms only for agency-owned actions | `providers/updating/changes.md:68`, `agencies/use/ongoing/poams.md:17-23` |
 | Sponsor = government-wide authorizing official | "A sponsor is not a government-wide authorizing official" | `agencies/sponsoring/index.md:34-38` |
-| FedRAMP Ready | Legacy after July 28, 2026. Seek 20x Class A instead | `timeline.md:23` |
+| FedRAMP Ready | Legacy after July 28, 2026. Seek 20x Class A instead | `timeline.md:21` |
 | OMB MAX / USDA Connect package repository | Providers move to FedRAMP-compatible trust centers by August 2027. Self-managed Rev5 Class D repositories must move by August 1, 2027 | `agencies/use/packages/index.md:15`, `agencies/use/packages/index.md:41` |
 | Agency approves each provider change | Agencies monitor the change process and do not approve individual changes | `agencies/use/ongoing/index.md:49`, `authority/m-24-15/monitoring.md:34-39` |
 
@@ -152,7 +152,7 @@ General subset: 20x and Rev5, Program and Agency paths, Classes A–D (`agencies
 | `VER-AGM-RVR` | SHOULD (x2) | Review vulnerability reports at intervals that match the ATO, AND use automated processing and filtering of machine-readable data | obtain/maintain 2026-12-07, grace 2027-03-07. "Mandated by CISA BOD 26-04" | `agencies/rules/vulnerability-evaluation-and-reporting.md:42`, `:18-22` |
 | `VER-AGM-MAP` | SHOULD | Use provider vulnerability data to keep agency POA&Ms "when relevant", e.g. an agency mitigation or authorized continued use despite accepted vulnerabilities | Same as above | `agencies/rules/vulnerability-evaluation-and-reporting.md:65` |
 
-The June 25, 2026 release removed four agency rules (`CCM-AGM-NAR`, `CCM-AGM-NFA`, `VER-AGM-DRE`, `VER-AGM-NFR`) as duplicates of `AGU-AGC-NAI` and `AGU-AGC-NAR` (`changelog.md:195`). Do not cite them.
+The June 25, 2026 release removed four agency rules (`CCM-AGM-NAR`, `CCM-AGM-NFA`, `VER-AGM-DRE`, `VER-AGM-NFR`) as duplicates of `AGU-AGC-NAI` and `AGU-AGC-NAR` (`changelog.md:215`). Do not cite them.
 
 ### 3.3 Statutory and M-24-15 agency duties with no matching AGU rule
 
@@ -204,7 +204,7 @@ Inference: these still bind agencies through law and policy even without a rule 
 - **What it is.** The legacy path for a Rev5 Agency Certification. The agency authorizes its own system, and the provider then uses that ATO to request FedRAMP Certification (`agencies/sponsoring/index.md:14`). The Certification Path definition calls the agency path "a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP" (`definitions.md:288`).
 - **What the sponsor commits to.** Completing "the first agency authorization" (`agencies/sponsoring/index.md:30`), including a signed ATO letter sent "over official government channels to FedRAMP" (`FRC-APS-ATO`, a provider MUST on the Rev5 Agency path for Classes B/C/D). It must follow the most recent Consolidated Rules (`AGU-SPN-MRC`). Risk acceptance covers only its own use (`agencies/sponsoring/index.md:32`).
 - **What ends at certification.** "Federal agency sponsorship responsibilities end when the cloud service offering receives a FedRAMP Certification". The sponsor then has no special duties (`agencies/sponsoring/ongoing.md:14-18`) and monitors like any other customer (`agencies/sponsoring/index.md:38`).
-- **Deadline.** FedRAMP stops accepting sponsored Agency Certification applications on June 11, 2027 (`agencies/sponsoring/index.md:18`). The timeline states the cutoff for all new Rev5 certifications (`timeline.md:28`). Existing Rev5 certifications stay active until at least December 31, 2028 (`providers/updating/changes.md:40`).
+- **Deadline.** FedRAMP stops accepting sponsored Agency Certification applications on June 11, 2027 (`agencies/sponsoring/index.md:18`). The timeline states the cutoff for all new Rev5 certifications (`timeline.md:25`). Existing Rev5 certifications stay active until at least December 31, 2028 (`providers/updating/changes.md:40`).
 - **When it still makes sense (all four must hold).** An urgent mission need, a provider far enough along, the ability to produce Rev5 materials quickly, and a credible submission before June 11, 2027 (`agencies/sponsoring/index.md:42-52`). If an effort is already well underway, finish it (`agencies/sponsoring/index.md:24-26`). If the provider is just starting, point it to 20x Program Certification (`agencies/sponsoring/index.md:52`).
 - **Class D.** Sponsor only if the provider is close to final assessment. Otherwise pursue 20x Class C now and 20x Class D later (`agencies/sponsoring/index.md:56-58`). 20x Class D is "Coming In 2027" (`providers/start/path.md:44`).
 - **Paths by profile.** 20x A/B/C use the Program path only (required). Rev5 B/C: Agency path "Generally Required", Program path "Limited". Rev5 D: Agency path required. Rev5 A: unavailable (`providers/start/path.md:39-53`). A provider may hold 20x Class A and then move to Rev5 B/C/D through Agency Certification (`providers/start/path.md:35`).
@@ -252,7 +252,7 @@ Additional operational roles for agencies:
 
 ### 7.2 Rules where the affected party is FedRAMP (16; `rules.py party FedRAMP`)
 
-All rules below are rendered in `responsibilities/rules.md` at the line shown. Class tags on that page, which predates CR26.v33: the AFC, IEC, SCN and VER FedRAMP subsets are tagged Classes B/C/D (`responsibilities/rules.md:29`, `:215`, `:357`, `:393`); `MKT-FRP-SOF` is tagged A–D (`:255`); the REC rules carry no type, path or class tags (`rules.py rule REC-FRP-FOC`). In CR26.v33 the AFC and IEC FedRAMP subsets list Classes A–D, and the SCN and VER ones still list B/C/D (`rules.py rule AFC-FRP-ERT IEC-FRP-ORV SCN-FRP-CAP VER-FRP-ARP`).
+All rules below are rendered in `responsibilities/rules.md` at the line shown. Class tags on that page: the AFC and IEC FedRAMP subsets and `MKT-FRP-SOF` are tagged Classes A–D (`responsibilities/rules.md:29`, `:215`, `:255`); the SCN and VER subsets are tagged B/C/D (`:357`, `:393`); the REC rules carry no type, path or class tags (`rules.py rule REC-FRP-FOC`).
 
 | Family | Rule | Force | FedRAMP commits to | Effective | Line |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -303,13 +303,11 @@ Only corpus-supported moves are listed. Each item cites its source.
    - A sponsor matters only for Rev5, which "typically require[s] an active agency contract or sponsor in advance" (`providers/start/type.md:35`).
    - The provider start page says "FedRAMP itself can be your sponsor for FedRAMP 20x" (`providers/start/index.md:34`).
 2. **Test a proposed Rev5 sponsorship against the agency's own criteria.** All four must hold, and submission must be credible before June 11, 2027 (`agencies/sponsoring/index.md:42-52`). If the provider is early, the corpus steers agencies to 20x (`agencies/sponsoring/index.md:52`).
-3. **Check the Lost Sponsor / Ready Conversion pipelines** for clients that lost a sponsor.
-   - Eligibility window: January 2025 to March 2026.
-   - Classes: B or C only. Pipeline opened August 10, 2026. CR26 grace ends February 19, 2027.
-   - Applicants agree to follow all updated Rev5 rules by February 19, 2027.
-   - FedRAMP must confirm eligibility through the CSP forms.
-   - Applicants that did not apply before January 1, 2027 must meet all 2026 rules on that date.
-   - The pipelines close June 11, 2027 (`providers/start/path.md:56-97`).
+3. **Check the Rev5 Program Closeout routes** for clients that lost a sponsor or hold a FedRAMP Ready result (`providers/start/path.md:55-61`; dates in NTC-0020, secondary). The earlier Lost Sponsor / Ready Conversion pipeline page was removed on 2026-12-01 (`changelog.md:35-37`).
+   - Each case is reviewed individually, FedRAMP must confirm eligibility, and full CR26 adoption is mandatory (`providers/start/path.md:59`).
+   - Lost Sponsor (Classes B, C, D) and Ready Conversion (B, C) cover events from January 2025 to December 2026 and need an application by March 26, 2027. Lost Sponsor pre-application closes January 26, 2027 (`corpus/secondary/notices/NTC-0020.md:27-43`).
+   - Endgame covers a confirmed agency sponsor that may not finish by June 11, 2027: pre-application March 1 to April 26, 2027, application by May 26, 2027 (`corpus/secondary/notices/NTC-0020.md:59-65`).
+   - NTC-0020 says its dates may shift, so confirm them on the Phase 4 site first.
 4. **When an agency insists on Rev5 or a sponsored path,** cite `AGU-AGC-TPP`. The agency MUST NOT require a type or path without a head-of-agency demonstrable-need finding and notice to FedRAMP. M-24-15 says policies should not treat paths or sponsors as unacceptable (`authority/m-24-15/implementation.md:18`).
 5. **When an agency asks for extra artifacts,**
    - clarifications are fine;
@@ -354,7 +352,7 @@ Only corpus-supported moves are listed. Each item cites its source.
 - **Who determines scope.** `scope.md:29-33` says only an agency can determine whether its use case is in scope, while `MKT-FRP-SOF` has FedRAMP list or certify only if "it determines" the offering is in scope. Inference: these are different decisions (agency use vs Marketplace listing), but the corpus does not reconcile them.
 - **Rev5 transition for agencies.** Rev5 certifications stay active until at least December 31, 2028 (`providers/updating/changes.md:40`). The corpus gives agencies no guidance on the Rev5→20x transition for services they already use.
 - **Use-case wording.** `providers/index.md:21` requires use by "multiple federal agency customers". `MKT-IIP-AGU` says "agency customers" without "multiple".
-- **Class-tag quirk (settled in CR26.v33).** On the 2026-11-03 page the AFC FedRAMP subset is tagged Classes B/C/D (`responsibilities/rules.md:29`), yet `AFC-FRP-ERT` sets a Class A default timeframe (`responsibilities/rules.md:163`). In CR26.v33 the AFC FedRAMP subset lists Classes A–D (`rules.py rule AFC-FRP-ERT`).
+- **Class-tag quirk (settled in CR26.v33).** Before CR26.v33 the AFC FedRAMP subset was tagged Classes B/C/D, yet `AFC-FRP-ERT` set a Class A default timeframe (`responsibilities/rules.md:163`). The subset now lists Classes A–D (`responsibilities/rules.md:29`).
 - **Class A trust centers.** `CDS-CSO-UTC` makes a FedRAMP-compatible trust center a MAY for Class A, and its Class A note says "Some sort of trust center is still necessary". FedRAMP's notes for CR26.v33 say providers "need a trust center" (`rules/CHANGELOG.yml:13`), and `CDS-CSO-PUB`'s Class A list asks for a "Link to Trust Center landing page". No Class A rule with MUST force requires a trust center by itself, and the `CDS-TRC-*` rules, including the limits on required agreements, list only B/C/D. `CDS-UTC-AGA` (sharing the package with agencies on request) is a SHOULD for every class.
 - **Secure Configuration Guides at Class A.** `AGU-USE-RSG` (MUST, Classes A–D) has agencies review the Secure Configuration Guides supplied by providers, but no SCG rule applies to Class A, and since CR26.v33 the Class A public information omits the link to Secure Configuration Guidance (`rules/CHANGELOG.yml:13`).
 
@@ -365,11 +363,11 @@ Only corpus-supported moves are listed. Each item cites its source.
 | Exact text, force and dates of an agency rule | `agencies/rules/agency-use.md`, `agencies/rules/collaborative-continuous-monitoring.md`, `agencies/rules/vulnerability-evaluation-and-reporting.md` | `python3 scripts/rules.py rule AGU-AGC-NAR` · `rules.py party Agencies --full` |
 | Everything in the AGU family | `reference/agency-use.md` | `python3 scripts/rules.py family AGU` |
 | How an agency does initial and ongoing ATOs | `agencies/use/index.md`, `agencies/use/initial/index.md`, `agencies/use/initial/ssp.md`, `agencies/use/ongoing/index.md`, `agencies/use/ongoing/poams.md` | `grep -n "" <file>` |
-| Package access, trust centers, 20x vs Rev5 contents | `agencies/use/packages/*.md` (predates CR26.v33) | `rules.py search "access" --family CDS --brief` · `rules.py rule CDS-CSO-UTC CDS-UTC-AGA CDS-TRC-NAA CDS-TRC-NDA` |
+| Package access, trust centers, 20x vs Rev5 contents | `agencies/use/packages/*.md` | `rules.py search "access" --family CDS --brief` · `rules.py rule CDS-CSO-UTC CDS-UTC-AGA CDS-TRC-NAA CDS-TRC-NDA` |
 | Presumption of adequacy, demonstrable need | `authority/law/agencies.md`, `authority/m-24-15/process.md`, `agencies/use/classes.md` | `rules.py rule AGU-AGC-NAR AGU-AGC-TPP AGU-AGC-NAI` |
 | Class vs impact level | `agencies/use/classes.md`, `providers/updating/changes.md` | `rules.py define "Certification Class"` |
 | Sponsorship, Agency path, Rev5 cutoff | `agencies/sponsoring/*.md`, `providers/start/path.md`, `timeline.md` | `rules.py rule FRC-APS-ATO AGU-SPN-MRC` · `rules.py define "Certification Path"` |
-| Lost Sponsor / Ready Conversion | `providers/start/path.md:56-97` | `grep -n "Lost Sponsor" providers/start/path.md` |
+| Rev5 Program Closeout (Lost Sponsor, Ready Conversion and other routes) | `providers/start/path.md:55-61`; secondary: `corpus/secondary/notices/NTC-0020.md` | `grep -n "Limited Program" providers/start/path.md` |
 | Agency handling of vulnerabilities, incidents, OCRs | `agencies/rules/vulnerability-evaluation-and-reporting.md`, `agencies/use/ongoing/poams.md`, `agencies/support/concerns.md` | `rules.py family VER` · `rules.py family CCM` · `rules.py family IEC` |
 | Liaisons, support groups, CISA directives | `agencies/support/*.md` | `rules.py rule AGU-AGC-LIA AGU-AGC-SIN` |
 | What FedRAMP must do | `responsibilities/rules.md`, `responsibilities/fedramp.md`, `authority/law/gsa.md`, `authority/m-24-15/roles.md` | `python3 scripts/rules.py party FedRAMP --full` |

@@ -40,8 +40,6 @@ MD = ROOT / "corpus" / "2026-markdown"
 
 FAMILY_PAGE_DIRS = [
     "reference",               # complete rendering, every subset
-    "providers/20x/rules",
-    "providers/rev5/rules",
     "agencies/rules",
     "assessors/rules",
     "advisors/rules",

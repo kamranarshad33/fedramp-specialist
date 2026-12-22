@@ -2,14 +2,14 @@
 tier: directive
 title: "Security Authorization of Information Systems in Cloud Computing Environments"
 source_url: https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/assets/egov_docs/fedrampmemo.pdf
-fetched: 2026-11-20
+fetched: 2026-12-22
 sha256: cf4149dbfc39efcc50dae3951add0b7e3c84ccfbf596e4422d8425f3711b94ad
 cited_by:
   - authority/m-24-15/index.md:34
   - authority/m-24-15/index.md:73
   - authority/rescinded-2011-fedramp-memo.md:19
 ---
-> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *Security Authorization of Information Systems in Cloud Computing Environments* (https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/assets/egov_docs/fedrampmemo.pdf), fetched 2026-11-20, and label it secondary to the FedRAMP corpus.
+> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *Security Authorization of Information Systems in Cloud Computing Environments* (https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/assets/egov_docs/fedrampmemo.pdf), fetched 2026-12-22, and label it secondary to the FedRAMP corpus.
 
 ```text
 December 8, 2011

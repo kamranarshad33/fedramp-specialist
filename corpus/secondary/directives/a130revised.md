@@ -2,12 +2,12 @@
 tier: directive
 title: "OMB Circular A-130"
 source_url: https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf
-fetched: 2026-11-20
+fetched: 2026-12-22
 sha256: 82f3833b175b51c27ad525e2d8a979c3cb1a1d6de6c8947814901577923d406d
 cited_by:
   - agencies/use/initial/index.md:15
 ---
-> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *OMB Circular A-130* (https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf), fetched 2026-11-20, and label it secondary to the FedRAMP corpus.
+> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *OMB Circular A-130* (https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf), fetched 2026-12-22, and label it secondary to the FedRAMP corpus.
 
 ```text
 CIRCULAR NO. A-130

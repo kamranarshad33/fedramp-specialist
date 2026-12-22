@@ -53,7 +53,7 @@ subagent somewhere else, set `FEDRAMP_AGENT_PATH` first.
 5. Legacy playbook (historical only)
 
 The guides in `references/` were checked line by line against the September 2026 rules and last verified
-against rules CR26.v33 (December 2026). When a guide and the corpus disagree, the corpus wins. FedRAMP
+against rules CR26.v33 and the December 18, 2026 pages. When a guide and the corpus disagree, the corpus wins. FedRAMP
 changes its rules about once a month, so run `sync.sh` before any date-sensitive work, and
 `python3 scripts/check_citations.py` after a sync that brings changes: it shows which citations in the
 guides no longer point at the text they were written for.

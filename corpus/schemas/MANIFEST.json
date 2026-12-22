@@ -7,7 +7,7 @@
     ],
     "sha256": "c67f4e79a107f106abc2dce50043e798f9708e80a5df2c52e41ed700a3a542c8",
     "bytes": 3817,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-certification-package-overview-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json",
@@ -21,9 +21,9 @@
       "MAS-CSO-TPR",
       "SCG-CSO-RSC"
     ],
-    "sha256": "3870303570bf608dc723cf338cbc3b2295ebd79475003c63699876ac0b89262d",
-    "bytes": 11249,
-    "fetched": "2026-11-20"
+    "sha256": "44127599c8ecaea146b06afeefdaf0f6bac13c3547a04cb9727c0579abd9d886",
+    "bytes": 12648,
+    "fetched": "2026-12-22"
   },
   "fedramp-incident-report-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-incident-report-schema-2026-06-24.json",
@@ -36,7 +36,7 @@
     ],
     "sha256": "e0871781b6a99c395b8b4854d10ca11e7600ce81c4f3dc6404caddb8ef3105e8",
     "bytes": 4868,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-assessor-information-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-assessor-information-schema-2026-06-24.json",
@@ -46,7 +46,7 @@
     ],
     "sha256": "b353bddd70a83d7b4bda4d770b43ce2a3b4d6e812da36c46b9d71fe36aec3420",
     "bytes": 2734,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-advisor-information-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-advisor-information-schema-2026-06-24.json",
@@ -56,7 +56,7 @@
     ],
     "sha256": "c9ba938e6d1567e98e6c8b4aa784039b0574c39a66d0b1323f51b7df03ce14ea",
     "bytes": 2145,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-significant-change-notifications-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-significant-change-notifications-schema-2026-06-24.json",
@@ -68,7 +68,7 @@
     ],
     "sha256": "e0f624b7996c2d8dfb1891c4663fb1df2ec6487a65f03fb43f1ce6ed59910372",
     "bytes": 3516,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-security-decision-record-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json",
@@ -78,9 +78,9 @@
       "SDR-CSX-KMT",
       "SDR-CSX-KSI"
     ],
-    "sha256": "6a6d7dca1a9ae0031c06df6213bf5c5631e9b9b5fb81c050403cfd723484be86",
-    "bytes": 8146,
-    "fetched": "2026-11-20"
+    "sha256": "0bd2d1699d5f4d263a69123ef04ec1b68e98ae5b3221a681ece2e419d4c8ff70",
+    "bytes": 8184,
+    "fetched": "2026-12-22"
   },
   "fedramp-vulnerability-detail-report-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-vulnerability-detail-report-schema-2026-06-24.json",
@@ -91,7 +91,7 @@
     ],
     "sha256": "92b2918106c0117ba84d14a5da33762dbb5df2acbf5303a806f6d4bbea98f60b",
     "bytes": 1219,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-accepted-vulnerability-info-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-accepted-vulnerability-info-schema-2026-06-24.json",
@@ -101,7 +101,7 @@
     ],
     "sha256": "2c17ba6e21abd1951e29cf59d90e69d39468c01eb1ad69a6c690233e196f68e2",
     "bytes": 1271,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-historical-ver-activity-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-historical-ver-activity-schema-2026-06-24.json",
@@ -111,7 +111,7 @@
     ],
     "sha256": "51011860138687f25b858b840eefe2b077f31a183ba5d625c461ac296c58df9f",
     "bytes": 1442,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   },
   "fedramp-common-definitions-schema-2026-06-24.json": {
     "url": "https://fedramp.gov/schemas/fedramp-common-definitions-schema-2026-06-24.json",
@@ -119,6 +119,6 @@
     "cited_by_rules": [],
     "sha256": "19dd37691779171f745ab887444f3604287006af78d261ad76c0cf2dd718e16d",
     "bytes": 6729,
-    "fetched": "2026-11-20"
+    "fetched": "2026-12-22"
   }
 }
