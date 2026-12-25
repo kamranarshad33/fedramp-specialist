@@ -10,7 +10,7 @@ Conventions:
 
 ## Answer first
 
-- **Only the corpus counts as a source.** Use the 2026 markdown and the rules JSON as the sources of truth. Do not treat `fedramp.gov/docs`, older FedRAMP pages, blogs or third-party summaries as authority. FedRAMP asks for AI services to "rely only on these materials" because of "a glut of incorrect historical material" (`support.md:52-54`), and marks its legacy site "ARCHIVED / NON-AUTHORITATIVE" (`legacy/AGENTS.md:5`).
+- **Only the corpus counts as a source.** Use the 2026 markdown and the rules JSON as the sources of truth. Do not treat `fedramp.gov/docs`, older FedRAMP pages, blogs or third-party summaries as authority. FedRAMP asks for AI services to "rely only on these materials" because of "a glut of incorrect historical material" (`support.md:52-54`), and marks its legacy site "ARCHIVED / NON-AUTHORITATIVE" in its own `AGENTS.md`.
 - **Use the JSON for exact rule details and the markdown for explanation.** Rule text, force, affected party, class variants and dates come from the JSON through `R`. Explanation and context come from the markdown. FedRAMP puts it as: "Use narrative pages to explain the process and JSON records to establish obligations" (`sources/index.md:62`; `rules.md:33-36`). Say which one you used.
 - **The markdown matches CR26.v33** (`_sources.json`; `changelog.md:20-34`). Class-specific pages are in `providers/20x/<a,b,c>/` and `providers/rev5/<b,c,d>/`. Since 2026-12-25 `sync.sh` builds the pages from the same rules commit as the JSON, so they differ only if a build failed: check `sync.sh --status`, and while they differ take the text from `R` and cite the rule ID.
 - **Route before you search.** Pin down five things first:
