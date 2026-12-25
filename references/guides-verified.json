@@ -2,9 +2,17 @@
   "about": "Written by scripts/check_citations.py: the upstream commits the hand-written guides were last checked against, and the citations whose text changed and still need a human read.",
   "rules_version": "CR26.v33",
   "verified": {
-    "corpus/2026-markdown": "a2a913fc5553bd70d271d15b6ba2bda068471443",
+    "corpus/2026-markdown": "69d331b9b78a2ee58e61af72ae5ae21ba7c46268",
     "corpus/rules": "43e916b3ad2c2a82b1bc682df894ec10de25f195",
-    "corpus/legacy": "24c853acbdf9a864bd5a82d1716360c4748c4783"
+    "corpus/legacy": "eba089a71b53fff7c71576afc09b1624261c8a80"
+  },
+  "pages_from": {
+    "site": {
+      "sha": "ba926923e468adf6989ccbee3ba070c56437c6c3"
+    },
+    "rules": {
+      "sha": "43e916b3ad2c2a82b1bc682df894ec10de25f195"
+    }
   },
   "review": []
 }

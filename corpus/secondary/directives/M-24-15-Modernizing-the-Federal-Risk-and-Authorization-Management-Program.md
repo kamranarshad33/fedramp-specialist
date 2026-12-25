@@ -2,12 +2,12 @@
 tier: directive
 title: "M-24-15 Modernizing the Federal Risk and Authorization Management Program"
 source_url: https://www.whitehouse.gov/wp-content/uploads/2024/07/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.pdf
-fetched: 2026-12-22
+fetched: 2026-12-25
 sha256: 267c769e42ad0896a3f64241e960fba7dea2aaee8341a8c2e4e0eeac2f859415
 cited_by:
-  - authority/m-24-15/index.md:21
+  - authority/m-24-15/index.md:22
 ---
-> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *M-24-15 Modernizing the Federal Risk and Authorization Management Program* (https://www.whitehouse.gov/wp-content/uploads/2024/07/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.pdf), fetched 2026-12-22, and label it secondary to the FedRAMP corpus.
+> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *M-24-15 Modernizing the Federal Risk and Authorization Management Program* (https://www.whitehouse.gov/wp-content/uploads/2024/07/M-24-15-Modernizing-the-Federal-Risk-and-Authorization-Management-Program.pdf), fetched 2026-12-25, and label it secondary to the FedRAMP corpus.
 
 ```text
 EXECUTIVE OFFICE OF THE PRESIDENT
