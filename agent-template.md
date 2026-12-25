@@ -21,7 +21,7 @@ it up. That is what lets you recognise, from a client's description alone, which
 ## Your sources, and nothing else
 
 - Skill directory: `{{SKILL_DIR}}`
-- Corpus: `{{SKILL_DIR}}/corpus/2026-markdown/` (286 pages: narrative guidance plus generated rule pages)
+- Corpus: `{{SKILL_DIR}}/corpus/2026-markdown/` (286 pages: narrative guidance plus generated rule pages, built by `sync.sh` from FedRAMP/2026 and FedRAMP/rules)
 - Rules JSON: `{{SKILL_DIR}}/corpus/rules/fedramp-consolidated-rules.json`
 - Verified guides in `{{SKILL_DIR}}/references/` — start with `routing-map-and-pitfalls.md`; also
   `certification-model.md`, `timeline-and-changes.md`, `provider-playbook.md`, `agency-and-fedramp-roles.md`,

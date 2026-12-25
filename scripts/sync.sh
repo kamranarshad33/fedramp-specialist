@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Refresh the FedRAMP corpus from its two upstream sources.
+# Refresh the FedRAMP corpus from its upstream sources.
 #
 #   bash scripts/sync.sh            # pull if the corpus is stale (default: >7 days)
 #   bash scripts/sync.sh --force    # pull regardless
 #   bash scripts/sync.sh --status   # report age and SHAs, change nothing
 #
-# Sources (per the corpus's own AGENTS.md, these are the authorities):
-#   corpus/2026-markdown  <- https://github.com/FedRAMP/2026-markdown  (narrative + generated rule pages)
+# Sources (the two FedRAMP's Source Data page names, https://www.fedramp.gov/2026/sources/):
 #   corpus/rules          <- https://github.com/FedRAMP/rules          (fedramp-consolidated-rules.json + schema)
+#   corpus/site           <- https://github.com/FedRAMP/2026           (hand-written pages + FedRAMP's page generator)
+# Built here from those two by scripts/build_pages.py (needs npm, which comes with Node.js):
+#   corpus/2026-markdown  narrative + generated rule pages. FedRAMP published this ready-made as
+#                         FedRAMP/2026-markdown until it retired and emptied that repository on 2026-12-24.
 # Secondary, labelled as such wherever they are used:
 #   corpus/schemas        <- the JSON schemas the rules name, on fedramp.gov (fetch_schemas.py)
 #   corpus/secondary      <- FedRAMP public notices + CISA/OMB documents the corpus cites (fetch_secondary.py)
@@ -15,11 +18,14 @@
 #                            FedRAMP's README says it is not a source of truth for current requirements; the
 #                            corpus still sends agency-sponsored Rev5 work there.
 #
-# The markdown snapshot records which rules commit it was built from in
-# _sources.json. After a pull this script compares that SHA with the rules
-# checkout, because the two repos update on different days: if they disagree,
-# the markdown can describe a rule differently from the JSON, and the answer
-# should say which one it used.
+# The pages record which site and rules commits they were built from in
+# _sources.json. This script compares the rules commit with the rules checkout:
+# they differ only when the last page build failed or could not run. Then the
+# pages can describe a rule differently from the JSON, and the answer should say
+# which one it used.
+#
+# No source may gut the corpus: a pull that would remove more than half of a
+# repository's files is refused, and so is a page build that loses pages.
 set -euo pipefail
 
 # On Windows, Python prints in a legacy code page unless told otherwise. The corpus is UTF-8.
@@ -66,8 +72,8 @@ locked_pull() {
 
 # Plain "name url mode" lines: macOS ships bash 3.2, which has no associative arrays.
 # mode "pages" = shallow, blob-less clone of content/ only (docs-legacy carries ~30 MB of Office templates).
-REPOS="2026-markdown https://github.com/FedRAMP/2026-markdown.git full
-rules https://github.com/FedRAMP/rules.git full
+REPOS="rules https://github.com/FedRAMP/rules.git full
+site https://github.com/FedRAMP/2026.git full
 legacy https://github.com/FedRAMP/docs-legacy.git pages"
 
 age_days() {
@@ -86,7 +92,7 @@ fmt_epoch() {
 report() {
   echo "corpus: $CORPUS"
   echo "last sync: $( [[ -f "$STAMP" ]] && fmt_epoch "$(cat "$STAMP")" || echo never ) ($(age_days) days ago)"
-  for name in 2026-markdown rules legacy; do
+  for name in rules site legacy 2026-markdown; do
     local d="$CORPUS/$name"
     if [[ -d "$d/.git" ]]; then
       echo "  $name: $(git -C "$d" log -1 --format='%h %ad %s' --date=short)"
@@ -100,17 +106,39 @@ report() {
     pinned=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1], encoding='utf-8'))['rules']['sha'])" "$CORPUS/2026-markdown/_sources.json" | tr -d '\r')
     head=$(git -C "$CORPUS/rules" rev-parse HEAD)
     if [[ "$pinned" == "$head" ]]; then
-      echo "  markdown was built from rules@${head:0:8} — in sync"
+      echo "  pages were built from rules@${head:0:8} — in sync"
     else
-      echo "  WARNING: markdown was built from rules@${pinned:0:8}, rules checkout is at ${head:0:8}."
-      echo "           The JSON is newer than the rendered pages. For exact rule text, prefer the JSON"
-      echo "           and say so; for narrative context the markdown may lag."
+      echo "  WARNING: pages were built from rules@${pinned:0:8}, rules checkout is at ${head:0:8}."
+      echo "           The JSON is newer than the pages because the last page build did not finish. For exact"
+      echo "           rule text, prefer the JSON and say so. To retry: python3 scripts/build_pages.py"
     fi
+  fi
+  if [[ -f "$CORPUS/2026-markdown/_sources.json" && -d "$CORPUS/site/.git" ]] &&
+     ! grep -q "$(git -C "$CORPUS/site" rev-parse HEAD)" "$CORPUS/2026-markdown/_sources.json"; then
+    echo "  WARNING: the hand-written pages are older than the site checkout. To retry: python3 scripts/build_pages.py"
   fi
   local rv
   # FedRAMP's release name is meta.baseline + ".v" + version (CR26.v33) since the version became two digits.
   rv=$(python3 -c "import json,sys;d=json.load(open(sys.argv[1], encoding='utf-8'))['info'];b=(d.get('meta') or {}).get('baseline');print((b+'.v'+d['version']) if b else d['version'],d['last_updated'])" "$CORPUS/rules/fedramp-consolidated-rules.json" 2>/dev/null | tr -d '\r' || echo "?")
   echo "  rules version: $rv"
+}
+
+# Fast-forward one clone, unless upstream has been emptied. FedRAMP retires a repository by deleting
+# its files and leaving a notice, and a plain pull would delete them here too.
+update_repo() {
+  local name="$1" d="$2" have next
+  if ! git -C "$d" fetch --quiet origin; then
+    echo "WARNING: could not reach the $name repository; keeping the current copy"
+    return 1
+  fi
+  next=$(git -C "$d" rev-parse '@{upstream}')
+  have=$(git -C "$d" ls-tree -r --name-only HEAD | wc -l)
+  if (( $(git -C "$d" ls-tree -r --name-only "$next" | wc -l) * 2 < have )); then
+    echo "WARNING: upstream removed more than half of $name; keeping the current copy. Its README may name a new address:"
+    echo "         $(git -C "$d" remote get-url origin)"
+    return 1
+  fi
+  git -C "$d" merge --quiet --ff-only "$next"
 }
 
 pull() {
@@ -120,7 +148,7 @@ pull() {
     local d="$CORPUS/$name" before after
     if [[ -d "$d/.git" ]]; then
       before=$(git -C "$d" rev-parse HEAD)
-      git -C "$d" pull --quiet --ff-only
+      update_repo "$name" "$d" || continue
       after=$(git -C "$d" rev-parse HEAD)
       if [[ "$before" != "$after" ]]; then
         echo "updated $name ${before:0:8} -> ${after:0:8}:"
@@ -138,6 +166,7 @@ pull() {
       echo "cloned $name"
     fi
   done <<< "$REPOS"
+  python3 "$HERE/scripts/build_pages.py" || echo "WARNING: the pages were not rebuilt; corpus/2026-markdown may be older than the rules"
   # The schemas the rules name live on fedramp.gov, not in either repo.
   python3 "$HERE/scripts/fetch_schemas.py" || echo "WARNING: schema fetch failed; corpus/schemas may be stale"
   # Notices and government documents the corpus cites; also writes references/secondary-index.md.

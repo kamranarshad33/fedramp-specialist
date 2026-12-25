@@ -2,21 +2,21 @@
 tier: directive
 title: "BOD 26-04: Prioritizing Security Updates Based on Risk"
 source_url: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
-fetched: 2026-12-22
+fetched: 2026-12-25
 sha256: dd9db206bf229fcbba1540b9f502fddb01cac3f9ef4200783e71b64b90ae53f7
 cited_by:
-  - definitions.md:751
-  - providers/20x/a/vulnerability-detection-and-response.md:343
-  - providers/20x/b/vulnerability-detection-and-response.md:451
-  - providers/20x/c/vulnerability-detection-and-response.md:451
-  - providers/rev5/b/vulnerability-detection-and-response.md:451
-  - providers/rev5/c/vulnerability-detection-and-response.md:451
-  - providers/rev5/d/vulnerability-detection-and-response.md:451
-  - reference/vulnerability-detection-and-response.md:534
+  - definitions.md:752
+  - providers/20x/a/vulnerability-detection-and-response.md:344
+  - providers/20x/b/vulnerability-detection-and-response.md:452
+  - providers/20x/c/vulnerability-detection-and-response.md:452
+  - providers/rev5/b/vulnerability-detection-and-response.md:452
+  - providers/rev5/c/vulnerability-detection-and-response.md:452
+  - providers/rev5/d/vulnerability-detection-and-response.md:452
+  - reference/vulnerability-detection-and-response.md:535
   - rules JSON rules
   - rules JSON VDR-TFR-KEV
 ---
-> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *BOD 26-04: Prioritizing Security Updates Based on Risk* (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk), fetched 2026-12-22, and label it secondary to the FedRAMP corpus.
+> **Secondary source.** This is a government document the FedRAMP corpus links to. It is authoritative for its own subject, not for FedRAMP's rules. Cite it as *BOD 26-04: Prioritizing Security Updates Based on Risk* (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk), fetched 2026-12-25, and label it secondary to the FedRAMP corpus.
 
 _Figures from the page are saved next to this file; open them with the Read tool — some carry content (such as tables) that is not in the text._
 

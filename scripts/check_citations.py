@@ -18,8 +18,9 @@ pointing at lines that no longer said what the guide claimed.
 TWO CHECKS
 
 1. Against the last verified snapshot. references/guides-verified.json records the commit of
-   each upstream clone the guides were last checked against. The checker reads every cited
-   line at that commit and looks for the same text in the working copy:
+   each clone the guides were last checked against (for the pages, which scripts/build_pages.py
+   builds on each machine, also the FedRAMP commits they were built from). The checker reads
+   every cited line at that commit and looks for the same text in the working copy:
 
      ok       the same text is still on the same lines
      moved    the same text is on other lines              --fix renumbers these
@@ -128,6 +129,25 @@ def has_commit(clone: str, commit: str) -> bool:
     """False for a commit outside the clone's history, e.g. in the shallow corpus/legacy clone."""
     r = subprocess.run(["git", "-C", str(ROOT / clone), "cat-file", "-e", commit + "^{commit}"], capture_output=True)
     return r.returncode == 0
+
+
+def built_from(commit: str = "HEAD") -> dict | None:
+    """The site and rules commits the pages of one local build came from (_sources.json)."""
+    try:
+        src = json.loads(git(CLONES[0], "show", f"{commit}:_sources.json"))
+        return {k: {"sha": src[k]["sha"]} for k in ("site", "rules")}
+    except (RuntimeError, ValueError, KeyError):
+        return None
+
+
+def same_build(sources: dict | None) -> str | None:
+    """scripts/build_pages.py makes the pages on each machine, so the commit recorded on one does
+    not exist on another. The build of the same sources does, and holds the same text."""
+    if sources:
+        for commit in git(CLONES[0], "log", "--format=%H", "--", "_sources.json").decode().split():
+            if built_from(commit) == sources:
+                return commit
+    return None
 
 
 def tracked(clone: str, commit: str) -> set[str]:
@@ -447,6 +467,8 @@ def analyse(stamp: dict):
         if not heads[c]:
             continue
         want = stamp.get("verified", {}).get(c) or heads[c]
+        if c == CLONES[0] and not has_commit(c, want):
+            want = same_build(stamp.get("pages_from")) or want
         if not has_commit(c, want):
             lost[c], want = want, heads[c]          # nothing to compare with: take the clone as it is
         base[c] = want
@@ -662,6 +684,7 @@ def main() -> int:
                      "last checked against, and the citations whose text changed and still need a human read.",
             "rules_version": version,
             "verified": {c: heads[c] for c in CLONES if heads[c]},
+            "pages_from": built_from(),
             "review": sorted(review, key=lambda r: (r["guide"], r["line"])),
         }
         save_stamp(stamp)

@@ -1,8 +1,10 @@
-# Upstream FedRAMP repositories: scripts/sync.sh clones these on first run.
+# Upstream FedRAMP repositories and the pages built from them: scripts/sync.sh makes these on first run.
 corpus/2026-markdown/
 corpus/rules/
+corpus/site/
 corpus/legacy/
 corpus/.last-sync
+corpus/.build-cache/
 corpus/.sync.lock
 __pycache__/
 .DS_Store

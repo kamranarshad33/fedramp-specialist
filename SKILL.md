@@ -22,8 +22,9 @@ All paths below are relative to this skill's directory (`~/.claude/skills/fedram
 
 | What | Path | Authoritative for |
 |---|---|---|
-| Narrative + generated rule pages (286) | `corpus/2026-markdown/` | explanations, context, audience guidance, how rules are presented |
+| Narrative + generated rule pages (286), built here by `scripts/build_pages.py` | `corpus/2026-markdown/` | explanations, context, audience guidance, how rules are presented |
 | Machine-readable rules | `corpus/rules/fedramp-consolidated-rules.json` | exact rule text, force words, affected parties, class variation, effective dates, change history |
+| FedRAMP's website source, which the pages are built from | `corpus/site/` | nothing by itself; cite the built pages in `corpus/2026-markdown/` |
 | Page map (generated) | `references/file-index.md` | finding the right page fast |
 | All rules, verbatim (generated) | `references/rules-digest.md` | seeing every rule at once |
 | Family table (generated) | `references/rule-families.md` | the 17 rule families, counts, dates |
@@ -47,8 +48,7 @@ line by line against the 2026-09-13 rules, brought up to date with rules 2026.11
 against rules CR26.v33 (2026-12-03), the release that moved Class A into the rules themselves: every
 `path:line` citation was checked with `scripts/check_citations.py`, and every passage about a rule,
 definition or page that had changed was revised. `references/guides-verified.json` records the corpus commits
-they match. The page citations were re-checked on 2026-12-22, after FedRAMP rebuilt and reorganized the markdown
-for CR26.v33 on 2026-12-18. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
+they match. The page citations were re-checked on 2026-12-25 against pages built from FedRAMP's website source of the same day. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
 
 ## Step 1 — Make sure the corpus is current
 
@@ -66,8 +66,12 @@ gets wrong. If the network is unavailable, continue with the snapshot and state 
 Several agents can run it at once: syncs take turns under a lock, and `--force` skips a pull that finished
 in the last 10 minutes.
 
-If `sync.sh` warns that the markdown and JSON were built from different rules commits, prefer the JSON for
-exact rule text and say that the rendered pages may lag.
+The sync pulls FedRAMP's rules and website source and builds the pages from both with FedRAMP's own generator,
+which needs `npm` (Node.js). FedRAMP published the finished pages as FedRAMP/2026-markdown until it retired and
+emptied that repository on 2026-12-24; never point the sync back at it.
+
+If a build or a pull fails, the sync keeps the pages it has and prints a WARNING. When it warns that the pages
+and JSON come from different rules commits, prefer the JSON for exact rule text and say that the pages may lag.
 
 ## Step 2 — Route the question
 
@@ -128,10 +132,10 @@ Four things are easy to get wrong, so check them explicitly:
   another class, or a KSI whose mapping lists the control. Quote it as written, and where it names more than
   its control covers, apply only the part that bears on that control. IA-05 (Authenticator Management) says
   for Class D: "Authenticators must be compliant with the most recent NIST Digital Identity Guidelines IAL,
-  AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:491`).
+  AAL, FAL level 3." (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:492`).
   That sets level 3 for authenticators under IA-05 and for no other control. IA-02, IA-02(01) and IA-02(02)
-  ask for phishing-resistant MFA with no level (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:63`, `:89`, `:115`).
-  IA-02(06) part (b), IA-08(02) and IA-12 (Identity Proofing) have no FedRAMP value (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:160`, `:169-170`, `:853`, `:972`),
+  ask for phishing-resistant MFA with no level (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:64`, `:90`, `:116`).
+  IA-02(06) part (b), IA-08(02) and IA-12 (Identity Proofing) have no FedRAMP value (`corpus/2026-markdown/reference/controls/identification-and-authentication.md:161`, `:170-171`, `:854`, `:973`),
   and the provider assigns any parameter FedRAMP leaves open (FRC-CSF-ACP). The corpus does not say how the
   IAL and FAL parts apply inside IA-05, so do not present an "IAL 3" identity-proofing requirement
   (`references/known-gaps.md`, S25).
@@ -164,7 +168,7 @@ dates, but they say little about the months before those dates. The secondary ti
 Use it after the corpus, never instead of it, and keep the label visible in the answer.
 
 - **FedRAMP public notices** (`corpus/secondary/notices/`) are official. The corpus's own test is "If it is
-  not written down in these rules or on fedramp.gov then it is not real" (`support.md:46`), and notices are
+  not written down in these rules or on fedramp.gov then it is not real" (`support.md:47`), and notices are
   on fedramp.gov. Cite them by number and date ("NTC-0014, 2026-06-16"). Notices can predate the final
   rules. If a notice and the rules JSON differ, give the JSON's value, mention the notice, and say which is
   later.
@@ -174,8 +178,8 @@ Use it after the corpus, never instead of it, and keep the label visible in the 
   is not in the text, such as BOD 26-04's Table 1. Open them with Read.
 - **The legacy playbook** (`corpus/legacy/`) is **historical**. FedRAMP's README for it says it is not a
   source of truth for current requirements. Use it only where the corpus sends people there
-  (agency-sponsored Rev5 sponsorship and the legacy SAP/SAR, `agencies/sponsoring/initial.md:26`,
-  `assessors/fedramp-assessments/rev5.md:42`), or to describe what an existing Rev5 authorization was built
+  (agency-sponsored Rev5 sponsorship and the legacy SAP/SAR, `agencies/sponsoring/initial.md:27`,
+  `assessors/fedramp-assessments/rev5.md:43`), or to describe what an existing Rev5 authorization was built
   on. Always pair it with the dated 2026 rule that replaces it. Never present a legacy figure as a current
   FedRAMP rule. A client's own ATO and agency agreements may still impose it, and only the client can
   confirm that.
@@ -206,7 +210,7 @@ Frame each answer for that party.
 
 ## Keeping this skill current
 
-- `scripts/sync.sh` refreshes the repositories, the schemas and the secondary documents, then rebuilds
+- `scripts/sync.sh` refreshes the repositories, builds the pages, fetches the schemas and the secondary documents, then rebuilds
   `file-index.md`, `rule-families.md`, `secondary-index.md`, `rules-digest.md`, and reinstalls the
   `fedramp-specialist` agent so its rule knowledge moves too. When the secondary fetch reports a **NEW**
   notice, read it: notices are how FedRAMP announces changes between rule releases.
