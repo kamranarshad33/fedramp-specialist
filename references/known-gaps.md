@@ -1,6 +1,6 @@
 # FedRAMP 2026 corpus: known gaps, contradictions and errata
 
-_Re-checked on 2026-12-18 against rules CR26.v33 (released 2026-12-03), the markdown snapshot and the 11 schemas in `corpus/schemas/` (fetched 2026-12-17). Page citations were re-checked on 2026-12-25 against the 2026-12-24 markdown pages, built from the same release (A10). Every item was read against the CR26.v33 JSON, and every entry that touches a rule, definition or schema changed since 2026.11.02.01 was revised. Items CR26.v33 settled are marked resolved and keep their IDs. Earlier passes: rules 2026.11.02.01 on 2026-11-21, and the full list on 2026-09-16. It starts from the research team's 125 gap reports and 43 verifier concerns: items the corpus answers, tooling-only items and duplicates were removed._
+_Re-checked on 2026-12-18 against rules CR26.v33 (released 2026-12-03), the markdown snapshot and the 11 schemas in `corpus/schemas/` (fetched 2026-12-17). Page citations were re-checked on 2026-12-25 against the 2026-12-25 markdown pages, built from the same release (A10). Every item was read against the CR26.v33 JSON, and every entry that touches a rule, definition or schema changed since 2026.11.02.01 was revised. Items CR26.v33 settled are marked resolved and keep their IDs. Earlier passes: rules 2026.11.02.01 on 2026-11-21, and the full list on 2026-09-16. It starts from the research team's 125 gap reports and 43 verifier concerns: items the corpus answers, tooling-only items and duplicates were removed._
 
 ## How to use this list
 

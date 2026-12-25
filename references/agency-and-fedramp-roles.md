@@ -1,6 +1,6 @@
 # Agency and FedRAMP Program Roles
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages._
 
 Paths are relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, which is under `corpus/` and holds FedRAMP's notes for rules release CR26.v33 (2026-12-03). Rule IDs resolve with `scripts/rules.py rule <ID>`. The markdown snapshot was built from the same release (`rules.py info`); if a page and the rules JSON ever differ, the JSON governs. "Inference:" marks reasoning that goes beyond the corpus text.
 

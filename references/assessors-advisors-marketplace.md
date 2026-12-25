@@ -1,6 +1,6 @@
 # Independent Assessors, Advisors, and the FedRAMP Marketplace
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages._
 
 Citations: `path:line` is relative to `corpus/2026-markdown/`, except `rules/CHANGELOG.yml`, which is under
 `corpus/` and holds FedRAMP's notes for rules release CR26.v33 (2026-12-03). For a rule, the path points to the

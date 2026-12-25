@@ -48,7 +48,7 @@ line by line against the 2026-09-13 rules, brought up to date with rules 2026.11
 against rules CR26.v33 (2026-12-03), the release that moved Class A into the rules themselves: every
 `path:line` citation was checked with `scripts/check_citations.py`, and every passage about a rule,
 definition or page that had changed was revised. `references/guides-verified.json` records the corpus commits
-they match. The page citations were re-checked on 2026-12-25 against pages built from FedRAMP's website source of 2026-12-24. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
+they match. The page citations were re-checked on 2026-12-25 against pages built from FedRAMP's website source of the same day. When a guide and the corpus disagree, **the corpus wins** — say so and use the corpus.
 
 ## Step 1 — Make sure the corpus is current
 

@@ -1,6 +1,6 @@
 # FedRAMP Certification model: types, paths, classes, profiles
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages, which are built from the same release. For a rule CR26.v33 removed, this guide cites FedRAMP's `rules/CHANGELOG.yml`._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages, which are built from the same release. For a rule CR26.v33 removed, this guide cites FedRAMP's `rules/CHANGELOG.yml`._
 
 Paths are relative to `corpus/2026-markdown/`, except `rules/...` (relative to `corpus/`) and `corpus/secondary/...` (relative to the skill folder). Rule IDs resolve with `python3 scripts/rules.py rule <ID>`. "Inference:" marks reasoning that the corpus does not state outright. NTC- numbers are FedRAMP public notices, bundled as secondary sources. Status statements ("open", "offered") are as of 2026-11-21, based on the dates in the corpus; later notices are noted where they change the picture.
 

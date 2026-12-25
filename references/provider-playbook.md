@@ -1,6 +1,6 @@
 # Provider Playbook: the cloud service provider's FedRAMP journey and obligations
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages._
 
 Paths are relative to `corpus/2026-markdown/`. Rule citations point to `reference/<family>.md`, which renders the full family for both types. The provider-only views are in `providers/20x/<a,b,c>/` and `providers/rev5/<b,c,d>/`, at different lines. "All classes" means the rule applies to Classes A–D with one statement. Force words are quoted exactly as they appear in the JSON. The markdown snapshot was built from the same release, CR26.v33 (`rules.py info` names the commit). `rules/CHANGELOG.yml` is FedRAMP's changelog for it.
 

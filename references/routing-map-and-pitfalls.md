@@ -1,6 +1,6 @@
 # Question routing, pitfalls, and freshness
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages._
 
 Conventions:
 - **Paths.** Bare paths are relative to `corpus/2026-markdown/`. Paths starting `rules/` are relative to `corpus/`, meaning the FedRAMP/rules checkout.
@@ -239,7 +239,7 @@ Each row gives the page to open, the command to run, and the shape a good answer
 | Item | Value |
 |---|---|
 | Rules version | CR26.v33 (`info.version` "33"), last updated 2026-12-03 (243 rules, 81 definitions, 46 KSIs, 409 Rev5 control entries; six provider profiles). The release name is `info.meta.baseline` + ".v" + `info.version` (`rules/AGENTS.md:5`). |
-| Markdown build | Built here on 2026-12-25 from `fedramp/2026@ba926923` (2026-12-24) and `fedramp/rules@43e916b3` (`_sources.json`) |
+| Markdown build | Built here on 2026-12-25 from `fedramp/2026@f3a6f958` (2026-12-25) and `fedramp/rules@43e916b3` (`_sources.json`) |
 | Rules checkout | `43e916b` (2026-12-03), the commit the markdown was built from. |
 | Last sync | 2026-12-25. `sync.sh` pulls when the snapshot is more than 7 days old (`FEDRAMP_MAX_AGE_DAYS`), or always with `--force`. |
 

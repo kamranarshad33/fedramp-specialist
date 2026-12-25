@@ -1,6 +1,6 @@
 # FedRAMP Timeline, Deadlines, Transition and Rule Changes
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages._
 
 Citation key: bare paths are relative to `corpus/2026-markdown/`. `rules/…` means the FedRAMP/rules
 clone at `corpus/rules/`. `FRR.X.info…` is a path inside `fedramp-consolidated-rules.json`. Dates

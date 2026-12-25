@@ -1,6 +1,6 @@
 # FedRAMP Scope, Legal Authority, Rule-Reading and Key Definitions
 
-_Verified against rules CR26.v33 and the 2026-12-24 markdown pages._
+_Verified against rules CR26.v33 and the 2026-12-25 markdown pages._
 
 Paths are relative to `corpus/2026-markdown/`. Rule IDs resolve with `python3 scripts/rules.py rule <ID>`.
 "Inference:" marks our reasoning, not corpus text.
